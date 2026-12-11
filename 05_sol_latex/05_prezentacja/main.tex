@@ -1,0 +1,414 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% Kodowanie i język polski (pełna kompatybilność z Overleaf / pdfLaTeX)
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+% Matematyka, tabele i grafika
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+
+% ============================================================================
+% Motyw i spójna, nowoczesna paleta barw
+% ============================================================================
+\usetheme{Madrid}
+\usecolortheme{default}
+\usefonttheme{professionalfonts}
+
+\definecolor{PrimaryNavy}{HTML}{1B365D}
+\definecolor{SecondarySlate}{HTML}{2B4C7E}
+\definecolor{AccentTeal}{HTML}{0E7C7B}
+\definecolor{AlertCrimson}{HTML}{C0392B}
+\definecolor{SoftNavyBg}{HTML}{F0F4F8}
+\definecolor{SoftTealBg}{HTML}{EEF9F8}
+\definecolor{SoftRedBg}{HTML}{FDF2F2}
+\definecolor{TextDark}{HTML}{1E293B}
+
+\setbeamercolor{structure}{fg=PrimaryNavy}
+\setbeamercolor{normal text}{fg=TextDark}
+\setbeamercolor{palette primary}{bg=PrimaryNavy,fg=white}
+\setbeamercolor{palette secondary}{bg=SecondarySlate,fg=white}
+\setbeamercolor{palette tertiary}{bg=PrimaryNavy,fg=white}
+\setbeamercolor{titlelike}{bg=PrimaryNavy,fg=white}
+\setbeamercolor{frametitle}{bg=PrimaryNavy,fg=white}
+
+% Kolory bloków (block, exampleblock, alertblock)
+\setbeamercolor{block title}{bg=PrimaryNavy,fg=white}
+\setbeamercolor{block body}{bg=SoftNavyBg,fg=TextDark}
+
+\setbeamercolor{block title example}{bg=AccentTeal,fg=white}
+\setbeamercolor{block body example}{bg=SoftTealBg,fg=TextDark}
+
+\setbeamercolor{block title alerted}{bg=AlertCrimson,fg=white}
+\setbeamercolor{block body alerted}{bg=SoftRedBg,fg=TextDark}
+
+% Czysty, nowoczesny wygląd bez zbędnych cieni i ikon nawigacji
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{section in toc}[sections numbered]
+
+% ============================================================================
+% Metadane prezentacji
+% ============================================================================
+\title[Algorytmy i złożoność obliczeniowa]{Algorytmy i ich złożoność obliczeniowa}
+\subtitle{Analiza, klasyfikacja oraz kluczowe techniki projektowania}
+\author[Projekt: Prezentacja]{Imię i Nazwisko}
+\institute[Informatyka]{Projekt: Prezentacja --- Klasa \texttt{beamer}}
+\date{\today}
+
+\begin{document}
+
+% ============================================================================
+% SLAJD 1: Slajd tytułowy
+% ============================================================================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ============================================================================
+% SLAJD 2: Spis treści
+% ============================================================================
+\begin{frame}
+  \frametitle{Spis treści}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.56\textwidth}
+      \vspace{0.3cm}
+      \tableofcontents
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      \vspace{0.2cm}
+      \begin{block}{Cel prezentacji}
+        Przedstawienie fundamentów projektowania i analizy algorytmów --- od formalnych definicji i notacji asymptotycznej po klasyczne algorytmy wyszukiwania, sortowania i grafowe.
+      \end{block}
+      \vspace{0.2cm}
+      \begin{exampleblock}{Zakres zagadnień}
+        \begin{itemize}
+          \item Formalna analiza złożoności
+          \item Paradygmat \emph{dziel i zwyciężaj}
+          \item Najkrótsze ścieżki w grafach
+        \end{itemize}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SEKCJA 1: Wprowadzenie do algorytmów
+% ============================================================================
+\section{Wprowadzenie do algorytmów}
+
+% SLAJD 3: Czym jest algorytm? (2 kolumny, block, exampleblock, alertblock, itemize)
+\begin{frame}
+  \frametitle{Czym jest algorytm?}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      \begin{block}{Definicja}
+        \small
+        \textbf{Algorytm} to skończony, jednoznaczny ciąg elementarnych czynności przekształcających dane wejściowe w wynik.
+      \end{block}
+      \vspace{0.15cm}
+      {\small\textbf{Kluczowe własności poprawnego algorytmu:}}
+      \begin{itemize}\small\setlength{\itemsep}{3pt}
+        \item \textbf{Poprawność} --- zwraca właściwy wynik dla każdych poprawnych danych.
+        \item \textbf{Skończoność} --- kończy działanie po skończonej liczbie kroków.
+        \item \textbf{Jednoznaczność} --- każdy krok jest precyzyjnie określony.
+        \item \textbf{Efektywność} --- rozsądne zużycie czasu i pamięci.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{exampleblock}{Przykład: Algorytm Euklidesa}
+        \small
+        Największy wspólny dzielnik $\operatorname{NWD}(a, b)$:
+        \vspace{-0.15cm}
+        \[
+          \operatorname{NWD}(a,b) =
+          \begin{cases}
+            a, & b = 0, \\
+            \operatorname{NWD}(b, a \bmod b), & b > 0.
+          \end{cases}
+        \]
+      \end{exampleblock}
+      \vspace{0.15cm}
+      \begin{alertblock}{Uwaga: Brak warunku stopu}
+        \small
+        Procedura bez gwarancji zakończenia (np. pętla nieskończona lub błędna rekurencja) \textbf{nie spełnia} definicji algorytmu.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SEKCJA 2: Analiza złożoności obliczeniowej
+% ============================================================================
+\section{Analiza złożoności obliczeniowej}
+
+% SLAJD 4: Notacja asymptotyczna (wzory matematyczne, block, exampleblock)
+\begin{frame}
+  \frametitle{Notacja asymptotyczna ($O$, $\Omega$, $\Theta$)}
+  Złożoność opisuje tempo wzrostu liczby operacji $f(n)$ przy rosnącym rozmiarze danych wejściowych $n$:
+  \begin{align*}
+    f(n) \in O(g(n)) &\iff \exists\, c > 0,\; n_0 \ge 1\;\; \forall\, n \ge n_0:\;\; 0 \le f(n) \le c \cdot g(n) \\
+    f(n) \in \Omega(g(n)) &\iff \exists\, c > 0,\; n_0 \ge 1\;\; \forall\, n \ge n_0:\;\; 0 \le c \cdot g(n) \le f(n) \\
+    f(n) \in \Theta(g(n)) &\iff f(n) \in O(g(n)) \;\land\; f(n) \in \Omega(g(n))
+  \end{align*}
+  \vspace{-0.2cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Interpretacja ograniczeń}
+        \begin{itemize}
+          \item $O(g(n))$ --- ograniczenie \textbf{górne} (pesymistyczne),
+          \item $\Omega(g(n))$ --- ograniczenie \textbf{dolne},
+          \item $\Theta(g(n))$ --- ograniczenie \textbf{ścisłe}.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{exampleblock}{Przykład redukcji stałych}
+        Dla funkcji kosztu $T(n) = 3n^2 + 5n + 12$ pomijamy składniki niższego rzędu oraz stałe mnożniki:
+        \[
+          T(n) = \Theta(n^2).
+        \]
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLAJD 5: Porównanie klas złożoności (2 kolumny, ZAŁĄCZONY OBRAZEK, tabela, alertblock)
+\begin{frame}
+  \frametitle{Porównanie klas złożoności czasowej}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/complexity_chart.png}
+    \end{column}
+    \begin{column}{0.39\textwidth}
+      \footnotesize
+      \begin{tabular}{@{}ll@{}}
+        \toprule
+        \textbf{Klasa} & \textbf{Typowy przykład} \\
+        \midrule
+        $O(1)$ & Dostęp do tablicy \\
+        $O(\log n)$ & Wyszukiwanie binarne \\
+        $O(n)$ & Przegląd liniowy \\
+        $O(n \log n)$ & Merge Sort, Heap Sort \\
+        $O(n^2)$ & Sortowanie bąbelkowe \\
+        $O(2^n)$ & Przegląd podzbiorów \\
+        \bottomrule
+      \end{tabular}
+      \vspace{0.35cm}
+      \begin{alertblock}{Bariera wykładnicza}
+        Dla $n = 50$ algorytm o złożoności $O(2^n)$ wymaga ponad $1{,}12 \times 10^{15}$ operacji --- w praktyce staje się nieobliczalny.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SEKCJA 3: Klasyczne techniki i algorytmy
+% ============================================================================
+\section{Klasyczne techniki i algorytmy}
+
+% SLAJD 6: Wyszukiwanie binarne (lista numerowana enumerate, wzory, exampleblock, alertblock)
+\begin{frame}
+  \frametitle{Wyszukiwanie binarne (\emph{Binary Search})}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.51\textwidth}
+      {\small\textbf{Przebieg algorytmu} (tablica $A[0 \dots n-1]$, szukana wartość $x$):}
+      \begin{enumerate}\small\setlength{\itemsep}{3pt}
+        \item Ustaw granice przedziału: $l \leftarrow 0$, $p \leftarrow n - 1$.
+        \item Dopóki $l \le p$, wyznacz indeks środkowy:
+              \[
+                m = \left\lfloor \frac{l + p}{2} \right\rfloor.
+              \]
+        \item Jeśli $A[m] = x$, zwróć pozycję $m$ i zakończ.
+        \item Jeśli $A[m] < x$, ustaw $l \leftarrow m + 1$; w przeciwnym razie $p \leftarrow m - 1$.
+        \item Jeśli $l > p$, element $x$ nie występuje w tablicy.
+      \end{enumerate}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Analiza złożoności}
+        \small
+        W każdym kroku przedział maleje dwukrotnie:
+        \vspace{-0.15cm}
+        \[
+          T(n) = T(\tfrac{n}{2}) + O(1) \implies T(n) = O(\log_2 n).
+        \]
+      \end{block}
+      \vspace{0.1cm}
+      \begin{exampleblock}{Skala przyspieszenia}
+        \small
+        Dla $n = 1\,000\,000$ elementów wystarczy najwyżej $\lceil \log_2(10^6) \rceil = 20$ porównań.
+      \end{exampleblock}
+      \vspace{0.1cm}
+      \begin{alertblock}{Warunek konieczny}
+        \small
+        Tablica wejściowa $A$ \textbf{musi być posortowana} przed uruchomieniem wyszukiwania.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLAJD 7: Merge Sort (2 kolumny, ZAŁĄCZONY OBRAZEK, lista numerowana, wzór rekurencyjny)
+\begin{frame}
+  \frametitle{Dziel i zwyciężaj: Sortowanie przez scalanie (\emph{Merge Sort})}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      \centering
+      \includegraphics[width=\textwidth]{images/mergesort_tree.png}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      {\small\textbf{Trzy etapy paradygmatu:}}
+      \begin{enumerate}\small\setlength{\itemsep}{3pt}
+        \item \textbf{Podziel} --- rozbij tablicę na dwie równe podtablice.
+        \item \textbf{Zwyciężaj} --- posortuj rekurencyjnie obie części.
+        \item \textbf{Połącz} --- scal posortowane ciągi w czasie liniowym $\Theta(n)$.
+      \end{enumerate}
+      \vspace{0.1cm}
+      \begin{block}{Równanie rekurencyjne}
+        \small
+        Na mocy twierdzenia o rekurencji głównej:
+        \vspace{-0.15cm}
+        \[
+          T(n) = 2T\!\left(\tfrac{n}{2}\right) + \Theta(n) = \Theta(n \log n).
+        \]
+        Algorytm jest \textbf{stabilny}, a jego złożoność pamięciowa wynosi $O(n)$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLAJD 8: Porównanie algorytmów sortowania (tabela, wzór dolnej granicy, alertblock)
+\begin{frame}
+  \frametitle{Porównanie wybranych algorytmów sortowania}
+  \centering
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Algorytm} & \textbf{Najlepszy} & \textbf{Średni} & \textbf{Pesymistyczny} & \textbf{Pamięć / Stabilność} \\
+    \midrule
+    Bubble Sort & $O(n)$ & $O(n^2)$ & $O(n^2)$ & $O(1)$ / Tak \\
+    Insertion Sort & $O(n)$ & $O(n^2)$ & $O(n^2)$ & $O(1)$ / Tak \\
+    \textbf{Merge Sort} & $O(n \log n)$ & $O(n \log n)$ & $O(n \log n)$ & $O(n)$ / Tak \\
+    \textbf{Quick Sort} & $O(n \log n)$ & $O(n \log n)$ & $O(n^2)$ & $O(\log n)$ / Nie \\
+    \textbf{Heap Sort} & $O(n \log n)$ & $O(n \log n)$ & $O(n \log n)$ & $O(1)$ / Nie \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.35cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Dolna granica sortowania przez porównania}
+        Każde drzewo decyzyjne rozróżniające $n!$ permutacji ma wysokość:
+        \[
+          h \ge \log_2(n!) = \Omega(n \log n).
+        \]
+      \end{block}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{alertblock}{Przypadek pesymistyczny Quick Sorta}
+        Niekorzystny wybór elementu osiowego (\emph{pivota}) dla danych już posortowanych degraduje czas działania do $O(n^2)$.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ============================================================================
+% SEKCJA 4: Algorytmy grafowe i podsumowanie
+% ============================================================================
+\section{Algorytmy grafowe i podsumowanie}
+
+% SLAJD 9: Algorytm Dijkstry (2 kolumny, grafika wektorowa TikZ, enumerate, wzór relaksacji, alertblock)
+\begin{frame}
+  \frametitle{Algorytmy grafowe: Algorytm Dijkstry}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \vspace{0.1cm}
+      \begin{tikzpicture}[
+        scale=0.95,
+        node style/.style={circle, draw=PrimaryNavy, fill=SoftNavyBg, very thick, minimum size=8.5mm, font=\bfseries\small, text=PrimaryNavy},
+        path node/.style={circle, draw=AccentTeal, fill=AccentTeal, very thick, minimum size=8.5mm, font=\bfseries\small, text=white},
+        edge style/.style={-{Stealth[length=2.4mm]}, thick, draw=gray!75},
+        path edge/.style={-{Stealth[length=2.6mm]}, line width=1.8pt, draw=AccentTeal},
+        weight/.style={fill=white, inner sep=1.5pt, font=\footnotesize\bfseries, text=TextDark}
+      ]
+        \node[path node] (A) at (0, 2.0) {A};
+        \node[path node] (B) at (2.2, 3.4) {B};
+        \node[node style] (C) at (2.2, 0.5) {C};
+        \node[path node] (D) at (4.6, 2.6) {D};
+        \node[path node] (E) at (4.8, 0.4) {E};
+
+        \draw[path edge] (A) -- node[weight, above left=-1pt] {2} (B);
+        \draw[edge style] (A) -- node[weight, below left=-1pt] {6} (C);
+        \draw[edge style] (B) -- node[weight, left=1pt] {3} (C);
+        \draw[path edge] (B) -- node[weight, above=1pt] {3} (D);
+        \draw[edge style] (C) -- node[weight, below=1pt] {4} (E);
+        \draw[edge style] (C) -- node[weight, above left=-2pt] {2} (D);
+        \draw[path edge] (D) -- node[weight, right=1pt] {1} (E);
+      \end{tikzpicture}
+      \vspace{0.2cm}
+      \begin{exampleblock}{Najkrótsza ścieżka $A \to E$}
+        Ścieżka $A \to B \to D \to E$ ma łączny koszt $2 + 3 + 1 = \mathbf{6}$ (wyróżniona kolorem).
+      \end{exampleblock}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      {\small\textbf{Kroki algorytmu (z kolejką priorytetową):}}
+      \begin{enumerate}\small\setlength{\itemsep}{2pt}
+        \item Ustaw $d[s] = 0$ oraz $d[v] = \infty$ dla $v \neq s$.
+        \item Wybierz nieodwiedzony wierzchołek $u$ o najmniejszym $d[u]$.
+        \item Dla każdej krawędzi $(u, v)$ wykonaj \textbf{relaksację}:
+              \vspace{-0.15cm}
+              \[
+                d[v] = \min\big(d[v],\; d[u] + w(u, v)\big).
+              \]
+      \end{enumerate}
+      \vspace{-0.1cm}
+      {\small Złożoność z kopcem binarnym: $O\big((|V| + |E|)\log |V|\big)$.}
+      \vspace{0.15cm}
+      \begin{alertblock}{Ograniczenie wag}
+        \small
+        Algorytm wymaga nieujemnych wag krawędzi: $w(u, v) \ge 0$. Dla wag ujemnych stosuje się algorytm Bellmana--Forda.
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% SLAJD 10: Podsumowanie (itemize, block, exampleblock)
+\begin{frame}
+  \frametitle{Podsumowanie}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.52\textwidth}
+      \textbf{Najważniejsze wnioski:}
+      \begin{itemize}
+        \item Wybór odpowiedniego algorytmu ma znacznie większy wpływ na wydajność niż sam sprzęt.
+        \item Notacja asymptotyczna pozwala obiektywnie porównywać skalowalność rozwiązań.
+        \item Paradygmat \emph{dziel i zwyciężaj} redukuje złożoność wielu problemów z $O(n^2)$ do $O(n \log n)$ lub $O(\log n)$.
+        \item Struktury danych (kopce, tablice posortowane, listy sąsiedztwa) bezpośrednio decydują o koszcie obliczeń.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Kryteria doboru algorytmu}
+        Przed implementacją należy ocenić:
+        \begin{itemize}
+          \item oczekiwany rozmiar danych $n$,
+          \item wymagania pamięciowe i stabilność,
+          \item strukturę danych wejściowych.
+        \end{itemize}
+      \end{block}
+      \vspace{0.2cm}
+      \begin{exampleblock}{Zastosowania w praktyce}
+        Nawigacja GPS (grafy), silniki baz danych (indeksy B-drzew), kompresja multimediów oraz kryptografia.
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  \centering
+  \textbf{\large\color{PrimaryNavy} Dziękuję za uwagę!}
+\end{frame}
+
+\end{document}
