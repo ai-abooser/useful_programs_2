@@ -1,0 +1,176 @@
+\documentclass[11pt,a4paper]{article}
+
+% --- Kodowanie i język polski ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+
+% --- Układ strony i wymuszanie pozycji obiektów [H] ---
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{float}
+
+% --- Formatowanie tekstu (przekreślenia bez zamiany kursywy na podkreślenie) ---
+\usepackage[normalem]{ulem}
+
+% --- Matematyka i symbole (w tym kwadraciki do checkboxów) ---
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% --- Tabele i grafiki ---
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+% --- Bloki kodu źródłowego ---
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{upquote}
+
+% --- Konfiguracja wyglądu kodu Python ---
+\definecolor{codebg}{rgb}{0.96,0.96,0.96}
+\definecolor{codekw}{rgb}{0.0,0.35,0.65}
+\definecolor{codestr}{rgb}{0.65,0.1,0.1}
+\definecolor{codecomm}{rgb}{0.3,0.5,0.3}
+
+\lstset{
+    language=Python,
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\small,
+    keywordstyle=\color{codekw}\bfseries,
+    stringstyle=\color{codestr},
+    commentstyle=\color{codecomm}\itshape,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    stepnumber=1,
+    numbersep=8pt,
+    frame=single,
+    rulecolor=\color{gray!40},
+    breaklines=true,
+    showstringspaces=false,
+    upquote=true,
+    tabsize=4
+}
+
+% --- Hiperłącza (zawsze jako ostatni pakiet w preambule) ---
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=black]{hyperref}
+
+\begin{document}
+
+\section{Moja historia}
+
+\subsection{Boze to sie wydarzylo NAPRAWDE!!!}
+
+\subsubsection{Ausmerzer}
+
+Byłam sobie na \textbf{Wyspie Słodowej} i tam bylo takie spotkanie, taki zlot, takie \textbf{wydarzenie} -- zaistniał w naszym pięknym \textbf{MIEŚCIE} największy \textit{Duńczyk} naszego regionu -- \textit{Adrian Zandberg!}
+
+\sout{Nie należe do Partii Razem!!!}
+
+\subsection{O mnie............}
+
+\subsubsection{Zainteresowania!}
+
+\begin{itemize}
+    \item \textit{Anime}
+    \item Granie po zajęciach lan party cs 1.6 w sali mam nadzieje ze prowadzący pozwoli
+    \item Przekonywanie ludzi do tego żeby dołączyli do lan party
+\end{itemize}
+
+\subsubsection{Czego nienawidze \texorpdfstring{\sout{od najbardziej do najmniej}}{od najbardziej do najmniej}}
+
+\begin{enumerate}
+    \item \textbf{AI}
+    \item Zdrowego jedzenia
+    \item Jak mi kot próbował zjeść ładowarkę
+\end{enumerate}
+
+\subsubsection{Inne ciekawostki}
+
+\begin{itemize}
+    \item[$\square$] 120 iq
+    \item[$\square$] brak długów
+    \item[$\boxtimes$] 7 spraw sądowych
+\end{itemize}
+
+\section{Analiza Wszechświata}
+
+\subsection{Porównanie Polski do LLM}
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Cecha} & \textbf{Polska} & \textbf{LLM} \\
+        \midrule
+        Pomaga? & Socjal & Nie xd \\
+        Marnuje wode? & Tak & Tak! \\
+        Tworzy niesamowitą przyszłość? & Zależy & Nie \\
+        \bottomrule
+    \end{tabular}
+    \caption{Porównanie Polski do LLM}
+    \label{tab:polska-llm}
+\end{table}
+
+\subsection{SQL Injection}
+
+\begin{lstlisting}
+import sqlite3
+
+db = sqlite3.connect(':memory:')
+cursor = db.cursor()
+
+username = "admin' --"
+query = f"SELECT * FROM users WHERE username='{username}'"
+cursor.execute(query)
+\end{lstlisting}
+
+\subsection{Moje ulubione WZORKI HAHAHAHAHHAHAA}
+
+\[
+\forall \epsilon > 0\ \exists \delta > 0:\ 0 < |x-a| < \delta \Rightarrow |f(x)-L| < \epsilon
+\]
+
+\[
+\sum_{n=1}^{\infty} n = -\frac{1}{12}
+\]
+
+\[
+f'(x_0) = \lim_{\Delta x \to 0} \frac{\Delta y}{\Delta x} = \lim_{\Delta x \to 0} \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}
+\]
+
+\subsection{Co bym najchętniej zabiła?}
+
+Definicja całki Riemanna mówi, że całka oznaczona jest granicą sum prostokątów:
+
+\[
+\int_a^b f(x)\,dx = \lim_{n \to \infty} \sum_{i=1}^{n} f(\xi_i)\,\Delta x_i
+\]
+
+\noindent gdzie:
+\begin{itemize}
+    \item $[a,b]$ to przedział całkowania,
+    \item $\Delta x_i$ to szerokość $i$-tego przedziału,
+    \item $\xi_i$ to punkt w przedziale,
+    \item suma po wszystkich prostokątach przybliża pole pod krzywą.
+\end{itemize}
+
+\subsection{Co natomiast kocham?!?!?!?!??!}
+
+Mój \textbf{ulubiony} wzór to bez żadnego cienia wątpliwości $E^2 = (pc)^2 + (mc^2)^2$
+
+Na drugim miejscu znajduje się moje beloved równanie funkcji falowej: $\Psi(x,t) = A \sin(kx - \omega t + \phi)$
+
+\subsection{Troche randomowego shitpostu!}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{wykres.png}
+    \caption{Nienawidze tego}
+    \label{fig:wykres}
+\end{figure}
+
+\subsubsection{Sponsor}
+
+\href{http://colab.research.google.com}{Sponsorem} tego repozytorium jest Google Colab!
+
+\end{document}
