@@ -1,0 +1,185 @@
+% ============================================================================
+% preamble.tex — Preambuła projektu „Praca domowa” (Overleaf / pdfLaTeX)
+% ============================================================================
+
+% --- Kodowanie i język polski ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% --- Układ strony i marginesy ---
+\usepackage[a4paper, top=2.4cm, bottom=2.4cm, left=2.3cm, right=2.3cm, headheight=24pt]{geometry}
+
+% --- Pakiety matematyczne ---
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+
+% --- Kolory, ramki, listy, tabele i grafika ---
+\usepackage[dvipsnames, svgnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usetikzlibrary{babel, arrows.meta, calc, decorations.pathreplacing}
+
+% --- Nagłówki, stopki i numeracja stron ---
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+
+% --- Hiperłącza (zawsze jako jeden z ostatnich pakietów) ---
+\usepackage[unicode, colorlinks=true, linkcolor=primaryNavy, urlcolor=theoryTeal, citecolor=primaryNavy]{hyperref}
+
+% ============================================================================
+% Paleta kolorów (stonowana, akademicka, czytelna również w druku)
+% ============================================================================
+\definecolor{primaryNavy}{HTML}{1B365D}
+\definecolor{theoryTeal}{HTML}{1F6E75}
+\definecolor{answerGreen}{HTML}{246A47}
+\definecolor{noteSlate}{HTML}{556070}
+\definecolor{lightBgNavy}{HTML}{F3F6FA}
+\definecolor{lightBgTeal}{HTML}{F1F8F8}
+\definecolor{lightBgGreen}{HTML}{F1F8F4}
+\definecolor{lightBgSlate}{HTML}{F6F7F9}
+
+% ============================================================================
+% Własne makra matematyczne i typograficzne
+% ============================================================================
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\DeclareMathOperator{\arctg}{arc\,tg}
+\newcommand{\eps}{\varepsilon}
+
+% Ujednolicone odstępy w listach
+\setlist[itemize]{topsep=4pt, itemsep=3pt, parsep=0pt}
+\setlist[enumerate]{topsep=4pt, itemsep=4pt, parsep=0pt}
+
+% ============================================================================
+% Nagłówki i stopki strony
+% ============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{noteSlate}\textsc{Analiza Matematyczna I} --- Lista 4}
+\fancyhead[R]{\small\color{noteSlate}Praca domowa}
+\fancyfoot[C]{\small\color{noteSlate}Strona \thepage\ z \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{primaryNavy!30}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+
+% Styl pierwszej strony (bez nagłówka)
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \fancyfoot[C]{\small\color{noteSlate}Strona \thepage\ z \pageref{LastPage}}
+    \renewcommand{\headrulewidth}{0pt}
+}
+
+% ============================================================================
+% Formatowanie sekcji (nagłówków zadań)
+% ============================================================================
+\usepackage{titlesec}
+\titleformat{\section}
+    {\Large\bfseries\color{primaryNavy}}
+    {\thesection.}{0.6em}{}
+    [\vspace{2pt}{\color{primaryNavy!40}\titlerule[0.8pt]}]
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+
+\titleformat{\subsection}
+    {\large\bfseries\color{primaryNavy!85}}
+    {\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+
+% ============================================================================
+% Dedykowane ramki (tcolorbox) na strukturę każdego zadania:
+%   1) tresc      — przypomnienie treści zadania
+%   2) teoria     — najważniejsze wzory, definicje i twierdzenia
+%   3) odpowiedz  — wyróżniony wniosek / odpowiedź końcowa
+%   4) uwaga      — dodatkowy komentarz lub dowód pomocniczy
+% ============================================================================
+\tcbset{
+    commonbox/.style={
+        enhanced,
+        breakable,
+        boxrule=0.6pt,
+        arc=3pt,
+        left=10pt,
+        right=10pt,
+        top=7pt,
+        bottom=7pt,
+        before skip=8pt,
+        after skip=10pt
+    }
+}
+
+\newtcolorbox{tresc}[1][Treść zadania]{
+    commonbox,
+    colback=lightBgNavy,
+    colframe=primaryNavy!40,
+    borderline west={3.5pt}{0pt}{primaryNavy},
+    title={\textbf{#1}},
+    coltitle=primaryNavy,
+    colbacktitle=primaryNavy!10,
+    attach boxed title to top left={yshift=-2mm, xshift=10pt},
+    boxed title style={
+        colframe=primaryNavy!40,
+        arc=2pt,
+        boxrule=0.5pt,
+        left=6pt, right=6pt, top=2pt, bottom=2pt
+    },
+    top=10pt
+}
+
+\newtcolorbox{teoria}[1][Najważniejsze wzory i teoria]{
+    commonbox,
+    colback=lightBgTeal,
+    colframe=theoryTeal!45,
+    borderline west={3.5pt}{0pt}{theoryTeal},
+    title={\textbf{#1}},
+    coltitle=theoryTeal,
+    colbacktitle=theoryTeal!12,
+    attach boxed title to top left={yshift=-2mm, xshift=10pt},
+    boxed title style={
+        colframe=theoryTeal!45,
+        arc=2pt,
+        boxrule=0.5pt,
+        left=6pt, right=6pt, top=2pt, bottom=2pt
+    },
+    top=10pt
+}
+
+\newtcolorbox{odpowiedz}[1][Odpowiedź / Wniosek]{
+    commonbox,
+    colback=lightBgGreen,
+    colframe=answerGreen!50,
+    borderline west={3.5pt}{0pt}{answerGreen},
+    title={\textbf{#1}},
+    coltitle=answerGreen,
+    colbacktitle=answerGreen!12,
+    attach boxed title to top left={yshift=-2mm, xshift=10pt},
+    boxed title style={
+        colframe=answerGreen!50,
+        arc=2pt,
+        boxrule=0.5pt,
+        left=6pt, right=6pt, top=2pt, bottom=2pt
+    },
+    top=10pt
+}
+
+\newtcolorbox{uwaga}[1][Uwaga dodatkowa]{
+    commonbox,
+    colback=lightBgSlate,
+    colframe=noteSlate!35,
+    borderline west={2.5pt}{0pt}{noteSlate},
+    fonttitle=\bfseries\small,
+    coltitle=noteSlate,
+    title={#1},
+    colbacktitle=lightBgSlate,
+    attach title to upper={\par\vspace{3pt}},
+    fontupper=\small
+}
+
+% Makro do wyróżniania kolejnych kroków rozwiązania
+\newcommand{\krok}[1]{%
+    \par\vspace{6pt}\noindent%
+    {\color{primaryNavy}\bfseries\sffamily #1}\par\vspace{2pt}\noindent%
+}

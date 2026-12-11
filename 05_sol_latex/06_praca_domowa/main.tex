@@ -1,0 +1,91 @@
+% ============================================================================
+% main.tex — Główny plik projektu „Praca domowa” (Overleaf / pdfLaTeX)
+% ============================================================================
+\documentclass[11pt, a4paper]{article}
+
+\input{preamble}
+
+% Metadane PDF
+\hypersetup{
+    pdftitle={Praca domowa — Analiza Matematyczna I, Lista 4},
+    pdfauthor={Lucyna},
+    pdfsubject={Szeregi liczbowe — rozwiązania zadań z Listy 4}
+}
+
+\begin{document}
+\thispagestyle{firstpage}
+
+% ============================================================================
+% Elegancki nagłówek dokumentu
+% ============================================================================
+\begin{tcolorbox}[
+    enhanced,
+    colback=primaryNavy,
+    colframe=primaryNavy,
+    arc=4pt,
+    left=16pt, right=16pt, top=16pt, bottom=16pt
+]
+    {\color{white!80}\small\textsc{Uniwersytet Wrocławski $\cdot$ Wydział Fizyki i Astronomii}}\\[4pt]
+    {\color{white}\LARGE\bfseries Praca domowa --- Lista 4}\\[4pt]
+    {\color{white!90}\large Analiza Matematyczna I (I rok Fizyki i Astronomii): Szeregi liczbowe}
+\end{tcolorbox}
+
+\vspace{4pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}ll@{\hspace{1.4cm}}ll@{}}
+    \textbf{Autorka:} & Lucyna & \textbf{Autor listy zadań:} & Robert Olkiewicz \\
+    % (Powyżej możesz dopisać swoje nazwisko i numer indeksu)
+    \textbf{Przedmiot:} & Analiza Matematyczna I & \textbf{Zakres:} & Zadania 1--7 (Lista 4) \\
+\end{tabular}
+\end{center}
+\vspace{4pt}
+
+\begin{uwaga}[Konwencja indeksowania szeregów]
+W całym opracowaniu, zgodnie ze standardem przyjętym na liście zadań (gdzie w wyrazach ogólnych występują m.in.\ dzielenie przez $n$ oraz pierwiastek $\sqrt[n]{\,\cdot\,}$), rozważamy szeregi liczbowe sumowane od $n = 1$, tj.\ postaci $\sum_{n=1}^{\infty} a_n$. Dla każdego zadania podano kolejno: przypomnienie jego treści, zestawienie użytych twierdzeń i wzorów, szczegółowe rozwiązanie krok po kroku oraz odpowiedź końcową.
+\end{uwaga}
+
+% Spis treści z klikalnymi odnośnikami
+\vspace{2pt}
+\tableofcontents
+\vspace{10pt}
+{\color{primaryNavy!30}\hrule height 0.6pt}
+
+% ============================================================================
+% Kolejne zadania (modularna struktura projektu)
+% ============================================================================
+\input{zadania/zad1}
+\input{zadania/zad2}
+\input{zadania/zad3}
+\input{zadania/zad4}
+\input{zadania/zad5}
+\input{zadania/zad6}
+\input{zadania/zad7}
+
+% ============================================================================
+% Zbiorcza tabela podsumowująca wyniki
+% ============================================================================
+\section*{Podsumowanie wyników Listy 4}
+\addcontentsline{toc}{section}{Podsumowanie wyników Listy 4}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.38}
+\small
+\begin{tabularx}{\linewidth}{@{}c l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.3cm}@{}}
+    \toprule
+    \textbf{Zad.} & \textbf{Badany szereg / zagadnienie} & \textbf{Główna metoda} & \textbf{Wynik} \\
+    \midrule
+    1 & $\displaystyle\sum_{n=1}^{\infty} \frac{c^n}{n!}$ \ ($c \in \R_+$) & Kryterium d'Alemberta i war.\ konieczny & Zbieżny; $\dfrac{c^n}{n!} \to 0$ \\[8pt]
+    2 & $\displaystyle\sum_{n=1}^{\infty} \frac{n^k}{c^n}$ \ ($k \in \N$, $c > 1$) & Kryterium d'Alemberta i war.\ konieczny & Zbieżny; $\dfrac{n^k}{c^n} \to 0$ \\[8pt]
+    3 & $\displaystyle\sum_{n=1}^{\infty} \frac{1}{4n^2 - 1}$ & Ułamki proste i suma teleskopowa & Zbieżny; $S = \dfrac{1}{2}$ \\[8pt]
+    4 & $\displaystyle\sum_{n=1}^{\infty} \frac{c^n n!}{n^n}$ \ ($c > 0$) & Kryt.\ d'Alemberta; dla $c=e$ war.\ kon. & Zbieżny dla $c < e$; rozbieżny dla $c \ge e$ \\[8pt]
+    5a & $\displaystyle\sum_{n=1}^{\infty} \ln\!\left(1 + \frac{1}{n}\right)$ & Suma teleskopowa / kryt.\ ilorazowe & Rozbieżny \\[8pt]
+    5b & $\displaystyle\sum_{n=1}^{\infty} \frac{(\arctg n)^n}{2^n}$ & Kryterium Cauchy'ego ($\pi/4 < 1$) & Zbieżny \\[8pt]
+    5c & $\displaystyle\sum_{n=1}^{\infty} \left(\sqrt{n^2 + 1} - n\right)$ & Sprzężenie i kryterium ilorazowe & Rozbieżny \\[8pt]
+    6 & $\displaystyle\sum_{n=1}^{\infty} (-1)^{n-1}\!\left(\sqrt[n]{3} - 1\right)$ & Kryt.\ Leibniza i kryt.\ porównawcze & Zbieżny warunkowo (nie bezwzględnie) \\[8pt]
+    7 & Odbijająca się piłka ($h_0 = 1\,\mathrm{m}$) & Energia mechaniczna i szereg geom. & $T = (4 + 3\sqrt{2})\sqrt{\dfrac{h_0}{g}} \approx 2{,}63\,\mathrm{s}$ \\
+    \bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}

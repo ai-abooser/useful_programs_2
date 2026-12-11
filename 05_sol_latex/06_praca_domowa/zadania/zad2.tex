@@ -1,0 +1,67 @@
+% ============================================================================
+% zadania/zad2.tex — Zadanie 2
+% ============================================================================
+\section{Szereg \texorpdfstring{$\sum n^k / c^n$}{n\^{}k / c\^{}n} i granica jego wyrazu ogólnego}
+
+\begin{tresc}[Treść zadania 2]
+Niech $k \in \N$ i $c > 1$. Wykaż, że szereg o wyrazie ogólnym $a_n = \dfrac{n^k}{c^n}$ jest zbieżny. Wywnioskuj stąd, że $\dfrac{n^k}{c^n} \to 0$.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Kryterium d'Alemberta:} Dla szeregu o wyrazach dodatnich $a_n > 0$, jeśli $g = \lim_{n \to \infty} \dfrac{a_{n+1}}{a_n} < 1$, to szereg $\sum_{n=1}^{\infty} a_n$ jest zbieżny.
+    \item \textbf{Arytmetyka granic dla ustalonej potęgi:} Dla każdej ustalonej liczby $k \in \N$ (zarówno $k = 0$, jak i $k \ge 1$) zachodzi
+    \[
+        \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^k = (1 + 0)^k = 1.
+    \]
+    \item \textbf{Warunek konieczny zbieżności szeregu:} Zbieżność szeregu $\sum_{n=1}^{\infty} a_n$ implikuje $\lim_{n \to \infty} a_n = 0$.
+\end{itemize}
+\end{teoria}
+
+\subsection*{Rozwiązanie krok po kroku}
+
+\krok{Krok 1. Sprawdzenie dodatniości wyrazów}
+Dla każdego ustalonego $k \in \N$ (w obu konwencjach: $0 \in \N$ oraz $0 \notin \N$), $c > 1$ oraz $n \ge 1$ mamy $n^k > 0$ i $c^n > 0$, zatem
+\[
+    a_n = \frac{n^k}{c^n} > 0 \qquad \text{dla każdego } n \ge 1.
+\]
+
+\krok{Krok 2. Obliczenie ilorazu kolejnych wyrazów}
+Tworzymy iloraz $\dfrac{a_{n+1}}{a_n}$:
+\begin{align*}
+    \frac{a_{n+1}}{a_n}
+    &= \frac{\dfrac{(n+1)^k}{c^{n+1}}}{\dfrac{n^k}{c^n}}
+     = \frac{c^n}{c^{n+1}} \cdot \frac{(n+1)^k}{n^k} \\
+    &= \frac{1}{c} \cdot \left(\frac{n+1}{n}\right)^k
+     = \frac{1}{c} \left(1 + \frac{1}{n}\right)^k.
+\end{align*}
+
+\krok{Krok 3. Obliczenie granicy i zastosowanie kryterium d'Alemberta}
+Ponieważ $k \in \N$ jest ustalone, czynnik $\left(1 + \frac{1}{n}\right)^k$ jest iloczynem stałej liczby $k$ czynników zbieżnych do $1$ (a dla $k=0$ jest stale równy $1$). Przechodząc do granicy przy $n \to \infty$, otrzymujemy:
+\[
+    g = \lim_{n \to \infty} \frac{a_{n+1}}{a_n}
+      = \frac{1}{c} \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^k
+      = \frac{1}{c} \cdot 1
+      = \frac{1}{c}.
+\]
+Z założenia $c > 1$, skąd wynika nierówność $g = \dfrac{1}{c} < 1$. Na mocy kryterium d'Alemberta szereg $\sum_{n=1}^{\infty} \dfrac{n^k}{c^n}$ jest \textbf{zbieżny}.
+
+\krok{Krok 4. Wniosek o granicy ciągu}
+Z warunku koniecznego zbieżności szeregu natychmiast otrzymujemy:
+\[
+    \lim_{n \to \infty} \frac{n^k}{c^n} = 0.
+\]
+
+\begin{odpowiedz}
+Dla każdych $k \in \N$ i $c > 1$ szereg $\sum_{n=1}^{\infty} \dfrac{n^k}{c^n}$ jest \textbf{zbieżny} (ponieważ granica w kryterium d'Alemberta wynosi $\frac{1}{c} < 1$), a zatem $\lim\limits_{n \to \infty} \dfrac{n^k}{c^n} = 0$.
+\end{odpowiedz}
+
+\begin{uwaga}[Alternatywna metoda --- kryterium Cauchy'ego]
+Zbieżność tego szeregu można równoważnie wykazać kryterium Cauchy'ego, korzystając ze znanej granicy $\lim_{n \to \infty} \sqrt[n]{n} = 1$:
+\[
+    \lim_{n \to \infty} \sqrt[n]{\frac{n^k}{c^n}}
+    = \lim_{n \to \infty} \frac{\left(\sqrt[n]{n}\right)^k}{c}
+    = \frac{1^k}{c}
+    = \frac{1}{c} < 1.
+\]
+\end{uwaga}

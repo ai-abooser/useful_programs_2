@@ -1,0 +1,88 @@
+% ============================================================================
+% zadania/zad3.tex — Zadanie 3
+% ============================================================================
+\section{Szereg teleskopowy \texorpdfstring{$\sum \frac{1}{4n^2 - 1}$}{1/(4n\^{}2 - 1)} i obliczenie jego sumy}
+
+\begin{tresc}[Treść zadania 3]
+Wykaż, że szereg o wyrazie ogólnym $a_n = \dfrac{1}{4n^2 - 1}$ jest zbieżny i oblicz sumę tego szeregu.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Definicja zbieżności i sumy szeregu:} Ciąg $(S_N)_{N=1}^{\infty}$ określony wzorem
+    \[
+        S_N = \sum_{n=1}^{N} a_n
+    \]
+    nazywamy \emph{ciągiem sum częściowych} szeregu $\sum_{n=1}^{\infty} a_n$. Szereg jest zbieżny wtedy i tylko wtedy, gdy ciąg $(S_N)$ ma skończoną granicę $S \in \R$; liczbę $S = \lim_{N \to \infty} S_N$ nazywamy wówczas \emph{sumą szeregu}.
+    \item \textbf{Wzór skróconego mnożenia (różnica kwadratów):} $a^2 - b^2 = (a - b)(a + b)$.
+    \item \textbf{Metoda teleskopowania (szereg teleskopowy):} Jeżeli wyraz ogólny można zapisać w postaci $a_n = b_n - b_{n+1}$, to $N$-ta suma częściowa redukuje się do postaci
+    \[
+        S_N = \sum_{n=1}^{N} (b_n - b_{n+1}) = b_1 - b_{N+1}.
+    \]
+\end{itemize}
+\end{teoria}
+
+\subsection*{Rozwiązanie krok po kroku}
+
+\krok{Krok 1. Rozkład mianownika na czynniki i rozkład na ułamki proste}
+Dla każdego $n \ge 1$ mianownik $4n^2 - 1 \ge 3$ jest dodatni i rozkłada się ze wzoru na różnicę kwadratów:
+\[
+    4n^2 - 1 = (2n)^2 - 1^2 = (2n - 1)(2n + 1).
+\]
+Szukamy stałych $A, B \in \R$ takich, że dla wszystkich $n \ge 1$ zachodzi tożsamość:
+\[
+    \frac{1}{(2n - 1)(2n + 1)} = \frac{A}{2n - 1} + \frac{B}{2n + 1}.
+\]
+Sprowadzając prawą stronę do wspólnego mianownika, otrzymujemy:
+\[
+    \frac{1}{(2n - 1)(2n + 1)}
+    = \frac{A(2n + 1) + B(2n - 1)}{(2n - 1)(2n + 1)}
+    = \frac{2(A + B)\,n + (A - B)}{(2n - 1)(2n + 1)}.
+\]
+Porównując współczynniki przy odpowiednich potęgach $n$ w licznikach obu stron, dostajemy układ równań:
+\[
+    \begin{cases}
+        2(A + B) = 0, \\
+        A - B = 1.
+    \end{cases}
+\]
+Z pierwszego równania $B = -A$, a po podstawieniu do drugiego: $2A = 1$, czyli $A = \dfrac{1}{2}$ oraz $B = -\dfrac{1}{2}$. Zatem:
+\[
+    a_n = \frac{1}{4n^2 - 1} = \frac{1}{2}\left(\frac{1}{2n - 1} - \frac{1}{2n + 1}\right).
+\]
+
+\krok{Krok 2. Wyznaczenie $N$-tej sumy częściowej $S_N$}
+Korzystamy z otrzymanego rozkładu do obliczenia sumy pierwszych $N$ wyrazów szeregu ($N \ge 1$):
+\begin{align*}
+    S_N
+    &= \sum_{n=1}^{N} a_n
+     = \frac{1}{2} \sum_{n=1}^{N} \left(\frac{1}{2n - 1} - \frac{1}{2n + 1}\right) \\
+    &= \frac{1}{2}\left[
+        \left(1 - \frac{1}{3}\right)
+        + \left(\frac{1}{3} - \frac{1}{5}\right)
+        + \left(\frac{1}{5} - \frac{1}{7}\right)
+        + \dots
+        + \left(\frac{1}{2N - 1} - \frac{1}{2N + 1}\right)
+       \right].
+\end{align*}
+Zauważmy, że przyjmując $b_n = \dfrac{1}{2n - 1}$, mamy $b_{n+1} = \dfrac{1}{2(n+1) - 1} = \dfrac{1}{2n + 1}$. Wszystkie wyrazy pośrednie redukują się parami (suma teleskopowa), pozostawiając jedynie pierwszy i ostatni składnik:
+\[
+    S_N = \frac{1}{2}\left(1 - \frac{1}{2N + 1}\right) = \frac{N}{2N + 1}.
+\]
+
+\krok{Krok 3. Przejście do granicy przy $N \to \infty$}
+Obliczamy granicę ciągu sum częściowych:
+\[
+    S = \lim_{N \to \infty} S_N
+      = \lim_{N \to \infty} \frac{1}{2}\left(1 - \frac{1}{2N + 1}\right)
+      = \frac{1}{2}(1 - 0)
+      = \frac{1}{2}.
+\]
+Ponieważ granica $S = \dfrac{1}{2}$ jest skończona, jednocześnie udowodniliśmy zbieżność szeregu i wyznaczyliśmy jego dokładną sumę.
+
+\begin{odpowiedz}
+Szereg $\displaystyle\sum_{n=1}^{\infty} \frac{1}{4n^2 - 1}$ jest \textbf{zbieżny}, a jego suma wynosi
+\[
+    \sum_{n=1}^{\infty} \frac{1}{4n^2 - 1} = \frac{1}{2}.
+\]
+\end{odpowiedz}

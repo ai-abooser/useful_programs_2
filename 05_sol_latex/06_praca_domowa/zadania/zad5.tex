@@ -1,0 +1,110 @@
+% ============================================================================
+% zadania/zad5.tex — Zadanie 5
+% ============================================================================
+\section{Badanie zbieżności wybranych szeregów o wyrazach dodatnich}
+
+\begin{tresc}[Treść zadania 5]
+Zbadaj zbieżność szeregu o wyrazie ogólnym:
+\begin{enumerate}[label=\alph*)]
+    \item $a_n = \ln\!\left(1 + \dfrac{1}{n}\right)$,
+    \item $a_n = \dfrac{(\arctg n)^n}{2^n}$,
+    \item $a_n = \sqrt{n^2 + 1} - n$.
+\end{enumerate}
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Własność logarytmu:} Dla $x, y > 0$ zachodzi $\ln\!\left(\dfrac{x}{y}\right) = \ln x - \ln y$.
+    \item \textbf{Kryterium ilorazowe (asymptotyczne):} Niech $\sum_{n=1}^{\infty} a_n$ oraz $\sum_{n=1}^{\infty} b_n$ będą szeregami o wyrazach dodatnich. Jeżeli istnieje granica
+    \[
+        K = \lim_{n \to \infty} \frac{a_n}{b_n} \in (0, +\infty),
+    \]
+    to oba szeregi są jednocześnie zbieżne albo jednocześnie rozbieżne.
+    \item \textbf{Szereg harmoniczny:} Szereg $\sum_{n=1}^{\infty} \dfrac{1}{n}$ jest \textbf{rozbieżny}.
+    \item \textbf{Kryterium Cauchy'ego:} Dla szeregu o wyrazach nieujemnych ($a_n \ge 0$), jeżeli istnieje granica $g = \lim_{n \to \infty} \sqrt[n]{a_n}$, to dla $g < 1$ szereg jest \textbf{zbieżny}, a dla $g > 1$ jest \textbf{rozbieżny}.
+    \item \textbf{Granica funkcji arcus tangens:} $\lim\limits_{x \to +\infty} \arctg x = \dfrac{\pi}{2}$.
+    \item \textbf{Mnożenie przez wyrażenie sprzężone:} Dla $A, B \ge 0$ (nie oba równe $0$) zachodzi $\sqrt{A} - \sqrt{B} = \dfrac{A - B}{\sqrt{A} + \sqrt{B}}$.
+\end{itemize}
+\end{teoria}
+
+\subsection*{Rozwiązanie krok po kroku}
+
+\krok{Podpunkt a) \quad $a_n = \ln\!\left(1 + \dfrac{1}{n}\right)$}
+\emph{Krok 1. Przekształcenie wyrazu ogólnego do postaci teleskopowej.}
+Dla każdego $n \ge 1$ sprowadzamy argument logarytmu do wspólnego mianownika i korzystamy z własności logarytmu ilorazu:
+\[
+    a_n = \ln\!\left(1 + \frac{1}{n}\right) = \ln\!\left(\frac{n + 1}{n}\right) = \ln(n + 1) - \ln n.
+\]
+\emph{Krok 2. Obliczenie $N$-tej sumy częściowej i jej granicy.}
+Sumujemy wyrazy od $n = 1$ do $N$:
+\begin{align*}
+    S_N
+    &= \sum_{n=1}^{N} \bigl(\ln(n + 1) - \ln n\bigr) \\
+    &= (\ln 2 - \ln 1) + (\ln 3 - \ln 2) + \dots + \bigl(\ln(N + 1) - \ln N\bigr) \\
+    &= \ln(N + 1) - \ln 1 = \ln(N + 1).
+\end{align*}
+Przechodząc do granicy przy $N \to \infty$, otrzymujemy:
+\[
+    \lim_{N \to \infty} S_N = \lim_{N \to \infty} \ln(N + 1) = +\infty.
+\]
+Ciąg sum częściowych rozbiega do $+\infty$, zatem szereg jest \textbf{rozbieżny}.
+
+\begin{uwaga}[Alternatywa dla podpunktu a) --- kryterium ilorazowe]
+Porównując $a_n = \ln\!\left(1 + \frac{1}{n}\right) > 0$ z wyrazem szeregu harmonicznego $b_n = \frac{1}{n} > 0$, dostajemy:
+\[
+    \lim_{n \to \infty} \frac{a_n}{b_n}
+    = \lim_{n \to \infty} n \ln\!\left(1 + \frac{1}{n}\right)
+    = \lim_{n \to \infty} \ln\!\left(1 + \frac{1}{n}\right)^n
+    = \ln e = 1 \in (0, +\infty).
+\]
+Z rozbieżności szeregu harmonicznego wynika rozbieżność badanego szeregu.
+\end{uwaga}
+
+\krok{Podpunkt b) \quad $a_n = \dfrac{(\arctg n)^n}{2^n}$}
+\emph{Krok 1. Sprawdzenie założeń kryterium Cauchy'ego.}
+Dla każdego $n \ge 1$ mamy $\arctg n \in \left[\frac{\pi}{4}, \frac{\pi}{2}\right)$, więc $a_n > 0$. Ze względu na wykładnik $n$ w liczniku i mianowniku naturalnym wyborem jest kryterium Cauchy'ego.
+
+\emph{Krok 2. Obliczenie $\sqrt[n]{a_n}$ i granicy przy $n \to \infty$.}
+\[
+    \sqrt[n]{a_n}
+    = \sqrt[n]{\frac{(\arctg n)^n}{2^n}}
+    = \frac{\arctg n}{2}.
+\]
+Korzystając z granicy $\lim_{n \to \infty} \arctg n = \dfrac{\pi}{2}$, obliczamy:
+\[
+    g = \lim_{n \to \infty} \sqrt[n]{a_n}
+      = \lim_{n \to \infty} \frac{\arctg n}{2}
+      = \frac{\pi/2}{2}
+      = \frac{\pi}{4}.
+\]
+Ponieważ $\pi \approx 3{,}14159 < 4$, zachodzi $g = \dfrac{\pi}{4} \approx 0{,}7854 < 1$. Na mocy kryterium Cauchy'ego szereg jest \textbf{zbieżny}.
+
+\krok{Podpunkt c) \quad $a_n = \sqrt{n^2 + 1} - n$}
+\emph{Krok 1. Przekształcenie wyrazu ogólnego przez sprzężenie.}
+Dla każdego $n \ge 1$ mamy $\sqrt{n^2 + 1} > \sqrt{n^2} = n$, więc $a_n > 0$. Mnożymy i dzielimy wyraz ogólny przez wyrażenie sprzężone $\sqrt{n^2 + 1} + n$:
+\[
+    a_n
+    = \left(\sqrt{n^2 + 1} - n\right) \cdot \frac{\sqrt{n^2 + 1} + n}{\sqrt{n^2 + 1} + n}
+    = \frac{(n^2 + 1) - n^2}{\sqrt{n^2 + 1} + n}
+    = \frac{1}{\sqrt{n^2 + 1} + n}.
+\]
+\emph{Krok 2. Zastosowanie kryterium ilorazowego z szeregiem harmonicznym.}
+Ponieważ dla dużych $n$ mianownik zachowuje się jak $2n$, porównujemy badany szereg z rozbieżnym szeregiem harmonicznym $\sum_{n=1}^{\infty} b_n$, gdzie $b_n = \dfrac{1}{n} > 0$:
+\begin{align*}
+    K = \lim_{n \to \infty} \frac{a_n}{b_n}
+    &= \lim_{n \to \infty} \frac{\dfrac{1}{\sqrt{n^2 + 1} + n}}{\dfrac{1}{n}}
+     = \lim_{n \to \infty} \frac{n}{\sqrt{n^2 + 1} + n} \\
+    &= \lim_{n \to \infty} \frac{n}{n\left(\sqrt{1 + \dfrac{1}{n^2}} + 1\right)}
+     = \lim_{n \to \infty} \frac{1}{\sqrt{1 + \dfrac{1}{n^2}} + 1}
+     = \frac{1}{\sqrt{1 + 0} + 1}
+     = \frac{1}{2}.
+\end{align*}
+Ponieważ $K = \dfrac{1}{2} \in (0, +\infty)$, a szereg harmoniczny $\sum_{n=1}^{\infty} \dfrac{1}{n}$ jest rozbieżny, na mocy kryterium ilorazowego szereg $\sum_{n=1}^{\infty} \left(\sqrt{n^2 + 1} - n\right)$ również jest \textbf{rozbieżny}.
+
+\begin{odpowiedz}
+\begin{enumerate}[label=\alph*)]
+    \item Szereg $\displaystyle\sum_{n=1}^{\infty} \ln\!\left(1 + \frac{1}{n}\right)$ jest \textbf{rozbieżny}.
+    \item Szereg $\displaystyle\sum_{n=1}^{\infty} \frac{(\arctg n)^n}{2^n}$ jest \textbf{zbieżny}.
+    \item Szereg $\displaystyle\sum_{n=1}^{\infty} \left(\sqrt{n^2 + 1} - n\right)$ jest \textbf{rozbieżny}.
+\end{enumerate}
+\end{odpowiedz}

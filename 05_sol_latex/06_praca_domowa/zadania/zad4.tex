@@ -1,0 +1,81 @@
+% ============================================================================
+% zadania/zad4.tex — Zadanie 4
+% ============================================================================
+\section{Badanie zbieżności szeregu \texorpdfstring{$\sum \frac{c^n n!}{n^n}$}{c\^{}n n! / n\^{}n} w zależności od parametru \texorpdfstring{$c$}{c}}
+
+\begin{tresc}[Treść zadania 4]
+Niech $c > 0$. Zbadaj zbieżność szeregu o wyrazie ogólnym $a_n = \dfrac{c^n n!}{n^n}$.
+
+\textit{Wsk.}\ Zbadaj osobno przypadki: $c < e$, $c = e$ i $c > e$.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Kryterium d'Alemberta:} Dla $a_n > 0$, niech $g = \lim_{n \to \infty} \dfrac{a_{n+1}}{a_n}$. Wówczas dla $g < 1$ szereg jest zbieżny, dla $g > 1$ jest rozbieżny, natomiast dla $g = 1$ kryterium nie rozstrzyga.
+    \item \textbf{Granica definiująca liczbę Eulera $e$ i jej monotoniczność:} Ciąg $b_n = \left(1 + \dfrac{1}{n}\right)^n$ jest \textbf{ściśle rosnący} oraz zbieżny do liczby $e$:
+    \begin{gather*}
+        \lim_{n \to \infty} \left(1 + \frac{1}{n}\right)^n = e \approx 2{,}71828, \\
+        \text{przy czym}\quad \left(1 + \frac{1}{n}\right)^n < e \quad \text{dla każdego } n \in \N_+.
+    \end{gather*}
+    \item \textbf{Warunek konieczny zbieżności szeregu:} Jeżeli $\lim_{n \to \infty} a_n \neq 0$ (lub granica nie istnieje), to szereg $\sum_{n=1}^{\infty} a_n$ jest rozbieżny.
+\end{itemize}
+\end{teoria}
+
+\subsection*{Rozwiązanie krok po kroku}
+
+\krok{Krok 1. Obliczenie ilorazu d'Alemberta i jego granicy}
+Dla każdego $c > 0$ i $n \ge 1$ wyrazy szeregu są dodatnie ($a_n > 0$). Wyznaczamy iloraz kolejnych wyrazów:
+\begin{align*}
+    \frac{a_{n+1}}{a_n}
+    &= \frac{\dfrac{c^{n+1}(n+1)!}{(n+1)^{n+1}}}{\dfrac{c^n n!}{n^n}}
+     = \frac{c^{n+1}}{c^n} \cdot \frac{(n+1)!}{n!} \cdot \frac{n^n}{(n+1)^{n+1}} \\
+    &= c \cdot (n+1) \cdot \frac{n^n}{(n+1)\cdot (n+1)^n}
+     = c \cdot \left(\frac{n}{n+1}\right)^n
+     = \frac{c}{\left(1 + \dfrac{1}{n}\right)^n}.
+\end{align*}
+Przechodząc do granicy przy $n \to \infty$, otrzymujemy:
+\[
+    g = \lim_{n \to \infty} \frac{a_{n+1}}{a_n}
+      = \lim_{n \to \infty} \frac{c}{\left(1 + \dfrac{1}{n}\right)^n}
+      = \frac{c}{e}.
+\]
+
+\krok{Krok 2. Analiza przypadków $c < e$ oraz $c > e$}
+\begin{itemize}
+    \item \textbf{Przypadek 1 ($0 < c < e$):} Wtedy $g = \dfrac{c}{e} < 1$, więc na mocy kryterium d'Alemberta szereg jest \textbf{zbieżny}.
+    \item \textbf{Przypadek 2 ($c > e$):} Wtedy $g = \dfrac{c}{e} > 1$, więc na mocy kryterium d'Alemberta szereg jest \textbf{rozbieżny}.
+\end{itemize}
+
+\krok{Krok 3. Analiza przypadku granicznego $c = e$}
+Dla $c = e$ mamy $g = \dfrac{e}{e} = 1$, więc samo graniczne kryterium d'Alemberta nie daje rozstrzygnięcia. Zbadamy jednak bezpośrednio nierówność dla ilorazu $\dfrac{a_{n+1}}{a_n}$ dla każdego skończonego $n \ge 1$.
+
+Ponieważ ciąg $b_n = \left(1 + \dfrac{1}{n}\right)^n$ jest ściśle rosnący i zbiega do $e$, dla każdego $n \ge 1$ zachodzi ostra nierówność $\left(1 + \dfrac{1}{n}\right)^n < e$. Podstawiając $c = e$ do wyznaczonego wcześniej ilorazu, dostajemy:
+\[
+    \frac{a_{n+1}}{a_n} = \frac{e}{\left(1 + \dfrac{1}{n}\right)^n} > 1
+    \implies
+    a_{n+1} > a_n \qquad \text{dla każdego } n \ge 1.
+\]
+Oznacza to, że ciąg $(a_n)_{n=1}^{\infty}$ jest \textbf{ściśle rosnący}. W szczególności dla każdego $n \ge 1$:
+\[
+    a_n \ge a_1 = \frac{e^1 \cdot 1!}{1^1} = e > 0.
+\]
+Ciąg o wyrazach nie mniejszych od $e > 0$ nie może zbiegać do zera ($\lim_{n \to \infty} a_n \neq 0$). Nie jest więc spełniony warunek konieczny zbieżności szeregu, skąd wynika, że dla $c = e$ szereg jest \textbf{rozbieżny}.
+
+\begin{odpowiedz}
+Szereg $\displaystyle\sum_{n=1}^{\infty} \frac{c^n n!}{n^n}$ (dla $c > 0$) jest:
+\begin{itemize}
+    \item \textbf{zbieżny} dla $c \in (0, e)$,
+    \item \textbf{rozbieżny} dla $c \in [e, +\infty)$ (w szczególności również dla $c = e$).
+\end{itemize}
+\end{odpowiedz}
+
+\begin{uwaga}[Uzasadnienie nierówności $\left(1 + \frac{1}{n}\right)^n < e$ z nierówności AM--GM]
+Dla $n+1$ liczb dodatnich $\underbrace{1 + \frac{1}{n},\, \dots,\, 1 + \frac{1}{n}}_{n\text{ razy}},\, 1$ (nie wszystkie są równe) ostra nierówność między średnią geometryczną a arytmetyczną daje:
+\[
+    \sqrt[n+1]{\left(1 + \frac{1}{n}\right)^n \cdot 1}
+    < \frac{n\left(1 + \dfrac{1}{n}\right) + 1}{n + 1}
+    = \frac{n + 2}{n + 1}
+    = 1 + \frac{1}{n + 1}.
+\]
+Podnosząc obie strony do potęgi $n+1$, otrzymujemy $\left(1 + \frac{1}{n}\right)^n < \left(1 + \frac{1}{n+1}\right)^{n+1}$, czyli ciąg $b_n$ jest ściśle rosnący. Skoro $b_n \to e$, jego granicą jest supremum zbioru wyrazów, więc $b_n < e$ dla każdego $n \ge 1$.
+\end{uwaga}

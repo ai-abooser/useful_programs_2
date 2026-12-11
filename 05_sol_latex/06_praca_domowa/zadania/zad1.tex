@@ -1,0 +1,65 @@
+% ============================================================================
+% zadania/zad1.tex — Zadanie 1
+% ============================================================================
+\section{Szereg \texorpdfstring{$\sum c^n / n!$}{c\^{}n / n!} i granica jego wyrazu ogólnego}
+
+\begin{tresc}[Treść zadania 1]
+Wykaż, że dla każdego $c \in \R_+$ szereg o wyrazie ogólnym $a_n = \dfrac{c^n}{n!}$ jest zbieżny. Wywnioskuj stąd, że $\dfrac{c^n}{n!} \to 0$.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Kryterium d'Alemberta:} Niech $\sum_{n=1}^{\infty} a_n$ będzie szeregiem o wyrazach dodatnich ($a_n > 0$ dla $n \ge n_0$). Jeżeli istnieje granica
+    \[
+        g = \lim_{n \to \infty} \frac{a_{n+1}}{a_n},
+    \]
+    to dla $g < 1$ szereg $\sum_{n=1}^{\infty} a_n$ jest \textbf{zbieżny}, a dla $g > 1$ jest \textbf{rozbieżny}. (Dla $g = 1$ kryterium nie rozstrzyga.)
+    \item \textbf{Warunek konieczny zbieżności szeregu:} Jeżeli szereg $\sum_{n=1}^{\infty} a_n$ jest zbieżny, to jego wyraz ogólny zbiega do zera:
+    \[
+        \sum_{n=1}^{\infty} a_n \text{ zbieżny} \implies \lim_{n \to \infty} a_n = 0.
+    \]
+    \item \textbf{Własność rekurencyjna silni:} Dla każdego $n \in \N_+$ zachodzi $(n+1)! = (n+1) \cdot n!$.
+\end{itemize}
+\end{teoria}
+
+\subsection*{Rozwiązanie krok po kroku}
+
+\krok{Krok 1. Sprawdzenie założeń kryterium d'Alemberta}
+Ustalmy dowolną liczbę $c \in \R_+ = (0, +\infty)$. Ponieważ $c > 0$ oraz $n! > 0$ dla każdego $n \in \N_+$, wszystkie wyrazy szeregu są dodatnie:
+\[
+    a_n = \frac{c^n}{n!} > 0 \qquad \text{dla każdego } n \ge 1.
+\]
+Możemy zatem zastosować kryterium d'Alemberta.
+
+\krok{Krok 2. Obliczenie ilorazu kolejnych wyrazów}
+Wyznaczamy iloraz $\dfrac{a_{n+1}}{a_n}$ i skracamy potęgi oraz silnie:
+\begin{align*}
+    \frac{a_{n+1}}{a_n}
+    &= \frac{\dfrac{c^{n+1}}{(n+1)!}}{\dfrac{c^n}{n!}}
+     = \frac{c^{n+1}}{c^n} \cdot \frac{n!}{(n+1)!} \\
+    &= c \cdot \frac{n!}{(n+1)\cdot n!}
+     = \frac{c}{n+1}.
+\end{align*}
+
+\krok{Krok 3. Wyznaczenie granicy ilorazu i rozstrzygnięcie zbieżności}
+Ponieważ $c$ jest ustaloną stałą rzeczywistą, przy $n \to \infty$ otrzymujemy:
+\[
+    g = \lim_{n \to \infty} \frac{a_{n+1}}{a_n}
+      = \lim_{n \to \infty} \frac{c}{n+1}
+      = 0.
+\]
+Ponieważ $g = 0 < 1$, na mocy kryterium d'Alemberta szereg $\sum_{n=1}^{\infty} \dfrac{c^n}{n!}$ jest \textbf{zbieżny} dla każdego $c \in \R_+$.
+
+\krok{Krok 4. Wniosek o granicy wyrazu ogólnego}
+Skoro szereg $\sum_{n=1}^{\infty} \dfrac{c^n}{n!}$ jest zbieżny, to musi spełniać warunek konieczny zbieżności szeregu. Wynika stąd natychmiast, że
+\[
+    \lim_{n \to \infty} \frac{c^n}{n!} = 0 \qquad \text{dla każdego } c \in \R_+.
+\]
+
+\begin{odpowiedz}
+Dla każdego $c \in \R_+$ szereg $\sum_{n=1}^{\infty} \dfrac{c^n}{n!}$ jest \textbf{zbieżny} (z kryterium d'Alemberta, gdyż $g = 0 < 1$), skąd na mocy warunku koniecznego zbieżności wynika, że $\lim\limits_{n \to \infty} \dfrac{c^n}{n!} = 0$.
+\end{odpowiedz}
+
+\begin{uwaga}
+Włączenie wyrazu dla $n=0$ (tj.\ $a_0 = \frac{c^0}{0!} = 1$) nie wpływa na zbieżność szeregu; w analizie matematycznej definiuje ono funkcję wykładniczą $\sum_{n=0}^{\infty} \frac{c^n}{n!} = e^c$, zatem dla sumowania od $n=1$ suma wynosi $e^c - 1$.
+\end{uwaga}

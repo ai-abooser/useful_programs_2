@@ -1,0 +1,176 @@
+% ============================================================================
+% zadania/zad7.tex — Zadanie 7
+% ============================================================================
+\section{Czas zatrzymania odbijającej się piłki (zastosowanie szeregu geometrycznego)}
+
+\begin{tresc}[Treść zadania 7]
+Piłkę upuszczono na ziemię z wysokości $1\,\mathrm{m}$. Po jakim czasie piłka znajdzie się w spoczynku, jeżeli przy każdym zderzeniu z ziemią piłka traci połowę energii kinetycznej? Opór powietrza pomijamy. Wymiary piłki zaniedbujemy.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Zasada zachowania energii mechanicznej:} W jednorodnym polu grawitacyjnym (bez oporów ruchu) suma energii potencjalnej $E_p = mgh$ i kinetycznej $E_k = \dfrac{1}{2}mv^2$ jest stała między zderzeniami.
+    \item \textbf{Kinematyka spadku swobodnego:} Czas spadania z wysokości $h$ z prędkością początkową równą zeru spełnia równanie $h = \dfrac{1}{2}gt^2$, skąd
+    \[
+        t = \sqrt{\frac{2h}{g}}.
+    \]
+    Wobec braku oporu powietrza ruch w górę i w dół jest symetryczny, więc czas wznoszenia na wysokość $h$ jest równy czasowi spadania z wysokości $h$.
+    \item \textbf{Szereg geometryczny:} Dla każdego ilorazu $q \in \R$ spełniającego $|q| < 1$ szereg geometryczny jest zbieżny i zachodzi
+    \[
+        \sum_{n=1}^{\infty} q^n = \frac{q}{1 - q}.
+    \]
+\end{itemize}
+\end{teoria}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[>=Latex, scale=0.98]
+    % Osie układu (h od t)
+    \draw[->, primaryNavy, thick] (0.0, 0) -- (10.7, 0) node[right] {$t$};
+    \draw[->, primaryNavy, thick] (0.3, 0) -- (0.3, 4.0) node[above] {$h(t)$};
+
+    % Poziomy wysokości (dokładne proporcje h_n = h_0 / 2^n)
+    \draw[dashed, noteSlate!55] (0.3, 3.4) -- (0.3, 3.4);
+    \node[left, noteSlate] at (0.25, 3.4) {$h_0$};
+
+    \draw[dashed, noteSlate!55] (0.3, 1.7) -- (3.031, 1.7);
+    \node[left, noteSlate] at (0.25, 1.7) {$h_1 = \frac{h_0}{2}$};
+
+    \draw[dashed, noteSlate!55] (0.3, 0.85) -- (4.963, 0.85);
+    \node[left, noteSlate] at (0.25, 0.85) {$h_2 = \frac{h_0}{4}$};
+
+    \draw[dashed, noteSlate!55] (0.3, 0.425) -- (6.328, 0.425);
+    \node[left, noteSlate, font=\small] at (0.25, 0.425) {$h_3$};
+
+    % Graniczny czas zatrzymania T
+    \draw[dashed, answerGreen, thick] (9.625, 0) -- (9.625, 2.2);
+    \node[above, answerGreen, font=\small\bfseries] at (9.625, 2.2) {$T = (3+2\sqrt{2})\,t_0$};
+
+    % Dokładna trajektoria h(t) w skali: t_0 = 1.6, h_0 = 3.4
+    % 0. spadek swobodny: x in [0.3, 1.9]
+    \draw[very thick, theoryTeal, domain=0.3:1.9, smooth, samples=40]
+        plot (\x, {3.4 * (1 - ((\x - 0.3)/1.6)^2)});
+    % 1. odbicie: [1.900, 4.163], mid=3.031, half_w=1.131, h=1.700
+    \draw[very thick, theoryTeal, domain=1.900:4.163, smooth, samples=50]
+        plot (\x, {1.700 * (1 - ((\x - 3.031)/1.131)^2)});
+    % 2. odbicie: [4.163, 5.763], mid=4.963, half_w=0.800, h=0.850
+    \draw[very thick, theoryTeal, domain=4.163:5.763, smooth, samples=45]
+        plot (\x, {0.850 * (1 - ((\x - 4.963)/0.800)^2)});
+    % 3. odbicie: [5.763, 6.894], mid=6.328, half_w=0.566, h=0.425
+    \draw[very thick, theoryTeal, domain=5.763:6.894, smooth, samples=40]
+        plot (\x, {0.425 * (1 - ((\x - 6.328)/0.566)^2)});
+    % 4. odbicie: [6.894, 7.694], mid=7.294, half_w=0.400, h=0.212
+    \draw[very thick, theoryTeal, domain=6.894:7.694, smooth, samples=30]
+        plot (\x, {0.212 * (1 - ((\x - 7.294)/0.400)^2)});
+    % 5. odbicie: [7.694, 8.260], mid=7.977, half_w=0.283, h=0.106
+    \draw[very thick, theoryTeal, domain=7.694:8.260, smooth, samples=25]
+        plot (\x, {0.106 * (1 - ((\x - 7.977)/0.283)^2)});
+    % 6. odbicie: [8.260, 8.660], mid=8.460, half_w=0.200, h=0.053
+    \draw[very thick, theoryTeal, domain=8.260:8.660, smooth, samples=20]
+        plot (\x, {0.053 * (1 - ((\x - 8.460)/0.200)^2)});
+    % 7. odbicie: [8.660, 8.943], mid=8.801, half_w=0.141, h=0.027
+    \draw[very thick, theoryTeal, domain=8.660:8.943, smooth, samples=15]
+        plot (\x, {0.027 * (1 - ((\x - 8.801)/0.141)^2)});
+
+    % Wielokropek przed punktem granicznym T
+    \node[theoryTeal, font=\bfseries] at (9.28, 0.16) {$\cdots$};
+
+    % Zaznaczone wierzchołki odbić
+    \fill[primaryNavy] (0.3, 3.4) circle (2.8pt);
+    \fill[primaryNavy] (3.031, 1.7) circle (2.4pt);
+    \fill[primaryNavy] (4.963, 0.85) circle (2.2pt);
+    \fill[primaryNavy] (6.328, 0.425) circle (1.9pt);
+    \fill[answerGreen] (9.625, 0) circle (2.4pt);
+
+    % Przedziały czasu pod osią t
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}, primaryNavy]
+        (0.32, -0.18) -- (1.88, -0.18) node[midway, below=6pt, font=\small] {$t_0$};
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}, primaryNavy]
+        (1.92, -0.18) -- (4.14, -0.18) node[midway, below=6pt, font=\small] {$T_1 = 2t_1$};
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}, primaryNavy]
+        (4.18, -0.18) -- (5.74, -0.18) node[midway, below=6pt, font=\small] {$T_2 = 2t_2$};
+    \draw[decorate, decoration={brace, amplitude=5pt, mirror}, primaryNavy]
+        (5.78, -0.18) -- (6.87, -0.18) node[midway, below=6pt, font=\small] {$T_3$};
+\end{tikzpicture}
+\caption{Wykres zależności wysokości piłki od czasu $h(t)$ w skali proporcjonalnej: maksymalne wysokości maleją jak $h_n = h_0 / 2^n$, a czasy kolejnych odbić $T_n = 2t_0 / (\sqrt{2})^n$ sumują się do skończonego czasu zatrzymania $T$.}
+\end{figure}
+
+\subsection*{Rozwiązanie krok po kroku}
+
+\krok{Krok 1. Wyznaczenie kolejnych wysokości maksymalnych $h_n$}
+Niech $h_0 = 1\,\mathrm{m}$ oznacza wysokość początkową, $m$ masę piłki, a $g$ przyspieszenie ziemskie. Przyjmujemy również standardowo, że czas samego zderzenia z podłożem jest pomijalnie mały.
+
+Przed pierwszym zderzeniem z ziemią cała początkowa energia potencjalna zamienia się w energię kinetyczną:
+\[
+    E_{k,1}^{\text{przed}} = m g h_0.
+\]
+Przy każdym zderzeniu piłka traci połowę swojej energii kinetycznej, zachowując drugą połowę:
+\[
+    E_{k,1}^{\text{po}} = \frac{1}{2} E_{k,1}^{\text{przed}} = \frac{1}{2} m g h_0.
+\]
+Na maksymalnej wysokości $h_1$ po pierwszym odbiciu prędkość piłki wynosi zero, więc cała energia kinetyczna przechodzi z powrotem w energię potencjalną:
+\[
+    m g h_1 = E_{k,1}^{\text{po}} = \frac{1}{2} m g h_0 \implies h_1 = \frac{1}{2} h_0.
+\]
+Powtarzając to rozumowanie indukcyjnie dla każdego kolejnego $n$-tego zderzenia ($n \in \N_+$), otrzymujemy:
+\[
+    h_n = \frac{1}{2} h_{n-1} = \frac{h_0}{2^n} \qquad \text{dla } n = 0, 1, 2, \dots
+\]
+
+\krok{Krok 2. Czasy lotu między kolejnymi odbiciami}
+Czas pierwszego spadku swobodnego z wysokości $h_0$ wynosi:
+\[
+    t_0 = \sqrt{\frac{2h_0}{g}}.
+\]
+Po $n$-tym odbiciu ($n \ge 1$) piłka wznosi się na wysokość $h_n$ w czasie $t_n = \sqrt{\dfrac{2h_n}{g}}$, a następnie spada na ziemię w takim samym czasie $t_n$. Całkowity czas $T_n$ między $n$-tym a $(n+1)$-szym zderzeniem wynosi zatem:
+\[
+    T_n = 2t_n
+        = 2\sqrt{\frac{2h_n}{g}}
+        = 2\sqrt{\frac{2h_0}{g \cdot 2^n}}
+        = 2\sqrt{\frac{2h_0}{g}} \cdot \left(\frac{1}{\sqrt{2}}\right)^n
+        = 2t_0 \left(\frac{1}{\sqrt{2}}\right)^n.
+\]
+
+\krok{Krok 3. Całkowity czas ruchu jako suma szeregu geometrycznego}
+Całkowity czas $T$, po którym piłka znajdzie się w spoczynku, jest sumą czasu pierwszego spadku $t_0$ oraz wszystkich czasów $T_n$ ($n \ge 1$):
+\[
+    T = t_0 + \sum_{n=1}^{\infty} T_n
+      = t_0 + 2t_0 \sum_{n=1}^{\infty} \left(\frac{1}{\sqrt{2}}\right)^n.
+\]
+Szereg $\displaystyle\sum_{n=1}^{\infty} \left(\frac{1}{\sqrt{2}}\right)^n$ jest szeregiem geometrycznym o ilorazie $q = \dfrac{1}{\sqrt{2}}$. Ponieważ $|q| = \dfrac{1}{\sqrt{2}} < 1$, szereg ten jest zbieżny, a jego suma wynosi:
+\[
+    \sum_{n=1}^{\infty} \left(\frac{1}{\sqrt{2}}\right)^n
+    = \frac{\dfrac{1}{\sqrt{2}}}{1 - \dfrac{1}{\sqrt{2}}}
+    = \frac{1}{\sqrt{2} - 1}
+    = \frac{\sqrt{2} + 1}{(\sqrt{2} - 1)(\sqrt{2} + 1)}
+    = \sqrt{2} + 1.
+\]
+
+\krok{Krok 4. Wyprowadzenie wzoru ogólnego i obliczenie wartości liczbowej}
+Podstawiając sumę szeregu do wyrażenia na $T$, otrzymujemy:
+\begin{align*}
+    T &= t_0 + 2t_0\left(\sqrt{2} + 1\right)
+       = t_0\left(3 + 2\sqrt{2}\right) \\
+      &= \left(3 + 2\sqrt{2}\right)\sqrt{\frac{2h_0}{g}}
+       = \left(4 + 3\sqrt{2}\right)\sqrt{\frac{h_0}{g}}.
+\end{align*}
+Dla danych zadania $h_0 = 1\,\mathrm{m}$ oraz standardowego przyspieszenia ziemskiego $g \approx 9{,}81\,\mathrm{m/s^2}$ wyznaczamy wartość liczbową:
+\[
+    T = \frac{4 + 3\sqrt{2}}{\sqrt{9{,}81}}\,\mathrm{s}
+      \approx \frac{8{,}24264}{3{,}13209}\,\mathrm{s}
+      \approx 2{,}63\,\mathrm{s}.
+\]
+
+\begin{odpowiedz}
+Piłka znajdzie się w spoczynku po czasie
+\[
+    T = \left(3 + 2\sqrt{2}\right)\sqrt{\frac{2h_0}{g}}
+      = \left(4 + 3\sqrt{2}\right)\sqrt{\frac{h_0}{g}}
+      \approx 2{,}63\,\mathrm{s}
+      \qquad \bigl(\text{dla } h_0 = 1\,\mathrm{m},\; g = 9{,}81\,\mathrm{m/s^2}\bigr).
+\]
+\end{odpowiedz}
+
+\begin{uwaga}[Komentarz fizyczny]
+Choć w tym wyidealizowanym modelu piłka wykonuje nieskończenie wiele odbić, malejące geometrycznie przedziały czasu sumują się do wartości skończonej ($T \approx 2{,}63\,\mathrm{s}$; przy przyjęciu przybliżenia $g \approx 10\,\mathrm{m/s^2}$ wynik wynosi $T \approx 2{,}61\,\mathrm{s}$). W rzeczywistości model załamuje się, gdy amplituda odbić staje się porównywalna ze skalą odkształceń sprężystych piłki i podłoża.
+\end{uwaga}

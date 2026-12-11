@@ -1,0 +1,97 @@
+% ============================================================================
+% zadania/zad6.tex — Zadanie 6
+% ============================================================================
+\section{Szereg naprzemienny o modułach \texorpdfstring{$a_n = \sqrt[n]{3} - 1$}{a\_n = 3\^{}(1/n) - 1}}
+
+\begin{tresc}[Treść zadania 6]
+Zbadaj zbieżność szeregu naprzemiennego $a_n = \sqrt[n]{3} - 1$. Czy jest on zbieżny bezwzględnie?
+
+\textit{Wsk.}\ Zauważ, że wyrazy $a_n$ są większe od wyrazów szeregu harmonicznego.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Szereg naprzemienny:} Szereg postaci $\sum_{n=1}^{\infty} (-1)^{n-1} a_n$ (bądź $\sum_{n=1}^{\infty} (-1)^n a_n$), w którym $a_n \ge 0$ dla $n \ge 1$. Wybór czynnika $(-1)^{n-1}$ albo $(-1)^n$ zmienia jedynie znak całości i nie wpływa na zbieżność ani zbieżność bezwzględną.
+    \item \textbf{Kryterium Leibniza:} Jeżeli ciąg $(a_n)$ spełnia jednocześnie trzy warunki:
+    \begin{enumerate}[label=(\roman*)]
+        \item $a_n \ge 0$ dla $n \ge n_0$,
+        \item ciąg $(a_n)$ jest nierosnący ($a_{n+1} \le a_n$ dla $n \ge n_0$),
+        \item $\lim_{n \to \infty} a_n = 0$,
+    \end{enumerate}
+    to szereg naprzemienny $\sum_{n=1}^{\infty} (-1)^{n-1} a_n$ jest \textbf{zbieżny}.
+    \item \textbf{Zbieżność bezwzględna i warunkowa:} Szereg $\sum_{n=1}^{\infty} u_n$ nazywamy \emph{zbieżnym bezwzględnie}, jeśli zbieżny jest szereg modułów $\sum_{n=1}^{\infty} |u_n|$. Jeśli $\sum u_n$ jest zbieżny, lecz $\sum |u_n|$ jest rozbieżny, szereg nazywamy \emph{zbieżnym warunkowo}.
+    \item \textbf{Kryterium porównawcze:} Jeżeli $0 \le b_n \le a_n$ dla $n \ge n_0$ oraz szereg $\sum_{n=1}^{\infty} b_n$ jest rozbieżny, to szereg $\sum_{n=1}^{\infty} a_n$ jest również rozbieżny.
+    \item \textbf{Granica pierwiastka $n$-tego stopnia ze stałej:} Dla każdej liczby $A > 0$ zachodzi $\lim_{n \to \infty} \sqrt[n]{A} = 1$.
+\end{itemize}
+\end{teoria}
+
+\subsection*{Rozwiązanie krok po kroku}
+
+Rozważamy szereg naprzemienny $\displaystyle\sum_{n=1}^{\infty} (-1)^{n-1} a_n = \sum_{n=1}^{\infty} (-1)^{n-1}\!\left(\sqrt[n]{3} - 1\right)$.
+
+\krok{Krok 1. Badanie zbieżności szeregu z kryterium Leibniza}
+Sprawdzamy po kolei trzy założenia kryterium Leibniza dla ciągu $a_n = \sqrt[n]{3} - 1$:
+\begin{enumerate}[label=(\roman*)]
+    \item \textbf{Nieujemność:} Ponieważ $3 > 1$, dla każdego $n \in \N_+$ mamy $\sqrt[n]{3} > 1$, a więc
+    \[
+        a_n = \sqrt[n]{3} - 1 > 0.
+    \]
+    \item \textbf{Monotoniczność (ciąg ściśle malejący):} Dla każdego $n \ge 1$ zachodzi $3^n < 3^{n+1}$, co możemy zapisać równoważnie jako
+    \[
+        \left(\sqrt[n+1]{3}\right)^{n(n+1)} < \left(\sqrt[n]{3}\right)^{n(n+1)}.
+    \]
+    Ponieważ funkcja potęgowa $t \mapsto t^{n(n+1)}$ jest ściśle rosnąca na $(0, +\infty)$, wyciągając pierwiastek stopnia $n(n+1)$ otrzymujemy $\sqrt[n+1]{3} < \sqrt[n]{3}$, a stąd
+    \[
+        a_{n+1} = \sqrt[n+1]{3} - 1 < \sqrt[n]{3} - 1 = a_n \qquad \text{dla każdego } n \ge 1.
+    \]
+    \item \textbf{Granica w nieskończoności:} Korzystając z granicy $\lim_{n \to \infty} \sqrt[n]{3} = 1$, dostajemy:
+    \[
+        \lim_{n \to \infty} a_n = \lim_{n \to \infty} \left(\sqrt[n]{3} - 1\right) = 1 - 1 = 0.
+    \]
+\end{enumerate}
+Wszystkie założenia kryterium Leibniza są spełnione, zatem rozważany szereg naprzemienny jest \textbf{zbieżny}.
+
+\krok{Krok 2. Badanie zbieżności bezwzględnej --- dowód nierówności ze wskazówki}
+Szeregiem wartości bezwzględnych jest szereg o wyrazach dodatnich:
+\[
+    \sum_{n=1}^{\infty} \left|(-1)^{n-1}\!\left(\sqrt[n]{3} - 1\right)\right|
+    = \sum_{n=1}^{\infty} \left(\sqrt[n]{3} - 1\right).
+\]
+Zgodnie ze wskazówką wykażemy, że dla każdego $n \ge 1$ zachodzi nierówność:
+\[
+    \sqrt[n]{3} - 1 > \frac{1}{n}.
+\]
+Przekształcamy ją równoważnie (obie strony są dodatnie, więc podniesienie do potęgi $n$-tej zachowuje znak nierówności):
+\[
+    \sqrt[n]{3} - 1 > \frac{1}{n}
+    \iff \sqrt[n]{3} > 1 + \frac{1}{n}
+    \iff 3 > \left(1 + \frac{1}{n}\right)^n.
+\]
+Ostatnia nierówność jest prawdziwa dla każdego $n \ge 1$, ponieważ (jak wskazano już w Zadaniu 4) ciąg $\left(1 + \dfrac{1}{n}\right)^n$ jest ściśle rosnący i ograniczony z góry przez $e \approx 2{,}71828$, a zatem:
+\[
+    \left(1 + \frac{1}{n}\right)^n < e < 3 \qquad \text{dla każdego } n \ge 1.
+\]
+(Elementarny dowód tej nierówności bez powoływania się na przybliżenie dziesiętne $e$ zamieszczono w uwadze poniżej.)
+
+\krok{Krok 3. Zastosowanie kryterium porównawczego}
+Udowodniliśmy, że dla każdego $n \ge 1$ zachodzą nierówności
+\[
+    0 < \frac{1}{n} < \sqrt[n]{3} - 1.
+\]
+Ponieważ szereg harmoniczny $\sum_{n=1}^{\infty} \dfrac{1}{n}$ jest rozbieżny, na mocy kryterium porównawczego szereg modułów $\sum_{n=1}^{\infty} \left(\sqrt[n]{3} - 1\right)$ jest również \textbf{rozbieżny}.
+
+\begin{odpowiedz}
+Szereg naprzemienny $\displaystyle\sum_{n=1}^{\infty} (-1)^{n-1}\!\left(\sqrt[n]{3} - 1\right)$ jest \textbf{zbieżny} (na mocy kryterium Leibniza), ale \textbf{nie jest zbieżny bezwzględnie} (jest \textbf{zbieżny warunkowo}).
+\end{odpowiedz}
+
+\begin{uwaga}[Elementarny dowód nierówności $\left(1 + \frac{1}{n}\right)^n < 3$ z dwumianu Newtona]
+Dla $n = 1$ mamy $\left(1 + \frac{1}{1}\right)^1 = 2 < 3$. Dla $n \ge 2$ ze wzoru dwumianowego Newtona oraz nierówności $k! \ge 2^{k-1}$ (dla $k \ge 2$) otrzymujemy:
+\begin{align*}
+    \left(1 + \frac{1}{n}\right)^n
+    &= 1 + n\cdot\frac{1}{n} + \sum_{k=2}^{n} \frac{1}{k!} \cdot \frac{n(n-1)\cdots(n-k+1)}{n^k}
+     \le 2 + \sum_{k=2}^{n} \frac{1}{k!} \\
+    &\le 2 + \sum_{k=2}^{n} \frac{1}{2^{k-1}}
+     = 2 + \left(1 - \frac{1}{2^{n-1}}\right)
+     = 3 - \frac{1}{2^{n-1}} < 3.
+\end{align*}
+\end{uwaga}
