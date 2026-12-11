@@ -1,0 +1,785 @@
+% ============================================================================
+% Fizyka ogólna -- zagadnienia 11--20
+% Egzamin licencjacki z fizyki I stopnia (WFA UWr)
+% ============================================================================
+
+\topic{Druga zasada termodynamiki. Ciepło zredukowane, entropia.}
+
+Pierwsza zasada termodynamiki wyraża zasadę zachowania energii, jednak nie rozstrzyga o kierunku przebiegu procesów fizycznych. W przyrodzie wiele zjawisk zgodnych z bilansem energetycznym -- jak samorzutny przepływ ciepła od ciała chłodniejszego do cieplejszego czy całkowita zamiana ciepła na pracę w procesie cyklicznym -- nigdy nie zachodzi. Ograniczenie to ujmuje \textbf{druga zasada termodynamiki}, określająca kierunek procesów nieodwracalnych oraz graniczną sprawność maszyn cieplnych.
+
+\subsection*{Klasyczne sformułowania i ich równoważność}
+
+W termodynamice fenomenologicznej stosuje się dwa równoważne sformułowania II zasady:
+\begin{itemize}
+  \item \textbf{Sformułowanie Kelvina--Plancka:} nie istnieje proces cykliczny, którego jedynym skutkiem byłoby pobranie ciepła z pojedynczego zbiornika termicznego i całkowita zamiana tego ciepła na pracę mechaniczną (niemożliwość \emph{perpetuum mobile} drugiego rodzaju).
+  \item \textbf{Sformułowanie Clausiusa:} nie istnieje proces cykliczny, którego jedynym skutkiem byłoby przekazanie ciepła od ciała o niższej temperaturze do ciała o temperaturze wyższej.
+\end{itemize}
+
+Równoważność obu postulatów dowodzi się przez zaprzeczenie. Gdyby istniał silnik łamiący zasadę Kelvina--Plancka (pobierający ciepło $Q_1$ ze zbiornika o temperaturze $T_1$ i zamieniający je w całości na pracę $W = Q_1$), można by tą pracą zasilić chłodziarkę pobierającą ciepło $Q_2$ ze zbiornika zimnego $T_2 < T_1$ i oddającą $Q_1 + Q_2$ do zbiornika $T_1$. Układ złożony pobierałby wówczas netto ciepło $Q_2$ z $T_2$ i przekazywał je do $T_1$ bez żadnej pracy zewnętrznej, co przeczyłoby zasadzie Clausiusa. Analogicznie, złamanie zasady Clausiusa umożliwiłoby zwrócenie ciepła oddanego przez zwykły silnik cieplny z powrotem do grzejnicy i skonstruowanie \emph{perpetuum mobile} II rodzaju.
+
+\subsection*{Cykl Carnota i twierdzenie Carnota}
+
+Silnik pracujący cyklicznie między grzejnicą o temperaturze $T_1$ a chłodnicą o temperaturze $T_2 < T_1$ pobiera w jednym cyklu ciepło $Q_1 > 0$, oddaje ciepło $\abs{Q_2}$ (w konwencji znaków termodynamicznych $Q_2 < 0$) i wykonuje pracę $W = Q_1 + Q_2 = Q_1 - \abs{Q_2}$. Jego sprawność wynosi $\eta = W / Q_1 = 1 - \abs{Q_2}/Q_1$. Najwyższą sprawność osiąga idealny, w pełni odwracalny \textbf{cykl Carnota}, złożony z dwóch izoterm ($T_1$, $T_2$) oraz dwóch adiabat. Zgodnie z \textbf{twierdzeniem Carnota} żaden silnik pracujący między dwiema temperaturami $T_1$ i $T_2$ nie może mieć sprawności większej niż silnik odwracalny, a wszystkie silniki odwracalne mają jednakową sprawność, niezależną od rodzaju substancji roboczej:
+\begin{equation*}
+  \eta \le \eta_C = 1 - \frac{T_2}{T_1} \qquad \Longrightarrow \qquad \frac{\abs{Q_2}}{Q_1} \ge \frac{T_2}{T_1}.
+\end{equation*}
+Równość zachodzi wyłącznie dla cyklu odwracalnego i stanowi podstawę definicji bezwzględnej (termodynamicznej) skali temperatur Kelvina, w której stosunek temperatur $T_2/T_1$ jest równy stosunkowi wymienionych ciepeł $\abs{Q_2}/Q_1$.
+
+\subsection*{Ciepło zredukowane i nierówność Clausiusa}
+
+Dla odwracalnego cyklu Carnota w konwencji, w której ciepło pobrane przez układ ma znak dodatni, a oddane ujemny, zachodzi równość
+\begin{equation*}
+  \frac{Q_1}{T_1} + \frac{Q_2}{T_2} = 0.
+\end{equation*}
+Iloraz elementarnej ilości wymienionego ciepła i temperatury bezwzględnej $\delta Q / T$ nazywamy \textbf{ciepłem zredukowanym}. Dowolny proces cykliczny można przybliżyć siecią nieskończenie wielu elementarnych cykli Carnota, dla których wkłady wzdłuż wspólnych adiabat znoszą się parami. Przechodząc do granicy ciągłej, otrzymujemy \textbf{nierówność Clausiusa}:
+\begin{equation*}
+  \oint \frac{\delta Q}{T} \le 0,
+\end{equation*}
+gdzie $T$ oznacza temperaturę zbiornika wymieniającego ciepło $\delta Q$ z układem. Znak równości obowiązuje wtedy i tylko wtedy, gdy cykl jest całkowicie odwracalny; dla każdego procesu nieodwracalnego całka okrężna z ciepła zredukowanego jest ściśle ujemna.
+
+\subsection*{Entropia, zasada wzrostu entropii i interpretacja statystyczna}
+
+Ponieważ dla przemian odwracalnych całka okrężna $\oint (\delta Q_{\text{odwr}} / T) = 0$, forma różniczkowa $\delta Q_{\text{odwr}} / T$ jest różniczką zupełną pewnej funkcji stanu -- \textbf{entropii} $S$ (wielkości ekstensywnej o jednostce $\mathrm{J/K}$):
+\begin{equation*}
+  \mathrm{d}S = \frac{\delta Q_{\text{odwr}}}{T}, \qquad \Delta S = S(B) - S(A) = \int_A^B \frac{\delta Q_{\text{odwr}}}{T}.
+\end{equation*}
+Łącząc tę definicję z I zasadą termodynamiki dla układu prostego ($\delta Q_{\text{odwr}} = \mathrm{d}U + p\dd V$), uzyskujemy podstawową tożsamość termodynamiczną (równanie Gibbsa):
+\begin{equation*}
+  T\dd S = \mathrm{d}U + p\dd V,
+\end{equation*}
+która wiąże wyłącznie funkcje stanu, więc pozostaje słuszna również dla przemian nieodwracalnych między stanami równowagowymi. Rozważając cykl złożony z przemiany nieodwracalnej $A \to B$ oraz powrotu odwracalnego $B \to A$, otrzymujemy z nierówności Clausiusa fundamentalną relację:
+\begin{equation*}
+  \Delta S \ge \int_A^B \frac{\delta Q}{T}, \qquad \text{a dla układu izolowanego } (\delta Q = 0): \quad \Delta S \ge 0.
+\end{equation*}
+Jest to \textbf{zasada wzrostu entropii}: w układzie izolowanym entropia nie może maleć; rośnie w każdym procesie samorzutnym i osiąga maksimum w stanie równowagi termodynamicznej. Przykładowo, dla $n$ moli gazu doskonałego zmiana entropii wynosi
+\begin{equation*}
+  \Delta S = n C_V \ln\frac{T_2}{T_1} + n R \ln\frac{V_2}{V_1},
+\end{equation*}
+skąd w nieodwracalnym swobodnym rozprężaniu adiabatycznym do próżni ($T_2 = T_1$, $Q = 0$) mamy $\Delta S = n R \ln(V_2/V_1) > 0$.
+
+Mikroskopowy sens entropii nadaje \textbf{wzór Boltzmanna}:
+\begin{equation*}
+  S = k_B \ln \Omega,
+\end{equation*}
+gdzie $k_B \approx 1{,}381 \times 10^{-23}\ \mathrm{J/K}$ jest stałą Boltzmanna, a $\Omega$ oznacza liczbę mikrostanów realizujących dany makrostan (wagę statystyczną). Logarytmiczna postać gwarantuje addytywność entropii dla niezależnych podukładów ($\Omega_{12} = \Omega_1 \Omega_2 \implies S_{12} = S_1 + S_2$) i tłumaczy statystyczny charakter II zasady: układ ewoluuje ku makrostanom realizowanym przez przytłaczająco największą liczbę mikrostanów.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Sprawność silnika Carnota wyznacza bezwzględną granicę: $\eta \le \eta_C = 1 - T_2/T_1$.
+  \item Nierówność Clausiusa dla ciepła zredukowanego: $\oint (\delta Q/T) \le 0$ (równość dla przemian odwracalnych).
+  \item Entropia jest funkcją stanu: $\mathrm{d}S = \delta Q_{\text{odwr}}/T$; równanie fundamentalne $T\dd S = \mathrm{d}U + p\dd V$.
+  \item W układzie izolowanym $\Delta S \ge 0$ (równowaga odpowiada maksimum entropii). Statystycznie $S = k_B \ln\Omega$.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Siły spójności: napięcie powierzchniowe, włoskowatość. Ruchy Browna.}
+
+Własności makroskopowe cieczy w pobliżu granic faz oraz dynamika drobnych cząstek zawieszonych w płynach są bezpośrednim przejawem oddziaływań międzycząsteczkowych i nieustannego ruchu cieplnego molekuł.
+
+\subsection*{Siły spójności i napięcie powierzchniowe}
+
+Cząsteczki cieczy przyciągają się krótkozasięgowymi \textbf{siłami spójności (kohezji)} o charakterze elektrostatycznym (oddziaływania van der Waalsa, wiązania wodorowe), działającymi w obrębie tzw. sfery oddziaływań molekularnych o promieniu $r_0 \sim 10^{-9}\ \mathrm{m}$. Dla cząsteczki położonej głęboko w cieczy otoczenie jest izotropowe, więc wypadkowa siła kohezji znika. Cząsteczka w cienkiej warstwie powierzchniowej ma natomiast mniej sąsiadów po stronie fazy gazowej, w związku z czym doznaje wypadkowej siły skierowanej prostopadle do wnętrza cieczy. Przeniesienie cząsteczki z głębi na powierzchnię wymaga wykonania pracy przeciwko siłom spójności, co powoduje, że powierzchnia swobodna jest nośnikiem nadmiarowej energii swobodnej (Helmholtza) $F_{\text{pow}}$.
+
+Dążąc do minimum energii swobodnej przy stałej objętości, ciecz minimalizuje pole swojej powierzchni (stąd kulisty kształt swobodnych kropel w stanie nieważkości). \textbf{Współczynnik napięcia powierzchniowego} $\sigma$ definiuje się równoważnie w ujęciu energetycznym oraz siłowym:
+\begin{equation*}
+  \sigma = \left(\pdv{F}{A}\right)_{T,V} = \frac{\delta W}{\mathrm{d}A} = \frac{F_{\text{pow}}}{l} \qquad \left[\mathrm{\frac{J}{m^2}} = \mathrm{\frac{N}{m}}\right],
+\end{equation*}
+gdzie $\delta W$ jest izotermiczną pracą odwracalną potrzebną do zwiększenia pola powierzchni o $\mathrm{d}A$, a $F_{\text{pow}}$ -- siłą styczną do powierzchni działającą prostopadle na odcinek graniczny długości $l$ (dla błony o dwóch stronach, np. mydlanej na ramce, siła wynosi $2\sigma l$). Wraz ze wzrostem temperatury średnia energia kinetyczna cząsteczek rośnie, gęstość cieczy i pary zbliżają się do siebie, a $\sigma(T)$ maleje liniowo w szerokim zakresie, zanikając całkowicie w temperaturze krytycznej $T_k$. Silny spadek $\sigma$ powodują również substancje powierzchniowo czynne (surfaktanty), gromadzące się na granicy faz.
+
+\subsection*{Ciśnienie Laplace'a, zwilżanie i zjawiska włoskowate}
+
+Zakrzywiona powierzchnia cieczy wywiera na jej wnętrze dodatkowe ciśnienie (tzw. ciśnienie kapilarne), skierowane ku środkowi krzywizny. Rozważając odwracalne zwiększenie promienia sferycznej kropli z $R$ do $R + \mathrm{d}R$, przyrównujemy pracę sił ciśnienia $\Delta p \cdot 4\pi R^2 \dd R$ do przyrostu energii powierzchniowej $\sigma \dd(4\pi R^2) = 8\pi R \sigma \dd R$, co daje $\Delta p = 2\sigma/R$. Dla dowolnej powierzchni o głównych promieniach krzywizny $R_1$ i $R_2$ otrzymujemy \textbf{wzór Younga--Laplace'a}:
+\begin{equation*}
+  \Delta p = \sigma\left(\frac{1}{R_1} + \frac{1}{R_2}\right).
+\end{equation*}
+Dla kulistej bańki mydlanej, posiadającej dwie powierzchnie swobodne (zewnętrzną i wewnętrzną), nadciśnienie wewnątrz wynosi $\Delta p = 4\sigma/R$.
+
+Na linii styku trzech faz -- ciała stałego ($s$), cieczy ($c$) i gazu ($g$) -- o kształcie powierzchni decyduje konkurencja sił kohezji (ciecz--ciecz) oraz sił \textbf{przylegania (adhezji)} między cieczą a podłożem. Warunek równowagi rzutów sił napięcia powierzchniowego wzdłuż podłoża prowadzi do \textbf{równania Younga} na kąt zwilżania $\theta$:
+\begin{equation*}
+  \sigma_{sg} = \sigma_{sc} + \sigma_{cg}\cos\theta \qquad \Longrightarrow \qquad \cos\theta = \frac{\sigma_{sg} - \sigma_{sc}}{\sigma_{cg}}.
+\end{equation*}
+Gdy adhezja przeważa nad kohezją ($\sigma_{sg} > \sigma_{sc}$), mamy $\theta < \pi/2$ -- ciecz \textbf{zwilża} ścianki i tworzy w rurce menisk wklęsły (np. woda w czystym szkle). Gdy przeważa kohezja ($\theta > \pi/2$), ciecz nie zwilża podłoża i tworzy menisk wypukły (np. rtęć w szkle).
+
+W cienkiej rurce (kapilarze) o promieniu $r$ menisk ma w przybliżeniu kształt czaszy kulistej o promieniu krzywizny $R = r/\cos\theta$. Różnica ciśnień Laplace'a pod meniskiem jest równoważona przez ciśnienie hydrostatyczne słupa cieczy $\rho g h$, co prowadzi do \textbf{prawa Jurina} (zjawisko włoskowatości):
+\begin{equation*}
+  \rho g h = \frac{2\sigma\cos\theta}{r} \qquad \Longrightarrow \qquad h = \frac{2\sigma\cos\theta}{\rho g r}.
+\end{equation*}
+Dla cieczy zwilżających ($\cos\theta > 0$) następuje podniesienie kapilarne ($h > 0$), a dla niezwilżających ($\cos\theta < 0$) -- obniżenie ($h < 0$). Zjawisko włoskowatości odgrywa kluczową rolę w transporcie wody w glebie i tkankach roślin oraz w materiałach porowatych.
+
+\subsection*{Ruchy Browna}
+
+W 1827 r. szkocki botanik Robert Brown zaobserwował pod mikroskopem nieustanny, całkowicie chaotyczny ruch ziaren pyłku zawieszonych w wodzie. Jak wykazano później, \textbf{ruchy Browna} nie mają podłoża biologicznego: są makroskopowym przejawem fluktuacji termicznych w płynie. Choć średnia siła uderzeń molekuł cieczy w cząstkę koloidalną wynosi zero, dla cząstek o rozmiarach mikrometrowych w krótkich przedziałach czasu liczba zderzeń z przeciwnych stron nie kompensuje się dokładnie, powodując losowe pchnięcia.
+
+Ilościową teorię ruchów Browna opracowali niezależnie A. Einstein (1905) i M. Smoluchowski (1906), a eleganckie ujęcie dynamiczne podał P. Langevin (1908) poprzez stochastyczne równanie ruchu cząstki o masie $m$:
+\begin{equation*}
+  m\ddv{\vc{r}}{t} = -\gamma\dv{\vc{r}}{t} + \vc{\xi}(t),
+\end{equation*}
+gdzie dla kuli o promieniu $a$ w ośrodku o lepkości dynamicznej $\eta$ współczynnik oporu Stokesa wynosi $\gamma = 6\pi\eta a$, a $\vc{\xi}(t)$ jest szybkozmienną siłą losową o zerowej średniej ($\avg{\vc{\xi}(t)} = \vc{0}$). Mnożąc równanie skalarnie przez $\vc{r}$, wykorzystując zasadę ekwipartycji energii $\frac{1}{2}m\avg{v^2} = \frac{3}{2}k_B T$ oraz fakt, że $\avg{\vc{r}\cdot\vc{\xi}} = 0$, dla czasów $t \gg m/\gamma$ otrzymujemy \textbf{wzór Einsteina--Smoluchowskiego} na średni kwadrat przemieszczenia cząstki w trzech wymiarach (oraz w jednym wymiarze):
+\begin{equation*}
+  \avg{\Delta r^2(t)} = 6 D t \quad (\text{w 1D: } \avg{\Delta x^2(t)} = 2 D t), \qquad D = \frac{k_B T}{\gamma} = \frac{k_B T}{6\pi\eta a} = \frac{R T}{6\pi\eta a N_A}.
+\end{equation*}
+Współczynnik dyfuzji $D$ łączy dyssypację ($\gamma$) z fluktuacjami termicznymi ($k_B T$) -- jest to historycznie pierwszy przykład twierdzenia fluktuacyjno-dyssypacyjnego. Zależność $\avg{\Delta x^2} \propto t$ (zamiast $\propto t^2$ jak w ruchu balistycznym) oraz pomiary J. Perrina (1908) pozwoliły wyznaczyć stałą Avogadra $N_A$, dostarczając rozstrzygającego dowodu realności atomów i cząsteczek.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Napięcie powierzchniowe: $\sigma = (\partial F/\partial A)_{T,V} = F_{\text{pow}}/l$; maleje z temperaturą i zeruje się w $T_k$.
+  \item Ciśnienie Laplace'a: $\Delta p = \sigma(1/R_1 + 1/R_2)$ (kropla: $2\sigma/R$, bańka mydlana: $4\sigma/R$).
+  \item Zwilżanie (Young): $\cos\theta = (\sigma_{sg}-\sigma_{sc})/\sigma_{cg}$; włoskowatość (Jurin): $h = 2\sigma\cos\theta/(\rho g r)$.
+  \item Ruchy Browna (Einstein--Smoluchowski): $\avg{\Delta r^2(t)} = 6Dt$ w 3D, $D = k_B T/(6\pi\eta a)$.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Zjawiska transportu w gazach: dyfuzja, przewodnictwo cieplne, lepkość, przewodnictwo elektryczne.}
+
+Gdy gaz znajduje się w stanie niewielkiego odchylenia od równowagi termodynamicznej -- występują w nim słabe gradienty przestrzenne koncentracji, temperatury, prędkości makroskopowej lub potencjału elektrycznego -- pojawiają się nieodwracalne \textbf{zjawiska transportu}. Makroskopowe strumienie masy, energii, pędu i ładunku dążą do wyrównania tych niejednorodności, prowadząc do wzrostu entropii układu.
+
+\subsection*{Elementarna teoria kinetyczna i średnia droga swobodna}
+
+W elementarnym modelu kinetyczno-molekularnym traktujemy cząsteczki gazu jako twarde kule o średnicy efektywnej $d$ (przekrój czynny na zderzenia $\sigma_{\text{zd}} = \pi d^2$) i masie $m$, poruszające się ze średnią prędkością termiczną $\avg{v} = \sqrt{8k_B T/(\pi m)}$. Średnią odległość przebytą między kolejnymi zderzeniami nazywamy \textbf{średnią drogą swobodną} $\lambda$, a średni czas między zderzeniami $\tau$:
+\begin{equation*}
+  \lambda = \frac{1}{\sqrt{2}\, n \pi d^2}, \qquad \tau = \frac{\lambda}{\avg{v}},
+\end{equation*}
+gdzie $n = N/V = p/(k_B T)$ jest koncentracją cząsteczek, a czynnik $\sqrt{2}$ wynika ze średniej prędkości względnej zderzających się molekuł.
+
+Rozważmy transport pewnej wielkości fizycznej $g(z)$ przypadającej na jedną cząsteczkę wzdłuż osi $z$. Przez jednostkową powierzchnię prostopadłą do osi $z$ w czasie jednostkowym przelatuje z każdej strony średnio $\frac{1}{4}n\avg{v}$ cząsteczek (z uśrednienia rzutu $\cos\theta$ po półsferze); przeciętnie ich ostatnie zderzenie zaszło w odległości $\Delta z = \frac{2}{3}\lambda$ od płaszczyzny. Rozwijając $g(z \pm \frac{2}{3}\lambda)$ w szereg Taylora do wyrazu liniowego, uzyskujemy uniwersalne równanie strumienia gęstości wielkości $g$:
+\begin{equation*}
+  J_g = \frac{1}{4}n\avg{v}\left[g\!\left(z - \frac{2}{3}\lambda\right) - g\!\left(z + \frac{2}{3}\lambda\right)\right] \approx -\frac{1}{3} n \avg{v} \lambda \pdv{g}{z}.
+\end{equation*}
+Współczynnik $\frac{1}{3}$ odpowiada uśrednieniu $\avg{\cos^2\theta} = \frac{1}{3}$ w przestrzeni trójwymiarowej. Znak minus wyraża kierunek transportu przeciwny do gradientu.
+
+\subsection*{Cztery podstawowe zjawiska transportu}
+
+Podstawiając za $g$ konkretne wielkości przenoszone przez cząsteczki, wyprowadzamy prawa fenomenologiczne oraz wyrażenia na współczynniki transportu:
+
+\begin{enumerate}
+  \item \textbf{Dyfuzja (transport cząstek/masy):} w przypadku samodyfuzji znakowanych cząsteczek o koncentracji $n^*(z)$ (przy stałej całkowitej koncentracji $n$) mamy $g = n^*/n$. Otrzymujemy \textbf{pierwsze prawo Ficka}:
+  \begin{equation*}
+    \vc{j}_n = -D \grad n^*, \qquad D = \frac{1}{3}\avg{v}\lambda.
+  \end{equation*}
+  Połączenie z równaniem ciągłości $\pdv{n^*}{t} + \div\vc{j}_n = 0$ prowadzi do równania dyfuzji (\textbf{II prawa Ficka}): $\pdv{n^*}{t} = D\lapl n^*$.
+
+  \item \textbf{Przewodnictwo cieplne (transport energii wewnętrznej):} jedna cząsteczka niesie średnią energię termiczną $\bar{\varepsilon} = m c_V T$ (gdzie $c_V = \frac{f}{2}\frac{k_B}{m}$ to ciepło właściwe przy stałej objętości, a $f$ to liczba stopni swobody). Stąd $g = m c_V T$, co daje \textbf{prawo Fouriera}:
+  \begin{equation*}
+    \vc{j}_q = -\kappa \grad T, \qquad \kappa = \frac{1}{3} n m \avg{v} \lambda c_V = \frac{1}{3} \rho \avg{v} \lambda c_V.
+  \end{equation*}
+
+  \item \textbf{Lepkość dynamiczna (transport pędu):} w przepływie laminarnym o profilu prędkości $u_x(z)$ cząsteczki przenoszą uporządkowany pęd $g = m u_x(z)$ między warstwami. Strumień pędu jest równy naprężeniu stycznemu tarcia wewnętrznego (\textbf{prawo Newtona dla lepkości}):
+  \begin{equation*}
+    \tau_{xz} = \eta \pdv{u_x}{z} \quad (j_{p_x} = -\eta \pdv{u_x}{z}), \qquad \eta = \frac{1}{3} n m \avg{v} \lambda = \frac{1}{3} \rho \avg{v} \lambda.
+  \end{equation*}
+
+  \item \textbf{Przewodnictwo elektryczne (transport ładunku w gazie zjonizowanym):} neutralny gaz w normalnych warunkach jest izolatorem, lecz po jonizacji (plazma, wyładowania w gazach) nośniki o ładunku $q_\alpha$, masie $m_\alpha$ i koncentracji $n_\alpha$ przyspieszają między zderzeniami w polu $\vc{E}$, zyskując średnią prędkość dryfu $\vc{v}_{d,\alpha} = \mu_\alpha \vc{E}$, gdzie ruchliwość $\mu_\alpha \approx q_\alpha \tau_\alpha / m_\alpha = q_\alpha \lambda_\alpha / (m_\alpha \avg{v_\alpha})$. Z definicji gęstości prądu $\vc{j} = \sum_\alpha n_\alpha q_\alpha \vc{v}_{d,\alpha}$ otrzymujemy \textbf{prawo Ohma}:
+  \begin{equation*}
+    \vc{j} = \sigma_e \vc{E}, \qquad \sigma_e = \sum_\alpha \frac{n_\alpha q_\alpha^2 \tau_\alpha}{m_\alpha} = \sum_\alpha n_\alpha \abs{q_\alpha}\mu_\alpha.
+  \end{equation*}
+  Ruchliwość nośników wiąże się z ich współczynnikiem dyfuzji relacją Einsteina: $D_\alpha / \mu_\alpha = k_B T / \abs{q_\alpha}$.
+\end{enumerate}
+
+\subsection*{Zależność od temperatury i ciśnienia -- paradoks Maxwella}
+
+Ponieważ $\avg{v} \propto \sqrt{T}$ oraz $\lambda \propto 1/n = k_B T / p$, iloczyn $\rho \lambda = m n \lambda = m/(\sqrt{2}\,\pi d^2)$ jest niezależny od gęstości gazu. Wynika stąd słynne, nieintuicyjne przewidywanie J.~C. Maxwella: w umiarkowanym zakresie ciśnień ($d \ll \lambda \ll L$, gdzie $L$ to rozmiar naczynia) \textbf{lepkość $\eta$ i przewodnictwo cieplne $\kappa$ gazu nie zależą od ciśnienia}, a ze wzrostem temperatury rosną jak $\sqrt{T}$ (odwrotnie niż w cieczach, gdzie lepkość spada z $T$). Przewidywanie to zostało potwierdzone doświadczalnie; załamuje się ono dopiero w wysokiej próżni (reżim Knudsena, $\lambda \gtrsim L$, gdzie $\eta, \kappa \propto p$ -- zasada działania termosu próżniowego) oraz przy bardzo wysokich ciśnieniach, gdy gaz przestaje być doskonały. Ponadto z elementarnego modelu wynikają proste związki między współczynnikami: $\kappa = \eta c_V$ oraz $\eta = \rho D$ (dokładniejsza teoria Chapmana--Enskoga daje liczbę Euckena $\kappa/(\eta c_V) \approx 2{,}5$ dla gazów jednoatomowych).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}X l l l}
+\toprule
+Zjawisko & Transportowana wielkość & Prawo & Wzór kinetyczny & Zależność od $T, p$ \\
+\midrule
+Dyfuzja & masa / cząstki & $\vc{j}_n = -D\grad n^*$ & $D = \frac{1}{3}\avg{v}\lambda$ & $\propto T^{3/2} p^{-1}$ \\
+Przew. cieplne & energia cieplna & $\vc{j}_q = -\kappa\grad T$ & $\kappa = \frac{1}{3}\rho\avg{v}\lambda c_V$ & $\propto T^{1/2} p^{0}$ \\
+Lepkość & pęd & $\tau_{xz} = \eta\,\partial u_x/\partial z$ & $\eta = \frac{1}{3}\rho\avg{v}\lambda$ & $\propto T^{1/2} p^{0}$ \\
+Przew. elektr. & ładunek (gaz zjon.) & $\vc{j} = \sigma_e \vc{E}$ & $\sigma_e = \sum_\alpha n_\alpha q_\alpha^2\tau_\alpha/m_\alpha$ & zależna od st. joniz. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Ogólny strumień transportu w przybliżeniu średniej drogi swobodnej: $J_g = -\frac{1}{3}n\avg{v}\lambda\,\partial g/\partial z$, przy $\lambda = (\sqrt{2}\,n\pi d^2)^{-1}$.
+  \item $D = \frac{1}{3}\avg{v}\lambda$, $\eta = \frac{1}{3}\rho\avg{v}\lambda$, $\kappa = \frac{1}{3}\rho\avg{v}\lambda c_V$, $\sigma_e = \sum_\alpha n_\alpha q_\alpha^2 \tau_\alpha / m_\alpha$.
+  \item W gazie rozrzedzonym ($d \ll \lambda \ll L$) współczynniki $\eta$ i $\kappa$ nie zależą od ciśnienia i rosną z temperaturą ($\propto \sqrt{T}$), natomiast $D \propto T^{3/2}/p$.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Potencjał elektryczny, natężenie pola elektrycznego. Strumień pola elektrycznego. Prawo Gaussa.}
+
+Elektrostatyka opisuje oddziaływania nieruchomych ładunków elektrycznych w próżni za pomocą dwóch równoważnych wielkości polowych: wektorowego natężenia pola elektrycznego $\vc{E}$ oraz skalarnego potencjału elektrycznego $V$. Fundamentalnym prawem wiążącym pole z jego źródłami jest prawo Gaussa.
+
+\subsection*{Natężenie pola elektrycznego i zasada superpozycji}
+
+\textbf{Natężenie pola elektrycznego} $\vc{E}(\vc{r})$ w punkcie przestrzeni definiuje się jako stosunek siły elektrostatycznej $\vc{F}$ działającej na dodatni ładunek próbny $q_0$ do wartości tego ładunku w granicy $q_0 \to 0$ (aby nie zaburzać rozkładu ładunków źródłowych):
+\begin{equation*}
+  \vc{E}(\vc{r}) = \lim_{q_0 \to 0} \frac{\vc{F}(\vc{r})}{q_0} \qquad \left[\mathrm{\frac{N}{C}} = \mathrm{\frac{V}{m}}\right].
+\end{equation*}
+Z prawa Coulomba oraz \textbf{zasady superpozycji} (liniowości równań elektrodynamiki) natężenie pola wytwarzanego przez punktowy ładunek $q$ w początku układu oraz przez dowolny ciągły rozkład ładunku o gęstości objętościowej $\rho(\vc{r}')$ wynosi odpowiednio:
+\begin{equation*}
+  \vc{E}(\vc{r}) = \frac{1}{4\pi\varepsilon_0}\frac{q}{r^2}\uv{r}, \qquad \vc{E}(\vc{r}) = \frac{1}{4\pi\varepsilon_0}\iiint_V \frac{\rho(\vc{r}')(\vc{r}-\vc{r}')}{\norm{\vc{r}-\vc{r}'}^3}\dd V',
+\end{equation*}
+gdzie $\varepsilon_0 \approx 8{,}854 \times 10^{-12}\ \mathrm{F/m}$ oznacza przenikalność elektryczną próżni. Graficznie pole przedstawia się za pomocą linii pola, których styczne wskazują kierunek $\vc{E}$, a gęstość jest proporcjonalna do wartości $\norm{\vc{E}}$.
+
+\subsection*{Potencjał elektryczny i zachowawczość pola}
+
+Pole elektrostatyczne jest polem centralnym (lub superpozycją pól centralnych), a zatem jest polem \textbf{zachowawczym} (bezwirowym):
+\begin{equation*}
+  \oint_C \vc{E}\cdot\dd\vc{l} = 0 \qquad \Longleftrightarrow \qquad \rot\vc{E} = \vc{0}.
+\end{equation*}
+Praca wykonywana przez siły pola przy przemieszczeniu ładunku próbnego między punktami $A$ i $B$ nie zależy od kształtu drogi. Pozwala to wprowadzić skalarną funkcję położenia -- \textbf{potencjał elektryczny} $V(\vc{r})$ (o jednostce $\mathrm{1\,V = 1\,J/C}$), określony z dokładnością do stałej addytywnej poprzez różnicę potencjałów (napięcie $U_{AB} = V(A) - V(B)$):
+\begin{equation*}
+  V(B) - V(A) = -\int_A^B \vc{E}\cdot\dd\vc{l}, \qquad \vc{E}(\vc{r}) = -\grad V(\vc{r}).
+\end{equation*}
+Dla rozkładu ładunków ograniczonego przestrzennie naturalnym wyborem odniesienia jest $V(\infty) = 0$. Potencjał wyraża się wtedy jako energia potencjalna przypadająca na jednostkę ładunku próbnego przeniesionego z nieskończoności:
+\begin{equation*}
+  V(\vc{r}) = \frac{1}{4\pi\varepsilon_0}\iiint_V \frac{\rho(\vc{r}')}{\norm{\vc{r}-\vc{r}'}}\dd V',
+\end{equation*}
+co w przypadku pojedynczego ładunku punktowego redukuje się do $V(r) = q/(4\pi\varepsilon_0 r)$. Zbiory punktów o jednakowym potencjale tworzą \textbf{powierzchnie ekwipotencjalne}. Z relacji $\vc{E} = -\grad V$ wynika, że linie pola są w każdym punkcie prostopadłe do powierzchni ekwipotencjalnych i skierowane w stronę malejącego potencjału; przemieszczenie ładunku po powierzchni ekwipotencjalnej nie wymaga pracy.
+
+\subsection*{Strumień pola elektrycznego i prawo Gaussa}
+
+\textbf{Strumieniem pola elektrycznego} przez zorientowaną powierzchnię $S$ nazywamy całkę powierzchniową:
+\begin{equation*}
+  \Phi_E = \iint_S \vc{E}\cdot\dd\vc{S},
+\end{equation*}
+gdzie $\mathrm{d}\vc{S} = \uv{n}\dd S$ jest elementem powierzchni z wektorem normalnym $\uv{n}$ (dla powierzchni zamkniętych przyjmuje się zwrot na zewnątrz).
+
+Aby wyznaczyć strumień pola pojedynczego ładunku punktowego $q$ przez dowolną powierzchnię zamkniętą $S$, zauważmy, że element strumienia wyraża się przez element kąta bryłowego $\mathrm{d}\Omega = (\uv{r}\cdot\dd\vc{S})/r^2$:
+\begin{equation*}
+  \mathrm{d}\Phi_E = \frac{q}{4\pi\varepsilon_0}\frac{\uv{r}\cdot\dd\vc{S}}{r^2} = \frac{q}{4\pi\varepsilon_0}\dd\Omega.
+\end{equation*}
+Jeśli ładunek leży wewnątrz powierzchni $S$, całkowity kąt bryłowy wynosi $\oint_S \mathrm{d}\Omega = 4\pi$, więc $\Phi_E = q/\varepsilon_0$. Jeśli ładunek leży na zewnątrz, każda półprosta wychodząca z $q$ przecina powierzchnię parzystą liczbę razy z przeciwnymi znakami $\mathrm{d}\Omega$, więc $\Phi_E = 0$. Na mocy zasady superpozycji dla dowolnego rozkładu ładunków otrzymujemy \textbf{prawo Gaussa w postaci całkowej}:
+\begin{equation*}
+  \Phi_E = \oiint_S \vc{E}\cdot\dd\vc{S} = \frac{Q_{\text{wew}}}{\varepsilon_0} = \frac{1}{\varepsilon_0}\iiint_V \rho\dd V,
+\end{equation*}
+gdzie $Q_{\text{wew}}$ jest całkowitym ładunkiem zawartym wewnątrz powierzchni Gaussa $S$. Zastosowanie twierdzenia Gaussa--Ostrogradskiego ($\oiint_S \vc{E}\cdot\dd\vc{S} = \iiint_V (\div\vc{E})\dd V$) prowadzi do \textbf{postaci różniczkowej prawa Gaussa} (pierwszego równania Maxwella) oraz, po podstawieniu $\vc{E} = -\grad V$, do \textbf{równania Poissona} i \textbf{równania Laplace'a}:
+\begin{equation*}
+  \div\vc{E} = \frac{\rho}{\varepsilon_0}, \qquad \lapl V = -\frac{\rho}{\varepsilon_0} \quad (\text{w obszarze bez ładunków: } \lapl V = 0).
+\end{equation*}
+
+Prawo Gaussa jest ściśle równoważne prawu Coulomba w elektrostatyce (w tym zależności $E \propto 1/r^2$), a zarazem pozostaje słuszne w całej elektrodynamice dla pól zmiennych w czasie. W układach o wysokiej symetrii pozwala natychmiast wyznaczyć pole bez całkowania wektorowego:
+\begin{itemize}
+  \item \textbf{Symetria sferyczna} (powłoka kulista o promieniu $R$ i ładunku $Q$): na zewnątrz ($r > R$) $E = Q/(4\pi\varepsilon_0 r^2)$ jak dla ładunku punktowego; wewnątrz ($r < R$) $E = 0$ (ekranowanie elektrostatyczne, klatka Faradaya).
+  \item \textbf{Symetria walcowa} (nieskończony przewód o gęstości liniowej $\lambda$): $E(r) = \lambda/(2\pi\varepsilon_0 r)$.
+  \item \textbf{Symetria płaska} (nieskończona płaszczyzna o gęstości powierzchniowej $\sigma$): pole jednorodne $E = \sigma/(2\varepsilon_0)$, prostopadłe do płaszczyzny.
+\end{itemize}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Pole elektrostatyczne jest bezwirowe ($\rot\vc{E} = \vc{0}$), skąd $\vc{E} = -\grad V$ i $V(B)-V(A) = -\int_A^B \vc{E}\cdot\dd\vc{l}$.
+  \item Prawo Gaussa (całkowe i różniczkowe): $\oiint_S \vc{E}\cdot\dd\vc{S} = Q_{\text{wew}}/\varepsilon_0$ oraz $\div\vc{E} = \rho/\varepsilon_0$.
+  \item Równanie Poissona dla potencjału: $\lapl V = -\rho/\varepsilon_0$ (w próżni równanie Laplace'a $\lapl V = 0$).
+  \item Wyniki symetryczne: sfera ($E_{\text{wew}}=0$, $E_{\text{zew}} \propto r^{-2}$), drut ($E = \lambda/(2\pi\varepsilon_0 r)$), płaszczyzna ($E = \sigma/(2\varepsilon_0)$).
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Dielektryk w polu elektrycznym. Polaryzacja dielektryka. Zjawiska elektrostrykcji i piezoelektryczności. Ferroelektryki. Pojemność kondensatora z dielektrykiem.}
+
+Dielektryki (izolatory) to substancje praktycznie pozbawione swobodnych nośników ładunku -- elektrony i jony są w nich silnie związane z macierzystymi atomami lub siecią krystaliczną. Umieszczenie dielektryka w zewnętrznym polu elektrycznym powoduje jednak mikroskopowe przesunięcia ładunków zwane \textbf{polaryzacją}, które istotnie modyfikują pole makroskopowe.
+
+\subsection*{Mechanizmy polaryzacji i wektor indukcji elektrycznej $\vc{D}$}
+
+W zależności od budowy mikroskopowej wyróżniamy trzy główne mechanizmy polaryzacji:
+\begin{enumerate}
+  \item \textbf{Polaryzacja elektronowa:} deformacja chmury elektronowej atomu względem jądra, indukująca moment dipolowy $\vc{p} = \alpha_e \vc{E}_{\text{lok}}$ (występuje we wszystkich dielektrykach, niezależna od temperatury).
+  \item \textbf{Polaryzacja jonowa:} wzajemne przesunięcie podsieci kationów i anionów w kryształach jonowych (np. $\mathrm{NaCl}$).
+  \item \textbf{Polaryzacja orientacyjna (dipolowa):} częściowe porządkowanie trwałych dipoli molekularnych (np. $\mathrm{H_2O}$, $\mathrm{HCl}$) w kierunku pola, któremu przeciwdziała ruch termiczny (w słabych polach $\avg{p} = p_0^2 E_{\text{lok}}/(3k_B T)$ -- prawo Langevina--Debye'a).
+\end{enumerate}
+
+Makroskopową miarą stanu dielektryka jest \textbf{wektor polaryzacji} $\vc{P} = \mathrm{d}\vc{p}/\mathrm{d}V$ (gęstość objętościowa momentu dipolowego, $[\mathrm{C/m^2}]$). W spolaryzowanym dielektryku pojawiają się \textbf{ładunki związane}: powierzchniowy o gęstości $\sigma_{\text{zw}} = \vc{P}\cdot\uv{n}$ (na granicach próbki) oraz objętościowy o gęstości $\rho_{\text{zw}} = -\div\vc{P}$ (przy niejednorodnej polaryzacji). Podstawiając całkowitą gęstość ładunku $\rho = \rho_{\text{sw}} + \rho_{\text{zw}}$ do prawa Gaussa $\div\vc{E} = (\rho_{\text{sw}} - \div\vc{P})/\varepsilon_0$, definiujemy \textbf{wektor indukcji (przesunięcia) elektrycznej} $\vc{D}$:
+\begin{equation*}
+  \vc{D} = \varepsilon_0 \vc{E} + \vc{P}, \qquad \div\vc{D} = \rho_{\text{sw}}, \qquad \oiint_S \vc{D}\cdot\dd\vc{S} = Q_{\text{sw,wew}}.
+\end{equation*}
+Źródłami pola $\vc{D}$ są wyłącznie ładunki swobodne. Dla izotropowego dielektryka liniowego zachodzi związek materiałowy:
+\begin{equation*}
+  \vc{P} = \varepsilon_0 \chi_e \vc{E}, \qquad \vc{D} = \varepsilon_0 (1 + \chi_e)\vc{E} = \varepsilon_0 \varepsilon_r \vc{E} = \varepsilon \vc{E},
+\end{equation*}
+gdzie $\chi_e > 0$ jest podatnością elektryczną, a $\varepsilon_r = 1 + \chi_e > 1$ względną przenikalnością elektryczną. Pole ładunków związanych jest skierowane przeciwnie do pola zewnętrznego, co osłabia wypadkowe natężenie pola w jednorodnym dielektryku: $E = E_0/\varepsilon_r$.
+
+\subsection*{Elektrostrykcja, piezoelektryczność i ferroelektryki}
+
+Polaryzacja dielektryka sprzęga się często z jego stanem mechanicznym oraz uporządkowaniem strukturalnym:
+\begin{itemize}
+  \item \textbf{Elektrostrykcja} występuje w \emph{każdym} dielektryku, niezależnie od symetrii krystalicznej. Polega na odkształceniu mechanicznym proporcjonalnym do kwadratu natężenia pola (lub polaryzacji): $u_{ij} = Q_{ijkl} E_k E_l$. Odwrócenie zwrotu pola $\vc{E}$ nie zmienia znaku odkształcenia; zjawisko nie ma efektu odwrotnego (naprężenie nie wywołuje polaryzacji).
+  \item \textbf{Piezoelektryczność} (odkryta przez braci P. i J. Curie w 1880 r.) zachodzi wyłącznie w kryształach pozbawionych środka symetrii (20 z 32 klas krystalograficznych, m.in. kwarc $\mathrm{SiO_2}$, turmalin, ceramika PZT). Jest to efekt \textbf{liniowy} i dwukierunkowy:
+  \begin{equation*}
+    P_i = d_{ijk}\sigma_{jk} \quad (\text{efekt prosty}), \qquad u_{ij} = d_{kij} E_k \quad (\text{efekt odwrotny}),
+  \end{equation*}
+  gdzie $\sigma_{jk}$ oznacza tensor naprężeń, a $d_{ijk}$ tensor modułów piezoelektrycznych. Efekt prosty wykorzystuje się w czujnikach nacisku, mikrofonach i zapalniczkach, zaś odwrotny w generatorach ultradźwięków, skanerach AFM/STM i stabilnych rezonatorach kwarcowych.
+  \item \textbf{Ferroelektryki} (np. tytanian baru $\mathrm{BaTiO_3}$, sól Seignette'a) stanowią podklasę piro- i piezoelektryków wykazujących poniżej charakterystycznej \textbf{temperatury Curie} $T_C$ niezerową \textbf{polaryzację spontaniczną} $\vc{P}_s$ nawet przy $\vc{E} = \vc{0}$. Kryształ dzieli się na obszary jednorodnej polaryzacji zwane \textbf{domenami ferroelektrycznymi}. Zewnętrzne pole może przełączać kierunek polaryzacji domen, prowadząc do nieliniowej \textbf{pętli histerezy} $P(E)$ z polaryzacją remanentną $P_r$ i polem koercji $E_c$. Powyżej $T_C$ ferroelektryk przechodzi w fazę paraelektryczną, a jego podatność spełnia \textbf{prawo Curie--Weissa}:
+  \begin{equation*}
+    \chi_e = \frac{C}{T - T_C} \qquad (T > T_C).
+  \end{equation*}
+\end{itemize}
+
+\subsection*{Pojemność i energia kondensatora z dielektrykiem}
+
+\textbf{Pojemność elektryczna} kondensatora jest zdefiniowana jako $C = Q/U$, gdzie $Q$ to ładunek swobodny na okładce, a $U$ napięcie między okładkami. Rozważmy kondensator płaski o polu okładek $S$ i odstępie $d$ (z pominięciem efektów brzegowych), całkowicie wypełniony jednorodnym dielektrykiem o przenikalności względnej $\varepsilon_r$. Z prawa Gaussa dla pola $\vc{D}$ mamy $D = \sigma_{\text{sw}} = Q/S$, skąd natężenie pola i napięcie wynoszą:
+\begin{equation*}
+  E = \frac{D}{\varepsilon_0 \varepsilon_r} = \frac{Q}{\varepsilon_0 \varepsilon_r S}, \qquad U = E d = \frac{Q d}{\varepsilon_0 \varepsilon_r S} \quad \Longrightarrow \quad C = \frac{\varepsilon_0 \varepsilon_r S}{d} = \varepsilon_r C_0.
+\end{equation*}
+Wypełnienie kondensatora dielektrykiem zwiększa jego pojemność $\varepsilon_r$-krotnie (dodatkowo zwiększa napięcie przebicia i stabilizuje konstrukcję mechaniczną). Energia elektrostatyczna zgromadzona w kondensatorze oraz objętościowa gęstość energii pola w dielektryku liniowym wynoszą:
+\begin{equation*}
+  W_e = \frac{1}{2} C U^2 = \frac{Q^2}{2C} = \frac{1}{2}\iiint_V \vc{E}\cdot\vc{D}\dd V, \qquad w_e = \frac{1}{2}\vc{E}\cdot\vc{D} = \frac{1}{2}\varepsilon_0 \varepsilon_r E^2.
+\end{equation*}
+Jeśli wsuwamy płytkę dielektryczną do odłączonego kondensatora ($Q = \const$), jego energia $W_e = Q^2/(2C)$ maleje, co oznacza, że pole brzegowe kondensatora wciąga dielektryk do wnętrza. Przy stałym napięciu ($U = \const$) energia $W_e = \frac{1}{2}CU^2$ rośnie, ponieważ źródło dostarcza dodatkowy ładunek wykonując pracę $2\Delta W_e$ (połowa zamienia się na energię pola, połowa na pracę mechaniczną wciągania).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Ładunki związane: $\sigma_{\text{zw}} = \vc{P}\cdot\uv{n}$, $\rho_{\text{zw}} = -\div\vc{P}$; indukcja elektryczna $\vc{D} = \varepsilon_0\vc{E} + \vc{P}$, $\div\vc{D} = \rho_{\text{sw}}$.
+  \item Ośrodek liniowy: $\vc{D} = \varepsilon_0 \varepsilon_r \vc{E}$ ($\varepsilon_r = 1+\chi_e > 1$). Pojemność kondensatora płaskiego: $C = \varepsilon_0\varepsilon_r S/d = \varepsilon_r C_0$.
+  \item Elektrostrykcja ($u \propto E^2$, w każdym dielektryku) vs piezoelektryczność ($P \propto \sigma$, $u \propto E$, tylko w kryształach bez środka symetrii).
+  \item Ferroelektryki mają spontaniczną polaryzację $\vc{P}_s$, domeny, histerezę $P(E)$ i przejście w $T_C$ (prawo Curie--Weissa).
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Klasyczny model przewodnictwa elektrycznego.}
+
+Pierwszą mikroskopową teorię transportu ładunku i ciepła w metalach przedstawił w 1900 r. Paul Drude, zaledwie trzy lata po odkryciu elektronu przez J.~J. Thomsona. \textbf{Klasyczny model Drudego} przenosi metody kinetycznej teorii gazów doskonałych na układ elektronów przewodnictwa i mimo swojego prostego, przedkwantowego charakteru zaskakująco dobrze wyjaśnia szereg praw empirycznych.
+
+\subsection*{Założenia modelu Drudego}
+
+W metalu atomy tracą elektrony walencyjne, tworząc sztywną sieć nieruchomych, dodatnio naładowanych jonów oraz swobodny ,,gaz elektronowy'' o koncentracji $n = Z n_{\text{at}}$ ($Z$ -- wartościowość, typowo $n \sim 10^{28}\text{--}10^{29}\ \mathrm{m^{-3}}$). Model opiera się na czterech założeniach:
+\begin{enumerate}
+  \item \textbf{Przybliżenie elektronów niezależnych i swobodnych:} między zderzeniami zaniedbuje się oddziaływania kulombowskie elektron--elektron oraz wpływ periodycznego potencjału sieci krystalicznej; elektrony poruszają się wyłącznie pod wpływem zewnętrznych pól $\vc{E}$ i $\vc{B}$.
+  \item \textbf{Zderzenia natychmiastowe:} elektrony doznają gwałtownych zderzeń (Drude utożsamiał je ze zderzeniami z jonami sieci) z prawdopodobieństwem $\mathrm{d}t/\tau$ w przedziale czasu $\mathrm{d}t$, gdzie $\tau$ jest \textbf{średnim czasem relaksacji} (czasem swobodnego przelotu).
+  \item \textbf{Termalizacja po zderzeniu:} po każdym zderzeniu elektron ,,zapomina'' swój poprzedni pęd i wybiega w przypadkowym kierunku z prędkością odpowiadającą lokalnej temperaturze (w modelu Drudego z klasycznego rozkładu Maxwella--Boltzmanna), więc średni pęd tuż po zderzeniu wynosi zero.
+\end{enumerate}
+
+\subsection*{Wyprowadzenie prawa Ohma i ruchliwości nośników}
+
+Rozważmy ewolucję średniego pędu $\vc{p}(t)$ elektronu (o masie $m_e$ i ładunku $-e$) w jednorodnym polu elektrycznym $\vc{E}$. W nieskończenie krótkim czasie $\mathrm{d}t$ ułamek $1 - \mathrm{d}t/\tau$ elektronów nie ulega zderzeniu i doznaje przyrostu pędu $-e\vc{E}\dd t$, natomiast ułamek $\mathrm{d}t/\tau$ ulega rozproszeniu i traci średni pęd uporządkowany:
+\begin{equation*}
+  \vc{p}(t + \mathrm{d}t) = \left(1 - \frac{\mathrm{d}t}{\tau}\right)\bigl[\vc{p}(t) - e\vc{E}\dd t\bigr] + \mathcal{O}(\mathrm{d}t^2) \quad \Longrightarrow \quad \dv{\vc{p}}{t} = -e\vc{E} - \frac{\vc{p}}{\tau}.
+\end{equation*}
+Człon $-\vc{p}/\tau$ pełni rolę efektywnej siły tarcia wiskotycznego. W stanie stacjonarnym ($\mathrm{d}\vc{p}/\mathrm{d}t = \vc{0}$) elektrony osiągają stałą \textbf{prędkość dryfu} $\vc{v}_d = \vc{p}/m_e$:
+\begin{equation*}
+  \vc{v}_d = -\frac{e\tau}{m_e}\vc{E} = -\mu_e \vc{E}, \qquad \mu_e = \frac{e\tau}{m_e},
+\end{equation*}
+gdzie $\mu_e$ jest ruchliwością elektronów. Warto podkreślić ogromną dysproporcję skal: dla miedzianego przewodu z typowym prądem prędkość dryfu wynosi zaledwie $v_d \sim 10^{-4}\ \mathrm{m/s}$, podczas gdy prędkość chaotycznego ruchu (termiczna lub Fermiego) sięga $10^5\text{--}10^6\ \mathrm{m/s}$. Podstawiając $\vc{v}_d$ do definicji gęstości prądu $\vc{j} = -n e \vc{v}_d$, uzyskujemy \textbf{prawo Ohma} oraz wzór Drudego na przewodność właściwą $\sigma$ i opór właściwy $\rho$:
+\begin{equation*}
+  \vc{j} = \sigma \vc{E}, \qquad \sigma = \frac{n e^2 \tau}{m_e} = n e \mu_e, \qquad \rho = \frac{1}{\sigma} = \frac{m_e}{n e^2 \tau}.
+\end{equation*}
+Dla pola zmiennego harmonicznie $\vc{E}(t) = \vc{E}_0 \ee^{-\ii\omega t}$ oraz w obecności stałego pola magnetycznego $\vc{B}$ (siła Lorentza $-e\vc{v}\times\vc{B}$) równanie Drudego prowadzi do przewodności zmiennoprądowej $\sigma(\omega)$, częstości plazmowej $\omega_p$ oraz klasycznej stałej Halla $R_H$:
+\begin{equation*}
+  \sigma(\omega) = \frac{\sigma_0}{1 - \ii\omega\tau}, \qquad \omega_p = \sqrt{\frac{n e^2}{\varepsilon_0 m_e}}, \qquad R_H = -\frac{1}{n e}.
+\end{equation*}
+
+\subsection*{Prawo Wiedemanna--Franza}
+
+Najbardziej spektakularnym sukcesem modelu Drudego było wyjaśnienie empirycznego \textbf{prawa Wiedemanna--Franza} (1853), głoszącego, że dla metali w danej temperaturze stosunek przewodnictwa cieplnego $\kappa$ do elektrycznego $\sigma$ jest proporcjonalny do $T$ i niemal niezależny od rodzaju metalu. Z kinetycznej teorii gazów $\kappa = \frac{1}{3} n c_V^{\text{el}} \avg{v^2} \tau$; przyjmując klasyczne wartości dla jednoatomowego gazu doskonałego, $c_V^{\text{el}} = \frac{3}{2}k_B$ oraz $\frac{1}{2}m_e \avg{v^2} = \frac{3}{2}k_B T$, obliczamy tzw. \textbf{liczbę Lorenza} $L$:
+\begin{equation*}
+  L_{\text{Drude}} = \frac{\kappa}{\sigma T} = \frac{\frac{1}{3} n \left(\frac{3}{2}k_B\right)\left(\frac{3k_B T}{m_e}\right)\tau}{\left(\frac{n e^2 \tau}{m_e}\right)T} = \frac{3}{2}\left(\frac{k_B}{e}\right)^2 \approx 1{,}11 \times 10^{-8}\ \mathrm{W\cdot\Omega\cdot K^{-2}}.
+\end{equation*}
+Zauważmy, że nieznane parametry $n$, $m_e$ oraz $\tau$ skróciły się dokładnie. Wartość doświadczalna wynosi jednak $L_{\text{eksp}} \approx 2{,}45 \times 10^{-8}\ \mathrm{W\cdot\Omega\cdot K^{-2}}$. Zgodność rzędu wielkości w modelu Drudego okazała się szczęśliwą kompensacją dwóch błędów o dwa rzędy wielkości każdy: klasyczna fizyka zawyża ciepło właściwe elektronów ok. $100$-krotnie i jednocześnie ok. $100$-krotnie zaniża ich średni kwadrat prędkości $\avg{v^2}$ względem energii Fermiego. W kwantowym modelu Sommerfelda oba czynniki ulegają poprawce, dając $L_{\text{Somm}} = \frac{\pi^2}{3}(k_B/e)^2 \approx 2{,}44 \times 10^{-8}\ \mathrm{W\cdot\Omega\cdot K^{-2}}$, w znakomitej zgodności z eksperymentem.
+
+\subsection*{Ograniczenia modelu Drudego}
+
+Mimo prostoty i skuteczności w opisie prawa Ohma oraz prawa Joule'a--Lenza, model klasyczny napotyka fundamentalne trudności, które rozwiązała dopiero mechanika kwantowa (model Sommerfelda i teoria pasmowa):
+\begin{itemize}
+  \item \textbf{Ciepło właściwe elektronów:} model przewiduje dodatkowy wkład $\frac{3}{2}R$ do ciepła molowego metalu, podczas gdy eksperyment daje niemal dokładnie prawo Dulonga--Petita $3R$ (z powodu zakazu Pauliego w temperaturze pokojowej wzbudzają się jedynie elektrony w wąskim pasie $\sim k_B T$ wokół poziomu Fermiego, więc $C_V^{\text{el}} \propto T \ll \frac{3}{2}R$).
+  \item \textbf{Zależność oporu od temperatury $\rho(T)$:} przy stałej drodze swobodnej $\lambda$ równej stałej sieciowej model klasyczny sugeruje $\tau = \lambda/\avg{v} \propto T^{-1/2} \implies \rho \propto \sqrt{T}$. W rzeczywistości dla większości metali w wysokich temperaturach $\rho \propto T$ (rozpraszanie na fononach), w niskich $\rho \propto T^5$ (prawo Blocha--Grüneisena) plus stały opór resztkowy od defektów sieciowych (reguła Matthiessena).
+  \item \textbf{Długa droga swobodna:} wyznaczone z $\sigma$ czasy relaksacji ($\tau \sim 10^{-14}\ \mathrm{s}$ w $300\ \mathrm{K}$) dają w czystych metalach w niskich temperaturach drogi swobodne rzędu mikrometrów czy milimetrów -- miliony razy większe niż odległość między jonami (fale Blocha rozchodzą się bez rozpraszania w idealnie periodycznej sieci).
+  \item \textbf{Brak podziału na metale, półprzewodniki i izolatory} oraz niemożność wyjaśnienia dodatniej stałej Halla obserwowanej w części metali (np. Zn, Be, Al), gdzie dominuje przewodnictwo dziurowe.
+\end{itemize}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Równanie Drudego dla średniego pędu: $\mathrm{d}\vc{p}/\mathrm{d}t = -e\vc{E} - \vc{p}/\tau$; prędkość dryfu $\vc{v}_d = -(e\tau/m_e)\vc{E}$.
+  \item Przewodność i opór właściwy: $\sigma = n e^2 \tau / m_e$, $\rho = m_e/(n e^2 \tau)$; stała Halla $R_H = -1/(ne)$.
+  \item Prawo Wiedemanna--Franza: $\kappa/(\sigma T) = L$; klasycznie $L_{\text{Drude}} = \frac{3}{2}(k_B/e)^2$, kwantowo $\frac{\pi^2}{3}(k_B/e)^2$.
+  \item Główne braki modelu: zawyżone ciepło właściwe elektronów, błędna zależność $\rho(T)$, brak struktury pasmowej i dziur.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Prawo Ohma. Siła elektromotoryczna. Reguły Kirchhoffa. Praca i moc prądu.}
+
+Opis makroskopowych obwodów prądu stałego opiera się na fundamentalnych zasadach zachowania ładunku i energii, uzupełnionych o empiryczne równania materiałowe przewodników oraz charakterystykę źródeł energii elektrycznej.
+
+\subsection*{Prąd elektryczny i prawo Ohma}
+
+Uporządkowany ruch nośników ładunku opisuje wektor \textbf{gęstości prądu} $\vc{j} = \sum_\alpha n_\alpha q_\alpha \vc{v}_{d,\alpha}$ ($[\mathrm{A/m^2}]$). \textbf{Natężenie prądu elektrycznego} $I$ przez powierzchnię $S$ jest strumieniem wektora $\vc{j}$ i wyraża ładunek przepływający w jednostce czasu:
+\begin{equation*}
+  I = \dv{Q}{t} = \iint_S \vc{j}\cdot\dd\vc{S}.
+\end{equation*}
+Zasada zachowania ładunku wyraża się lokalnie poprzez \textbf{równanie ciągłości} $\div\vc{j} + \pdv{\rho}{t} = 0$, które dla prądów stałych (stacjonarnych, $\pdv{\rho}{t} = 0$) przyjmuje postać $\div\vc{j} = 0$.
+
+Dla szerokiej klasy przewodników (zwłaszcza metali w stałej temperaturze) gęstość prądu jest liniową funkcją natężenia pola elektrycznego -- jest to \textbf{postać różniczkowa prawa Ohma}:
+\begin{equation*}
+  \vc{j} = \sigma \vc{E} = \frac{1}{\rho}\vc{E},
+\end{equation*}
+gdzie $\sigma$ to przewodność właściwa (konduktywność, $[\mathrm{S/m}]$), a $\rho = 1/\sigma$ opór właściwy (rezystywność, $[\mathrm{\Omega\cdot m}]$). Rozważając jednorodny przewodnik cylindryczny o długości $l$ i przekroju $S$, w którym pole jest stałe ($E = U/l$) i prąd rozłożony jednorodnie ($j = I/S$), otrzymujemy \textbf{postać całkową prawa Ohma} dla odcinka jednorodnego:
+\begin{equation*}
+  I = \frac{U}{R}, \qquad R = \rho\frac{l}{S} \qquad [\mathrm{\Omega} = \mathrm{V/A}].
+\end{equation*}
+Prawo Ohma nie jest uniwersalnym prawem przyrody, lecz równaniem materiałowym: nie podlegają mu m.in. złącza p--n (diody), łuki elektryczne czy elementy silnie nagrzewające się (w metalach opór rośnie z temperaturą: $R(T) \approx R_0[1 + \alpha(T - T_0)]$).
+
+\subsection*{Siła elektromotoryczna i prawo Ohma dla obwodu zamkniętego}
+
+Pole elektrostatyczne $\vc{E}_e$ jest zachowawcze ($\oint_C \vc{E}_e\cdot\dd\vc{l} = 0$), zatem samo nie może podtrzymać niezerowego prądu stałego w zamkniętym obwodzie -- praca pola elektrostatycznego wzdłuż pełnej pętli wynosi zero, podczas gdy w przewodniku stale wydziela się ciepło. Podtrzymanie prądu wymaga obecności \textbf{źródła energii} (ogniwa galwanicznego, prądnicy, termopary), w którym na ładunki działają \textbf{siły nieelektrostatyczne (obce)} -- chemiczne, indukcyjne lub dyfuzyjne. Opiszemy je równoważnym polem sił obcych $\vc{E}^* = \vc{F}_{\text{obce}}/q$.
+
+\textbf{Siłą elektromotoryczną (SEM)} $\mathcal{E}$ źródła nazywamy pracę wykonywaną przez siły nieelektrostatyczne przy przeniesieniu jednostkowego ładunku dodatniego wzdłuż zamkniętego obwodu (lub między biegunami wewnątrz źródła):
+\begin{equation*}
+  \mathcal{E} = \oint_C \vc{E}^*\cdot\dd\vc{l} = \frac{W_{\text{obce}}}{q} \qquad [\mathrm{V}].
+\end{equation*}
+Uwzględniając oba pola w uogólnionym prawie Ohma $\vc{j} = \sigma(\vc{E}_e + \vc{E}^*)$ i całkując $\vc{j}/\sigma$ po zamkniętym obwodzie złożonym z oporu zewnętrznego $R$ i źródła o oporze wewnętrznym $r_w$, korzystamy z faktu, że $\oint \vc{E}_e\cdot\dd\vc{l} = 0$, otrzymując \textbf{prawo Ohma dla obwodu zamkniętego}:
+\begin{equation*}
+  I = \frac{\mathcal{E}}{R + r_w}, \qquad U_{\text{zac}} = I R = \mathcal{E} - I r_w.
+\end{equation*}
+Napięcie na zaciskach źródła $U_{\text{zac}}$ jest równe $\mathcal{E}$ wyłącznie przy obwodzie otwartym (bieg jałowy, $I = 0$); przy poborze prądu maleje o spadek wewnętrzny $I r_w$, a w stanie zwarcia ($R = 0$) płynie prąd maksymalny $I_{\text{zw}} = \mathcal{E}/r_w$.
+
+\subsection*{Reguły Kirchhoffa}
+
+Analizę złożonych, rozgałęzionych sieci elektrycznych umożliwiają dwie \textbf{reguły Kirchhoffa}:
+\begin{enumerate}
+  \item \textbf{Pierwsze prawo Kirchhoffa (prądowe / węzłowe):} algebraiczna suma natężeń prądów zbiegających się w dowolnym węźle sieci jest równa zeru (prądy wpływające i wypływające bierze się z przeciwnymi znakami):
+  \begin{equation*}
+    \sum_{k} I_k = 0.
+  \end{equation*}
+  Jest ono całkową postacią warunku stacjonarności $\div\vc{j} = 0$ (zasady zachowania ładunku -- w węźle ładunek nie gromadzi się ani nie znika).
+
+  \item \textbf{Drugie prawo Kirchhoffa (napięciowe / oczkowe):} w dowolnym zamkniętym oczku obwodu algebraiczna suma sił elektromotorycznych jest równa algebraicznej sumie spadków napięć na oporach należących do tego oczka (z uwzględnieniem kierunków obiegu):
+  \begin{equation*}
+    \sum_{k} \mathcal{E}_k = \sum_{j} I_j R_j \qquad \Longleftrightarrow \qquad \sum_{\text{oczko}} \Delta V_i = 0.
+  \end{equation*}
+  Reguła ta wynika z zachowawczości pola elektrostatycznego ($\oint \vc{E}_e\cdot\dd\vc{l} = 0$) i stanowi wyraz zasady zachowania energii w obwodzie.
+\end{enumerate}
+
+\subsection*{Praca, moc prądu i prawo Joule'a--Lenza}
+
+Przeniesienie ładunku $\mathrm{d}q = I\dd t$ między punktami o różnicy potencjałów $U$ wiąże się z wykonaniem pracy $\mathrm{d}W = U\dd q = U I\dd t$. \textbf{Moc prądu elektrycznego} wynosi zatem $P = \mathrm{d}W/\mathrm{d}t = U I$. W przewodniku omowym cała ta energia zamienia się w energię wewnętrzną sieci krystalicznej (ciepło) -- wyraża to \textbf{prawo Joule'a--Lenza} w postaci całkowej oraz różniczkowej (moc cieplna na jednostkę objętości):
+\begin{equation*}
+  P = U I = I^2 R = \frac{U^2}{R}, \qquad w_J = \dv{P}{V} = \vc{j}\cdot\vc{E} = \sigma E^2 = \rho j^2.
+\end{equation*}
+W obwodzie zamkniętym całkowita moc rozwijana przez źródło dzieli się na moc użyteczną na odbiorniku $R$ i moc strat cieplnych wewnątrz źródła:
+\begin{equation*}
+  P_{\text{całk}} = \mathcal{E} I = I^2 R + I^2 r_w = P_{\text{uż}} + P_{\text{strat}}, \qquad P_{\text{uż}}(R) = \frac{\mathcal{E}^2 R}{(R + r_w)^2}.
+\end{equation*}
+Z warunku ekstremum $\mathrm{d}P_{\text{uż}}/\mathrm{d}R = 0$ wynika twierdzenie o \textbf{dopasowaniu obciążenia}: odbiornik pobiera maksymalną moc $P_{\max} = \mathcal{E}^2/(4r_w)$, gdy $R = r_w$, przy czym sprawność przesyłu wynosi wówczas $\eta = P_{\text{uż}}/P_{\text{całk}} = R/(R + r_w) = 50\%$. W energetyce zawodowej dąży się natomiast do wysokiej sprawności ($R \gg r_w$) oraz wysokich napięć przesyłowych, aby dla zadanej mocy $P = U I$ zminimalizować straty $I^2 R_{\text{linii}} \propto 1/U^2$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Prawo Ohma: $\vc{j} = \sigma\vc{E}$ (lokalnie), $U = IR$ przy $R = \rho l/S$; dla obwodu ze źródłem $I = \mathcal{E}/(R+r_w)$, $U_{\text{zac}} = \mathcal{E} - I r_w$.
+  \item Siła elektromotoryczna: $\mathcal{E} = \oint \vc{E}^*\cdot\dd\vc{l}$ (praca sił nieelektrostatycznych na jednostkę ładunku).
+  \item Reguły Kirchhoffa: $\sum I_k = 0$ (zachowanie ładunku) oraz $\sum \mathcal{E}_k = \sum I_j R_j$ (zachowawczość $\vc{E}_e$, zachowanie energii).
+  \item Moc i prawo Joule'a--Lenza: $P = UI = I^2 R = U^2/R$, lokalnie $w_J = \vc{j}\cdot\vc{E} = \sigma E^2$. Maksimum mocy użytecznej dla $R = r_w$ ($\eta = 50\%$).
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Prawo Ampere'a; oddziaływanie dwóch przewodników z prądem. Indukcja elektromagnetyczna; prawo Faradaya.}
+
+Zjawiska magnetyczne i elektryczne są ze sobą nierozerwalnie związane: prądy elektryczne wytwarzają pola magnetyczne (prawo Ampère'a), a zmienne w czasie pola magnetyczne indukują pola elektryczne (prawo Faradaya). Oba prawa stanowią filary układu równań Maxwella.
+
+\subsection*{Prawo Ampère'a w magnetostatyce i uogólnienie Maxwella}
+
+Dla stacjonarnych prądów elektrycznych w próżni cyrkulacja wektora indukcji magnetycznej $\vc{B}$ ($[\mathrm{T} = \mathrm{Wb/m^2}]$) wzdłuż dowolnego zamkniętego konturu $C$ jest proporcjonalna do całkowitego natężenia prądu $I_{\text{obj}}$ przebijającego powierzchnię $S$ rozpiętą na tym konturze. Jest to \textbf{prawo Ampère'a}:
+\begin{equation*}
+  \oint_C \vc{B}\cdot\dd\vc{l} = \mu_0 I_{\text{obj}} = \mu_0 \iint_S \vc{j}\cdot\dd\vc{S},
+\end{equation*}
+gdzie $\mu_0 \approx 4\pi \times 10^{-7}\ \mathrm{H/m}$ oznacza przenikalność magnetyczną próżni, a zwrot obiegu konturu $C$ wiąże się ze zwrotem prądu regułą śruby prawoskrętnej. Stosując twierdzenie Stokesa ($\oint_C \vc{B}\cdot\dd\vc{l} = \iint_S (\rot\vc{B})\cdot\dd\vc{S}$), uzyskujemy \textbf{postać różniczkową}:
+\begin{equation*}
+  \rot\vc{B} = \mu_0 \vc{j}.
+\end{equation*}
+W układach o odpowiedniej symetrii prawo Ampère'a pozwala łatwo obliczyć indukcję $\vc{B}$:
+\begin{itemize}
+  \item w odległości $r$ od nieskończenie długiego, prostoliniowego przewodnika z prądem $I$: $B(r) = \mu_0 I/(2\pi r)$ (linie pola są współśrodkowymi okręgami);
+  \item wewnątrz nieskończenie długiego solenoidu o $n$ zwojach na jednostkę długości: pole jednorodne $B = \mu_0 n I$;
+  \item wewnątrz toroidu o $N$ zwojach w odległości $r$ od osi: $B(r) = \mu_0 N I/(2\pi r)$.
+\end{itemize}
+Dla pól zmiennych w czasie relacja $\rot\vc{B} = \mu_0 \vc{j}$ prowadzi do sprzeczności z równaniem ciągłości ładunku, ponieważ $\div(\rot\vc{B}) \equiv 0$, podczas gdy $\div\vc{j} = -\pdv{\rho}{t}$ nie musi znikać (np. podczas ładowania kondensatora). J.~C. Maxwell usunął tę sprzeczność, dodając \textbf{prąd przesunięcia} $\vc{j}_D = \varepsilon_0 \pdv{\vc{E}}{t}$, co daje pełne prawo Ampère'a--Maxwella: $\rot\vc{B} = \mu_0 \vc{j} + \mu_0\varepsilon_0 \pdv{\vc{E}}{t}$.
+
+\subsection*{Siła Ampère'a i oddziaływanie dwóch przewodników z prądem}
+
+Na element długości $\mathrm{d}\vc{l}$ przewodnika wiodącego prąd $I$ w polu magnetycznym $\vc{B}$ działa \textbf{siła elektrodynamiczna (Ampère'a)}, wynikająca z uśrednienia siły Lorentza działającej na nośniki ładunku:
+\begin{equation*}
+  \mathrm{d}\vc{F} = I\dd\vc{l}\times\vc{B}.
+\end{equation*}
+Rozważmy dwa długie, cienkie, równoległe przewodniki w próżni, odległe o $d$, przez które płyną prądy stałe $I_1$ oraz $I_2$. Przewodnik pierwszy wytwarza w miejscu drugiego pole prostopadłe do niego o wartości $B_1 = \mu_0 I_1/(2\pi d)$. Na odcinek długości $l$ drugiego przewodnika działa zatem siła $F_{12} = I_2 l B_1$, czyli siła na jednostkę długości wynosi:
+\begin{equation*}
+  \frac{F}{l} = \frac{\mu_0 I_1 I_2}{2\pi d}.
+\end{equation*}
+Z iloczynu wektorowego wynika, że \textbf{prądy płynące w zgodnych kierunkach przyciągają się}, natomiast \textbf{prądy o kierunkach przeciwnych odpychają się}. Wzór ten stanowił w latach 1948--2019 podstawę definicji ampera w układzie SI (prąd wywołujący siłę $2\times 10^{-7}\ \mathrm{N/m}$ dla $d = 1\ \mathrm{m}$); po reformie SI z 2019 r. amper definiuje się poprzez ustaloną dokładną wartość ładunku elementarnego $e$, zaś $\mu_0$ jest stałą wyznaczaną doświadczalnie.
+
+\subsection*{Indukcja elektromagnetyczna i prawo Faradaya--Lenza}
+
+W 1831 r. Michael Faraday odkrył, że zmienne pole magnetyczne wzbudza prąd elektryczny w zamkniętym obwodzie. Wielkością decydującą o zjawisku jest \textbf{strumień indukcji magnetycznej} przez powierzchnię $S$ rozpiętą na konturze $C$:
+\begin{equation*}
+  \Phi_B = \iint_S \vc{B}\cdot\dd\vc{S} \qquad [\mathrm{Wb} = \mathrm{T\cdot m^2}],
+\end{equation*}
+przy czym z braku monopoli magnetycznych ($\div\vc{B} = 0$) strumień przez dowolną powierzchnię zamkniętą znika ($\oiint \vc{B}\cdot\dd\vc{S} = 0$). \textbf{Prawo indukcji elektromagnetycznej Faradaya} stanowi, że indukowana w konturze siła elektromotoryczna $\mathcal{E}_{\text{ind}}$ jest równa co do wartości bezwzględnej szybkości zmian strumienia $\Phi_B$, ze znakiem przeciwnym:
+\begin{equation*}
+  \mathcal{E}_{\text{ind}} = \oint_C \vc{E}\cdot\dd\vc{l} = -\dv{\Phi_B}{t} \qquad \text{(dla cewki o } N \text{ zwojach: } \mathcal{E}_{\text{ind}} = -N\dv{\Phi_B}{t}\text{)}.
+\end{equation*}
+Znak minus wyraża \textbf{regułę Lenza}: kierunek prądu indukcyjnego jest zawsze taki, że wytwarzane przezeń pole magnetyczne przeciwdziała zmianie strumienia, która ten prąd wywołała. Reguła ta jest bezpośrednią konsekwencją zasady zachowania energii -- gdyby znak był dodatni, najmniejsze zaburzenie prowadziłoby do lawinowego, samopodtrzymującego się wzrostu prądu i energii bez wykonania pracy.
+
+Zmiana strumienia $\Phi_B$ może wynikać z dwóch fizycznie odmiennych mechanizmów:
+\begin{enumerate}
+  \item \textbf{Zmienne pole magnetyczne przy nieruchomym konturze:} zmiana $\vc{B}(t)$ w czasie wytwarza w przestrzeni niepotencjalne, \textbf{wirowe pole elektryczne}. Z twierdzenia Stokesa wynika \textbf{postać różniczkowa prawa Faradaya} (trzecie równanie Maxwella):
+  \begin{equation*}
+    \rot\vc{E} = -\pdv{\vc{B}}{t}.
+  \end{equation*}
+  \item \textbf{Ruch przewodnika w stałym polu magnetycznym (SEM ruchowa):} nośniki ładunku w przewodniku poruszającym się z prędkością $\vc{v}$ doznają siły Lorentza $\vc{F} = q\vc{v}\times\vc{B}$ pełniącej rolę siły obcej. Dla prostego pręta długości $l$ przesuwanego prostopadle do $\vc{B}$ z prędkością $v$ otrzymujemy $\mathcal{E}_{\text{ind}} = B l v$.
+\end{enumerate}
+
+Szczególnym przypadkiem jest \textbf{zjawisko samoindukcji}: zmieniający się prąd $I(t)$ w obwodzie zmienia własny strumień $\Phi_B = L I$ (gdzie $L$ to indukcyjność własna, $[\mathrm{H} = \mathrm{Wb/A}]$; dla długiego solenoidu $L = \mu_0 n^2 V$), indukując SEM samoindukcji $\mathcal{E}_s = -L\,\mathrm{d}I/\mathrm{d}t$, która przeciwdziała zmianom prądu (bezwładność elektromagnetyczna). Analogicznie zmiana prądu $I_1$ w pierwszym obwodzie indukuje w sąsiednim obwodzie SEM indukcji wzajemnej $\mathcal{E}_2 = -M\,\mathrm{d}I_1/\mathrm{d}t$ (zasada działania transformatora). Praca wykonana przeciwko SEM samoindukcji podczas narastania prądu od $0$ do $I$ gromadzi się w postaci energii pola magnetycznego:
+\begin{equation*}
+  W_m = \frac{1}{2} L I^2, \qquad w_m = \frac{B^2}{2\mu_0}.
+\end{equation*}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Prawo Ampère'a (magnetostatyka): $\oint_C \vc{B}\cdot\dd\vc{l} = \mu_0 I_{\text{obj}}$, $\rot\vc{B} = \mu_0\vc{j}$ (z prądem przesunięcia Maxwella: $+\mu_0\varepsilon_0\partial\vc{E}/\partial t$).
+  \item Oddziaływanie równoległych przewodników: $F/l = \mu_0 I_1 I_2/(2\pi d)$; prądy zgodne przyciągają się, przeciwne odpychają.
+  \item Prawo Faradaya--Lenza: $\mathcal{E}_{\text{ind}} = -\mathrm{d}\Phi_B/\mathrm{d}t$, lokalnie $\rot\vc{E} = -\partial\vc{B}/\partial t$; reguła Lenza wynika z zasady zachowania energii.
+  \item Samoindukcja: $\mathcal{E}_s = -L\,\mathrm{d}I/\mathrm{d}t$, energia pola magnetycznego $W_m = \frac{1}{2}LI^2$ ($w_m = B^2/(2\mu_0)$).
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Materia w polu magnetycznym. Diamagnetyki, paramagnetyki, ferromagnetyki.}
+
+Własności magnetyczne materii wynikają z mikroskopowych momentów magnetycznych elektronów (orbitalnych oraz spinowych) oraz ich reakcji na zewnętrzne pole magnetyczne. Podczas gdy w ujęciu makroskopowym opisujemy ośrodek za pomocą namagnesowania $\vc{M}$ i pola $\vc{H}$, o przynależności substancji do jednej z trzech głównych klas magnetyków decydują efekty kwantowe i statystyczne.
+
+\subsection*{Namagnesowanie, prądy molekularne i natężenie pola $\vc{H}$}
+
+Stan magnetyczny ośrodka charakteryzuje \textbf{wektor namagnesowania (magnetyzacji)} $\vc{M} = \mathrm{d}\vc{m}/\mathrm{d}V$ ($[\mathrm{A/m}]$) -- moment magnetyczny przypadający na jednostkę objętości. Niejednorodne namagnesowanie jest równoważne przepływowi objętościowych prądów związanych (molekularnych) $\vc{j}_{\text{zw}} = \rot\vc{M}$ (oraz powierzchniowych $\vc{K}_{\text{zw}} = \vc{M}\times\uv{n}$ na granicy ciała). Wstawiając całkowitą gęstość prądu $\vc{j} = \vc{j}_{\text{sw}} + \rot\vc{M}$ do prawa Ampère'a $\rot\vc{B} = \mu_0 \vc{j}$, wprowadzamy pomocniczy wektor \textbf{natężenia pola magnetycznego} $\vc{H}$:
+\begin{equation*}
+  \vc{H} = \frac{\vc{B}}{\mu_0} - \vc{M}, \qquad \rot\vc{H} = \vc{j}_{\text{sw}}, \qquad \oint_C \vc{H}\cdot\dd\vc{l} = I_{\text{sw,obj}}.
+\end{equation*}
+Zaletą pola $\vc{H}$ jest to, że jego źródłem w magnetostatyce są wyłącznie kontrolowane z zewnątrz prądy przewodzenia (swobodne). Dla ośrodków liniowych i izotropowych zachodzi relacja:
+\begin{equation*}
+  \vc{M} = \chi_m \vc{H}, \qquad \vc{B} = \mu_0(1 + \chi_m)\vc{H} = \mu_0 \mu_r \vc{H},
+\end{equation*}
+gdzie $\chi_m$ jest bezwymiarową \textbf{podatnością magnetyczną}, a $\mu_r = 1 + \chi_m$ względną przenikalnością magnetyczną.
+
+\subsection*{Diamagnetyki i paramagnetyki}
+
+\textbf{Diamagnetyki} ($\chi_m < 0$, typowo $\abs{\chi_m} \sim 10^{-5}$, $\mu_r < 1$, np. bizmut, miedź, woda, gazy szlachetne) nieznacznie osłabiają pole magnetyczne i są wypychane z obszaru pola silniejszego ku słabszemu. Diamagnetyzm jest zjawiskiem uniwersalnym, występującym we wszystkich atomach, choć w substancjach z trwałymi momentami bywa maskowany przez silniejszy paramagnetyzm. Jego mikroskopowym mechanizmem jest indukowana przez pole $\vc{B}$ \textbf{precesja Larmora} elektronów z częstością $\omega_L = eB/(2m_e)$ -- kwantowo-atomowy odpowiednik reguły Lenza, który wytwarza moment magnetyczny przeciwny do $\vc{B}$. Teoria Langevina daje podatność niezależną od temperatury:
+\begin{equation*}
+  \chi_{\text{dia}} = -\frac{\mu_0 n Z e^2}{6 m_e}\avg{r^2},
+\end{equation*}
+gdzie $Z$ to liczba elektronów w atomie, a $\avg{r^2}$ średni kwadrat ich odległości od jądra. Skrajnym przypadkiem są nadprzewodniki poniżej temperatury krytycznej, które całkowicie wypychają pole magnetyczne ze swego wnętrza (efekt Meissnera--Ochsenfelda: $\vc{B} = \vc{0}$, $\chi_m = -1$ -- idealny diamagnetyzm).
+
+\textbf{Paramagnetyki} ($\chi_m > 0$, typowo $10^{-5}\text{--}10^{-3}$, $\mu_r > 1$, np. aluminium, platyna, ciekły tlen $\mathrm{O_2}$, sole ziem rzadkich) lekko wzmacniają pole i są wciągane w obszar silniejszego pola. Ich atomy lub jony posiadają trwałe momenty magnetyczne $m_0$ (wynikające z niesparowanych spinów i momentów orbitalnych). Przy $B = 0$ ruchy termiczne orientują te momenty chaotycznie ($\vc{M} = \vc{0}$). Zewnętrzne pole częściowo porządkuje dipole; w przybliżeniu słabych pól i nie za niskich temperatur ($m_0 B \ll k_B T$) równowaga między orientującym działaniem pola a energią cieplną prowadzi do \textbf{prawa Curie}:
+\begin{equation*}
+  \chi_m = \frac{C}{T}, \qquad C = \frac{\mu_0 n m_0^2}{3 k_B} \quad (\text{w ujęciu kwantowym: } m_0^2 = g_J^2 \mu_B^2 J(J+1)).
+\end{equation*}
+W metalach występuje ponadto słaby, praktycznie niezależny od temperatury \textbf{paramagnetyzm Pauliego}, pochodzący od spinów elektronów przewodnictwa w pobliżu powierzchni Fermiego.
+
+\subsection*{Ferromagnetyki: domeny, histereza i prawo Curie--Weissa}
+
+\textbf{Ferromagnetyki} (m.in. Fe, Co, Ni, Gd oraz stopy typu Alnico czy $\mathrm{Nd_2Fe_{14}B}$) charakteryzują się ogromną, silnie nieliniową przenikalnością ($\mu_r \sim 10^3\text{--}10^5$) oraz możliwością istnienia namagnesowania spontanicznego nawet przy $\vc{H} = \vc{0}$. Źródłem tego uporządkowania nie jest klasyczne oddziaływanie dipol--dipol (zbyt słabe o kilka rzędów wielkości), lecz czysto kwantowe \textbf{oddziaływanie wymienne} Heisenberga (będące konsekwencją oddziaływania elektrostatycznego oraz zakazu Pauliego), które przy dodatniej całce wymiany $J_{ij} > 0$ faworyzuje równoległe ustawienie sąsiednich spinów.
+
+Aby obniżyć energię własnego rozproszonego pola magnetycznego, makroskopowa próbka ferromagnetyka dzieli się na obszary spontanicznego namagnesowania do nasycenia -- \textbf{domeny magnetyczne} Weissa (rozmiary $10^{-6}\text{--}10^{-4}\ \mathrm{m}$), rozdzielone ścianami Blocha. W nieobecności pola orientacje domen kompensują się. Zwiększanie zewnętrznego pola $\vc{H}$ powoduje najpierw odwracalne i nieodwracalne przesuwanie ścian domen (wzrost domen zgodnych z $\vc{H}$), a następnie obrót wektorów namagnesowania aż do stanu \textbf{nasycenia} $B_s$. Zjawisko to jest nieodwracalne i tworzy \textbf{pętlę histerezy magnetycznej} $B(H)$: po wyłączeniu pola ($H = 0$) pozostaje \textbf{indukcja remanentna} $B_r$, a jej usunięcie wymaga przyłożenia przeciwnego \textbf{pola koercji} $H_c$. Pole powierzchni pętli $\oint H\dd B$ jest równe stratom energii (wydzielonemu ciepłu) na jednostkę objętości w jednym cyklu przemagnesowania. Ferromagnetyki \emph{miękkie} (małe $H_c$, wąska pętla, np. stal krzemowa) stosuje się w rdzeniach transformatorów, zaś \emph{twarde} (duże $H_c$ i $B_r$) -- na magnesy trwałe.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82, >=Latex]
+  % Osie
+  \draw[->, thick, DarkText] (-3.5,0) -- (3.7,0) node[right] {$H$};
+  \draw[->, thick, DarkText] (0,-2.6) -- (0,2.8) node[above] {$B$};
+
+  % Pętla histerezy (przechodząca dokładnie przez (0, +/-1.45) oraz (+/-1.1, 0))
+  \draw[very thick, PrimaryBlue]
+    (-2.8,-2.0) .. controls (-1.5,-1.96) and (-0.7,-1.82) .. (0,-1.45)
+                .. controls (0.65,-1.1) and (0.9,-0.65) .. (1.1,0)
+                .. controls (1.35,0.85) and (1.85,1.92) .. (2.8,2.0)
+                .. controls (1.5,1.96) and (0.7,1.82) .. (0,1.45)
+                .. controls (-0.65,1.1) and (-0.9,0.65) .. (-1.1,0)
+                .. controls (-1.35,-0.85) and (-1.85,-1.92) .. (-2.8,-2.0);
+
+  % Krzywa pierwotnego magnesowania
+  \draw[thick, dashed, AccentBlue] (0,0) .. controls (0.6,0.4) and (1.2,1.85) .. (2.8,2.0);
+
+  % Strzałki kierunku obiegu pętli
+  \draw[->, very thick, PrimaryBlue] (1.03,-0.22) -- (1.14,0.12);
+  \draw[->, very thick, PrimaryBlue] (-1.03,0.22) -- (-1.14,-0.12);
+
+  % Linie pomocnicze i oznaczenia
+  \draw[dotted, MutedGray] (2.8,2.0) -- (0,2.0);
+  \fill[PrimaryBlue] (0,2.0) circle (1.8pt) node[left, xshift=-2pt] {$B_s$};
+  \fill[PrimaryBlue] (0,1.45) circle (1.8pt) node[above left] {$B_r$};
+  \fill[PrimaryBlue] (-1.1,0) circle (1.8pt) node[above left] {$-H_c$};
+  \fill[PrimaryBlue] (1.1,0) circle (1.8pt) node[below right] {$H_c$};
+  \fill[PrimaryBlue] (0,-1.45) circle (1.8pt) node[below right] {$-B_r$};
+
+  \node[font=\footnotesize, AccentBlue, align=left] at (2.7,0.85) {krzywa\\pierwotna};
+  \node[font=\footnotesize, MutedGray, align=center] at (-2.4,2.1) {Pole pętli:\\ $w_{\text{str}} = \oint H\dd B$};
+\end{tikzpicture}
+\end{center}
+
+Powyżej charakterystycznej \textbf{temperatury Curie} $T_C$ (dla żelaza $T_C \approx 1043\ \mathrm{K}$) energia cieplna niszczy uporządkowanie wymienne: ferromagnetyk przechodzi w fazę paramagnetyczną, a jego podatność spełnia \textbf{prawo Curie--Weissa}:
+\begin{equation*}
+  \chi_m = \frac{C}{T - T_C} \qquad (T > T_C).
+\end{equation*}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l l l >{\raggedright\arraybackslash}X l}
+\toprule
+Rodzaj & Podatność $\chi_m$ & $\mu_r$ & Mechanizm mikroskopowy & Zależność $\chi_m(T)$ \\
+\midrule
+Diamagnetyki & $< 0$ ($\sim -10^{-5}$) & $< 1$ & Precesja Larmora (indukowany moment przeciwny do $\vc{B}$) & niezależna od $T$ \\
+Paramagnetyki & $> 0$ ($10^{-5}\text{--}10^{-3}$) & $> 1$ & Częściowe porządkowanie trwałych dipoli atomowych & $\chi_m = C/T$ (Curie) \\
+Ferromagnetyki & $\gg 1$ ($10^3\text{--}10^5$, nielin.) & $\gg 1$ & Oddziaływanie wymienne, domeny magnetyczne, histereza & dla $T>T_C$: $C/(T-T_C)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Natężenie pola magnetycznego: $\vc{H} = \vc{B}/\mu_0 - \vc{M}$, $\rot\vc{H} = \vc{j}_{\text{sw}}$; w ośrodkach liniowych $\vc{M} = \chi_m\vc{H}$, $\vc{B} = \mu_0\mu_r\vc{H}$.
+  \item Diamagnetyzm ($\chi_m < 0$, precesja Larmora, $\chi \neq f(T)$); paramagnetyzm ($\chi_m > 0$, prawo Curie $\chi_m = C/T$).
+  \item Ferromagnetyzm: kwantowe oddziaływanie wymienne, domeny Weissa, histereza ($B_r$, $H_c$), przejście w $T_C$ do fazy paramagnetycznej (prawo Curie--Weissa $\chi_m = C/(T-T_C)$).
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Drgania własne i wymuszone w obwodach LC i RLC. Rezonans obwodu.}
+
+Obwody zawierające cewkę indukcyjną $L$, kondensator $C$ oraz opornik $R$ stanowią elektryczny odpowiednik oscylatora harmonicznego -- swobodnego, tłumionego i wymuszonego. Opisujące je równania różniczkowe są matematycznie identyczne z równaniami mechaniki, gdzie roli położenia odpowiada ładunek $q$, prędkości -- prąd $I = \dot{q}$, masy -- indukcyjność $L$, współczynnika sprężystości -- odwrotność pojemności $1/C$, a tłumienia -- opór $R$.
+
+\subsection*{Drgania własne w idealnym obwodzie LC}
+
+W idealnym (bezstratnym, $R = 0$) szeregowym obwodzie $LC$ drugie prawo Kirchhoffa prowadzi do równania różniczkowego drgań harmonicznych prostych:
+\begin{equation*}
+  L\dv{I}{t} + \frac{q}{C} = 0 \quad \Longrightarrow \quad \ddv{q}{t} + \omega_0^2 q = 0, \qquad \omega_0 = \frac{1}{\sqrt{LC}}, \qquad T_0 = 2\pi\sqrt{LC}.
+\end{equation*}
+Rozwiązaniem są niegasnące oscylacje o częstości własnej $\omega_0$ (\textbf{wzór Thomsona}):
+\begin{equation*}
+  q(t) = q_0 \cos(\omega_0 t + \varphi_0), \qquad I(t) = \dv{q}{t} = -\omega_0 q_0 \sin(\omega_0 t + \varphi_0).
+\end{equation*}
+Prąd jest przesunięty w fazie względem ładunku (i napięcia na kondensatorze) o $\pi/2$. Podczas drgań następuje bezstratna, periodyczna wymiana energii między polem elektrycznym kondensatora a polem magnetycznym cewki, przy czym energia całkowita pozostaje stała:
+\begin{equation*}
+  W = W_e + W_m = \frac{q^2}{2C} + \frac{1}{2}L I^2 = \frac{q_0^2}{2C} = \frac{1}{2}L I_0^2 = \const.
+\end{equation*}
+
+\subsection*{Drgania tłumione w obwodzie RLC}
+
+W rzeczywistym obwodzie obecność rezystancji $R$ powoduje rozpraszanie energii w postaci ciepła Joule'a. Równanie napięć przyjmuje postać równania oscylatora tłumionego ze współczynnikiem tłumienia $\beta = R/(2L)$:
+\begin{equation*}
+  L\ddv{q}{t} + R\dv{q}{t} + \frac{q}{C} = 0 \quad \Longleftrightarrow \quad \ddv{q}{t} + 2\beta\dv{q}{t} + \omega_0^2 q = 0.
+\end{equation*}
+Charakter rozwiązania zależy od stosunku $R$ do \textbf{oporu krytycznego} $R_{\text{kr}} = 2\sqrt{L/C}$ (czyli $\beta$ do $\omega_0$):
+\begin{itemize}
+  \item \textbf{Słabe tłumienie} ($\beta < \omega_0$, $R < R_{\text{kr}}$): powstają gasnące oscylacje quasi-periodyczne o obniżonej częstości $\omega_t = \sqrt{\omega_0^2 - \beta^2}$:
+  \begin{equation*}
+    q(t) = q_0 \ee^{-\beta t}\cos(\omega_t t + \varphi_0),
+  \end{equation*}
+  charakteryzowane logarytmicznym dekrementem tłumienia $\Lambda = \ln\bigl[q(t)/q(t+T_t)\bigr] = \beta T_t$.
+  \item \textbf{Tłumienie krytyczne} ($\beta = \omega_0$, $R = R_{\text{kr}}$): układ powraca do równowagi aperiodycznie w najkrótszym możliwym czasie, $q(t) = (A + B t)\ee^{-\beta t}$.
+  \item \textbf{Silne tłumienie} ($\beta > \omega_0$, $R > R_{\text{kr}}$): ruch aperiodyczny będący sumą dwóch zanikających funkcji wykładniczych (wolniejsze wygaszanie niż w przypadku krytycznym).
+\end{itemize}
+
+\subsection*{Drgania wymuszone i metoda impedancji zespolonej}
+
+Podłączenie szeregowego obwodu $RLC$ do źródła sinusoidalnej SEM $\mathcal{E}(t) = \mathcal{E}_0 \cos(\omega t)$ prowadzi do równania niejednorodnego:
+\begin{equation*}
+  L\ddv{q}{t} + R\dv{q}{t} + \frac{q}{C} = \mathcal{E}_0 \cos(\omega t).
+\end{equation*}
+Po wygaśnięciu stanu przejściowego (rozwiązania jednorodnego $\propto \ee^{-\beta t}$) ustala się drganie wymuszone o częstości źródła $\omega$. Wygodnie wyznaczyć je metodą zespoloną, zapisując $\tilde{\mathcal{E}}(t) = \mathcal{E}_0 \ee^{\ii\omega t}$ oraz $\tilde{I}(t) = \tilde{I}_0 \ee^{\ii\omega t}$, co prowadzi do zespolonej postaci prawa Ohma $\tilde{\mathcal{E}} = Z(\omega)\tilde{I}$ z \textbf{impedancją zespoloną}:
+\begin{equation*}
+  Z(\omega) = R + \ii\left(\omega L - \frac{1}{\omega C}\right) = R + \ii(X_L - X_C), \qquad \abs{Z(\omega)} = \sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2},
+\end{equation*}
+gdzie $X_L = \omega L$ jest reaktancją indukcyjną, a $X_C = 1/(\omega C)$ reaktancją pojemnościową. Prąd ustalony ma postać $I(t) = I_0(\omega)\cos(\omega t - \varphi)$, przy czym amplituda prądu i przesunięcie fazowe $\varphi$ między napięciem źródła a prądem wynoszą:
+\begin{equation*}
+  I_0(\omega) = \frac{\mathcal{E}_0}{\sqrt{R^2 + \left(\omega L - \frac{1}{\omega C}\right)^2}}, \qquad \tan\varphi = \frac{\omega L - \frac{1}{\omega C}}{R}.
+\end{equation*}
+Dla $\omega > \omega_0$ obwód ma charakter indukcyjny ($\varphi > 0$, napięcie wyprzedza prąd), dla $\omega < \omega_0$ pojemnościowy ($\varphi < 0$, prąd wyprzedza napięcie).
+
+\subsection*{Rezonans obwodu RLC i dobroć obwodu}
+
+Gdy częstość wymuszająca pokrywa się z częstością własną obwodu bezstratnego, $\omega = \omega_0 = 1/\sqrt{LC}$, reaktancje znoszą się ($X_L = X_C$) i zachodzi \textbf{rezonans szeregowy (rezonans napięć)}:
+\begin{itemize}
+  \item Impedancja osiąga absolutne minimum $\abs{Z}_{\min} = R$, przesunięcie fazowe znika ($\varphi = 0$), a prąd osiąga maksymalną amplitudę $I_{\max} = \mathcal{E}_0/R$.
+  \item Średnia moc czynna pobierana ze źródła $\avg{P} = \frac{1}{2}\mathcal{E}_0 I_0 \cos\varphi = \frac{1}{2}I_0^2 R$ osiąga maksimum $\avg{P}_{\max} = \mathcal{E}_0^2/(2R)$.
+  \item Napięcia na cewce i kondensatorze są przeciwne w fazie (sumują się do zera), ale ich amplitudy mogą wielokrotnie przewyższać napięcie źródła: $U_{L0} = U_{C0} = Q\,\mathcal{E}_0$.
+\end{itemize}
+Ostrość krzywej rezonansowej określa bezwymiarowa \textbf{dobroć obwodu} $Q$:
+\begin{equation*}
+  Q = \frac{\omega_0 L}{R} = \frac{1}{\omega_0 C R} = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_0}{\Delta\omega} = 2\pi\frac{W_{\text{zgrom}}}{W_{\text{str. na okres}}},
+\end{equation*}
+gdzie $\Delta\omega = R/L$ jest szerokością połówkową krzywej mocy (odstępem częstości, dla których $\avg{P} = \frac{1}{2}\avg{P}_{\max}$, czyli $I_0 = I_{\max}/\sqrt{2}$). Im mniejszy opór $R$, tym wyższa dobroć $Q$ i ostrzejsza selektywność częstotliwościowa obwodu (wykorzystywana w odbiornikach radiowych i filtrach pasmowych).
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82, >=Latex]
+  % Lewa strona: schemat szeregowego obwodu RLC
+  \begin{scope}[shift={(-4.6,0.2)}]
+    % Źródło SEM
+    \draw[thick, DarkText] (0,0) -- (0,0.95);
+    \draw[thick, PrimaryBlue] (0,1.35) circle (0.4);
+    \draw[thick, PrimaryBlue] (-0.22,1.35) .. controls (-0.11,1.62) and (-0.02,1.62) .. (0,1.35)
+                              .. controls (0.02,1.08) and (0.11,1.08) .. (0.22,1.35);
+    \node[left, font=\small, PrimaryBlue] at (-0.45,1.35) {$\mathcal{E}(t)$};
+    \draw[thick, DarkText] (0,1.75) -- (0,2.7) -- (0.7,2.7);
+
+    % Opornik R
+    \draw[thick, PrimaryBlue, fill=SoftBlue] (0.7,2.5) rectangle (1.7,2.9);
+    \node[above, font=\small] at (1.2,2.92) {$R$};
+    \draw[thick, DarkText] (1.7,2.7) -- (2.15,2.7);
+
+    % Cewka L
+    \draw[thick, PrimaryBlue, decorate, decoration={coil, aspect=0.45, segment length=3.2pt, amplitude=4.2pt}]
+      (2.15,2.7) -- (3.35,2.7);
+    \node[above, font=\small] at (2.75,2.92) {$L$};
+    \draw[thick, DarkText] (3.35,2.7) -- (3.9,2.7) -- (3.9,1.52);
+
+    % Kondensator C
+    \draw[very thick, PrimaryBlue] (3.55,1.52) -- (4.25,1.52);
+    \draw[very thick, PrimaryBlue] (3.55,1.18) -- (4.25,1.18);
+    \node[right, font=\small] at (4.28,1.35) {$C$};
+    \draw[thick, DarkText] (3.9,1.18) -- (3.9,0) -- (0,0);
+
+    % Strzałka prądu
+    \draw[->, thick, AccentBlue] (1.3,0) -- (2.5,0);
+    \node[below, font=\small, AccentBlue] at (1.9,-0.05) {$I(t)$};
+  \end{scope}
+
+  % Prawa strona: krzywe rezonansowe I_0(omega)
+  \begin{scope}[shift={(1.2,0.1)}]
+    \draw[->, thick, DarkText] (0,0) -- (5.2,0) node[right] {$\omega$};
+    \draw[->, thick, DarkText] (0,0) -- (0,3.2) node[above] {$I_0(\omega)$};
+
+    % Krzywa wysokie Q (małe R)
+    \draw[very thick, PrimaryBlue, domain=0.2:4.8, samples=140]
+      plot (\x, {2.8 / sqrt(1 + (2.4*(\x - 2.3))^2)});
+    % Krzywa niskie Q (większe R)
+    \draw[thick, dashed, AccentBlue, domain=0.2:4.8, samples=120]
+      plot (\x, {1.55 / sqrt(1 + (0.9*(\x - 2.3))^2)});
+
+    % Oznaczenie omega_0 i szerokości połówkowej
+    \draw[dotted, MutedGray] (2.3,0) -- (2.3,2.85);
+    \node[below, font=\small] at (2.3,0) {$\omega_0$};
+    \draw[<->, AccentBlue] (1.88,1.98) -- (2.72,1.98);
+    \node[right, font=\footnotesize, AccentBlue] at (2.75,2.05) {$\Delta\omega = \omega_0/Q$};
+
+    \node[font=\footnotesize, PrimaryBlue, right] at (2.55,2.75) {małe $R$ (duże $Q$)};
+    \node[font=\footnotesize, AccentBlue, right] at (3.25,1.15) {większe $R$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+W układzie \textbf{równoległym} (cewka i kondensator połączone równolegle do źródła) zachodzi dualne zjawisko \textbf{rezonansu prądów}: przy częstości $\omega \approx \omega_0$ całkowita impedancja obwodu osiąga maksimum, prąd pobierany ze źródła jest minimalny (pokrywa jedynie straty oporowe), natomiast w zamkniętym oczku $LC$ krążą duże prądy wymieniające energię między polami elektrycznym i magnetycznym.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Drgania własne $LC$: $\ddot{q} + \omega_0^2 q = 0$, częstość Thomsona $\omega_0 = 1/\sqrt{LC}$, energia $W = q^2/(2C) + \frac{1}{2}LI^2 = \const$.
+  \item Tłumienie w $RLC$: $\beta = R/(2L)$, opór krytyczny $R_{\text{kr}} = 2\sqrt{L/C}$; dla $R < R_{\text{kr}}$ drgania gasnące o $\omega_t = \sqrt{\omega_0^2 - \beta^2}$.
+  \item Drgania wymuszone: $Z = R + \ii(\omega L - 1/(\omega C))$, $I_0 = \mathcal{E}_0/\abs{Z}$, $\tan\varphi = (\omega L - 1/(\omega C))/R$.
+  \item Rezonans szeregowy ($\omega = \omega_0$): $\abs{Z}_{\min} = R$, $\varphi = 0$, $I_{\max} = \mathcal{E}_0/R$, $U_{L0} = U_{C0} = Q\mathcal{E}_0$; dobroć $Q = \omega_0 L/R = \omega_0/\Delta\omega$.
+\end{itemize}
+\end{keybox}

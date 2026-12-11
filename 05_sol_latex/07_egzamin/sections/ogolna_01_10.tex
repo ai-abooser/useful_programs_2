@@ -1,0 +1,705 @@
+% ============================================================================
+% Fizyka ogólna -- zagadnienia 1--10
+% ============================================================================
+
+\topic{Zasady dynamiki Newtona. Pęd. Zasada zachowania pędu.}
+
+Dynamika klasyczna opisuje związek między ruchem ciał a jego przyczynami, czyli oddziaływaniami reprezentowanymi przez siły. Jej aksjomatyczną podstawę stanowią trzy zasady sformułowane przez Isaaca Newtona w dziele \emph{Philosophiae Naturalis Principia Mathematica} (1687), obowiązujące w zakresie prędkości znacznie mniejszych od prędkości światła w próżni ($v \ll c$) oraz w skali makroskopowej (poza reżimem kwantowym).
+
+\subsection*{Trzy zasady dynamiki Newtona}
+
+\textbf{Pierwsza zasada dynamiki (zasada bezwładności)} głosi, że istnieje klasa układów odniesienia, zwanych \emph{układami inercjalnymi}, w których każdy punkt materialny niepoddany działaniu sił zewnętrznych (lub poddany działaniu sił wzajemnie się równoważących, $\vc{F}_{\text{wyp}} = \vc{0}$) pozostaje w spoczynku albo porusza się ruchem jednostajnym prostoliniowym ($\vc{v} = \const$). Pierwsza zasada nie jest jedynie przypadkiem szczególnym drugiej zasady -- jej rolą logiczną jest zdefiniowanie układów inercjalnych, w których obowiązują pozostałe prawa dynamiki.
+
+\textbf{Druga zasada dynamiki} wiąże zmianę stanu ruchu ciała z wypadkową siłą na nie działającą. Podstawową wielkością dynamiczną jest \emph{pęd} punktu materialnego o masie bezwładnej $m$ i prędkości $\vc{v}$:
+\begin{equation*}
+  \vc{p} = m\vc{v}.
+\end{equation*}
+W układzie inercjalnym szybkość zmiany pędu ciała w czasie jest równa wypadkowej sile działającej na to ciało:
+\begin{equation*}
+  \dv{\vc{p}}{t} = \vc{F}_{\text{wyp}}.
+\end{equation*}
+W przypadku ciała o stałej masie ($m = \const$) równanie to redukuje się do znanej postaci $\vc{F}_{\text{wyp}} = m\dv{\vc{v}}{t} = m\vc{a}$. Dla układów o zmiennej masie (np. rakiety wyrzucającej gazy spalinowe z prędkością względną $\vc{u}$ względem korpusu) ostrożne zastosowanie bilansu pędu dla układu zamkniętego prowadzi do \emph{równania Mieszczerskiego}:
+\begin{equation*}
+  m\dv{\vc{v}}{t} = \vc{F}_{\text{zew}} + \vc{u}\dv{m}{t},
+\end{equation*}
+gdzie człon $\vc{u}\dv{m}{t}$ opisuje siłę ciągu. Całkując drugą zasadę dynamiki po czasie w przedziale $[t_1, t_2]$, otrzymujemy twierdzenie o popędzie siły:
+\begin{equation*}
+  \vc{J} = \int_{t_1}^{t_2} \vc{F}_{\text{wyp}}(t)\dd t = \vc{p}(t_2) - \vc{p}(t_1) = \Delta\vc{p}.
+\end{equation*}
+
+\textbf{Trzecia zasada dynamiki (zasada akcji i reakcji)} stwierdza, że jeśli ciało $1$ działa na ciało $2$ siłą $\vc{F}_{21}$, to jednocześnie ciało $2$ działa na ciało $1$ siłą $\vc{F}_{12}$ o tej samej wartości i kierunku, lecz przeciwnym zwrocie:
+\begin{equation*}
+  \vc{F}_{12} = -\vc{F}_{21}.
+\end{equation*}
+Siły akcji i reakcji mają tę samą naturę fizyczną i są przyłożone do \emph{różnych} ciał, dlatego nigdy się nie równoważą. W tzw. silnej postaci trzeciej zasady zakłada się dodatkowo, że siły działają wzdłuż prostej łączącej oba punkty (siły centralne). Należy zaznaczyć, że w elektrodynamice trzecia zasada w postaci mechanicznej może być pozornie naruszona (np. oddziaływanie magnetyczne dwóch poruszających się ładunków), ponieważ część pędu jest unoszona przez pole elektromagnetyczne.
+
+\subsection*{Układ punktów materialnych i zasada zachowania pędu}
+
+Rozważmy układ $N$ punktów materialnych o masach $m_i$ i pędach $\vc{p}_i = m_i\vc{v}_i$ ($i = 1,\dots,N$). Całkowity pęd układu wynosi $\vc{P} = \sum_{i=1}^{N} \vc{p}_i = M\vc{V}_{\text{CM}}$, gdzie $M = \sum_{i=1}^{N} m_i$ jest masą całkowitą, a $\vc{R}_{\text{CM}} = \frac{1}{M}\sum_{i=1}^{N} m_i\vc{r}_i$ położeniem środka masy. Na $i$-ty punkt działają siły zewnętrzne $\vc{F}_i^{\text{zew}}$ oraz siły wewnętrzne $\vc{F}_{ij}$ pochodzące od pozostałych punktów ($j \neq i$). Sumując równania drugiej zasady dynamiki dla wszystkich punktów układu, otrzymujemy:
+\begin{equation*}
+  \dv{\vc{P}}{t} = \sum_{i=1}^{N} \dv{\vc{p}_i}{t} = \sum_{i=1}^{N} \vc{F}_i^{\text{zew}} + \sum_{i=1}^{N} \sum_{j \neq i} \vc{F}_{ij} = \vc{F}_{\text{zew}},
+\end{equation*}
+ponieważ na mocy trzeciej zasady dynamiki wszystkie pary sił wewnętrznych znoszą się wzajemnie ($\vc{F}_{ij} + \vc{F}_{ji} = \vc{0}$). Oznacza to, że środek masy układu porusza się jak punkt materialny o masie całkowitej $M$ pod działaniem wyłącznie wypadkowej siły zewnętrznej: $M\dv{\vc{V}_{\text{CM}}}{t} = \vc{F}_{\text{zew}}$.
+
+\textbf{Zasada zachowania pędu:} Jeśli układ jest izolowany ($\vc{F}_{\text{zew}} = \vc{0}$), to jego pęd całkowity jest stały w czasie:
+\begin{equation*}
+  \vc{F}_{\text{zew}} = \vc{0} \implies \vc{P} = \sum_{i=1}^{N} m_i\vc{v}_i = \const.
+\end{equation*}
+Również wtedy, gdy znika tylko jedna składowa wypadkowej siły zewnętrznej (np. $F_{\text{zew},x} = 0$), zachowana pozostaje odpowiednia składowa pędu ($P_x = \const$). Z głębszego punktu widzenia (twierdzenie Noether w mechanice analitycznej) zasada zachowania pędu wynika z \emph{jednorodności przestrzeni}, tj. niezmienniczości praw fizyki względem przesunięć przestrzennych. W praktyce znajduje ona zastosowanie w analizie zderzeń sprężystych i niesprężystych, odrzutu przy rozpadzie jądrowym oraz napędu odrzutowego, dla którego całkowanie równania Mieszczerskiego przy $\vc{F}_{\text{zew}} = \vc{0}$ daje wzór Ciołkowskiego: $\Delta v = u\ln(m_0/m)$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Definicja pędu i II zasada Newtona: $\vc{p} = m\vc{v}$, $\dv{\vc{p}}{t} = \vc{F}_{\text{wyp}}$, popęd $\vc{J} = \int \vc{F}_{\text{wyp}}\dd t = \Delta\vc{p}$.
+  \item Układ $N$ ciał: $\dv{\vc{P}}{t} = M\vc{A}_{\text{CM}} = \vc{F}_{\text{zew}}$ (siły wewnętrzne znoszą się z III zasady Newtona).
+  \item Zasada zachowania pędu: $\vc{F}_{\text{zew}} = \vc{0} \implies \vc{P} = \const$; źródłem symetrii jest jednorodność przestrzeni.
+  \item Równanie ruchu rakiety w przestrzeni swobodnej (wzór Ciołkowskiego): $\Delta v = u\ln(m_0/m)$.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Inercjalne i nieinercjalne układy odniesienia. Siły bezwładności.}
+
+Opis ruchu każdego ciała wymaga wyboru układu odniesienia. Zgodnie z pierwszą zasadą dynamiki wyróżniamy \emph{układy inercjalne}, w których ciało swobodne porusza się bez przyspieszenia. Dowolny układ $U'$ poruszający się względem układu inercjalnego $U$ ruchem jednostajnym prostoliniowym ($\vc{V}_0 = \const$, bez obrotu) jest również układem inercjalnym, a równania dynamiki Newtona zachowują w nim identyczną postać (\emph{zasada względności Galileusza}). Każdy układ odniesienia, który względem układu inercjalnego porusza się z przyspieszeniem liniowym lub wykonuje ruch obrotowy, nazywamy \emph{układem nieinercjalnym}.
+
+\subsection*{Kinematyka w układzie nieinercjalnym}
+
+Rozważmy układ inercjalny $U$ oraz poruszający się w ogólny sposób układ nieinercjalny $U'$, którego początek $O'$ ma w $U$ wektor wodzący $\vc{R}(t)$, a osie obracają się z chwilową prędkością kątową $\vc{\omega}(t)$. Dla dowolnego wektora $\vc{A}(t)$ rozłożonego w bazie wersorów $(\uv{e}'_1, \uv{e}'_2, \uv{e}'_3)$ sztywno związanych z $U'$, pochodna czasowa w $U$ wyraża się poprzez pochodną w $U'$ za pomocą operatora:
+\begin{equation*}
+  \left(\dv{\vc{A}}{t}\right)_U = \left(\dv{\vc{A}}{t}\right)_{U'} + \vc{\omega} \times \vc{A},
+\end{equation*}
+ponieważ dla samych wersorów bazy zachodzi $\dv{\uv{e}'_k}{t} = \vc{\omega} \times \uv{e}'_k$.
+
+Położenie punktu materialnego w obu układach spełnia relację $\vc{r}(t) = \vc{R}(t) + \vc{r}'(t)$. Różniczkując ją względem czasu w układzie $U$, otrzymujemy transformację prędkości:
+\begin{equation*}
+  \vc{v} = \vc{V}_0 + \vc{v}' + \vc{\omega} \times \vc{r}',
+\end{equation*}
+gdzie $\vc{V}_0 = \dv{\vc{R}}{t}$ to prędkość początku $O'$, a $\vc{v}' = \left(\dv{\vc{r}'}{t}\right)_{U'}$ to prędkość względna punktu w $U'$. Ponowne zróżniczkowanie w układzie $U$ daje związek między przyspieszeniem bezwzględnym $\vc{a}$ a przyspieszeniem względnym $\vc{a}' = \left(\dv{\vc{v}'}{t}\right)_{U'}$:
+\begin{align*}
+  \vc{a} &= \vc{A}_0 + \left(\dv{\vc{v}'}{t}\right)_{U'} + \vc{\omega}\times\vc{v}' + \dot{\vc{\omega}}\times\vc{r}' + \vc{\omega}\times\left(\vc{v}' + \vc{\omega}\times\vc{r}'\right) \\
+         &= \vc{A}_0 + \vc{a}' + 2\vc{\omega}\times\vc{v}' + \vc{\omega}\times(\vc{\omega}\times\vc{r}') + \dot{\vc{\omega}}\times\vc{r}',
+\end{align*}
+gdzie $\vc{A}_0 = \ddv{\vc{R}}{t}$ jest przyspieszeniem początku układu $U'$, a $\dot{\vc{\omega}} = \dv{\vc{\omega}}{t}$ jego przyspieszeniem kątowym.
+
+\subsection*{Równanie ruchu i klasyfikacja sił bezwładności}
+
+W układzie inercjalnym $U$ obowiązuje druga zasada dynamiki $m\vc{a} = \vc{F}$, gdzie $\vc{F}$ jest wypadkową rzeczywistych sił oddziaływania (grawitacyjnych, sprężystych, elektromagnetycznych itp.). Podstawiając wyrażenie na $\vc{a}$ i przenosząc człony kinematyczne na prawą stronę, uzyskujemy efektywne równanie ruchu w układzie nieinercjalnym $U'$:
+\begin{equation*}
+  m\vc{a}' = \vc{F} + \vc{F}_{\text{b}} = \vc{F} \underbrace{- m\vc{A}_0}_{\vc{F}_{\text{tr}}} \underbrace{- 2m(\vc{\omega}\times\vc{v}')}_{\vc{F}_{\text{Cor}}} \underbrace{- m\,\vc{\omega}\times(\vc{\omega}\times\vc{r}')}_{\vc{F}_{\text{odś}}} \underbrace{- m(\dot{\vc{\omega}}\times\vc{r}')}_{\vc{F}_{\text{Eul}}}.
+\end{equation*}
+Cztery dodatkowe wyrazy po prawej stronie nazywamy \emph{siłami bezwładności} (siłami pozornymi):
+\begin{enumerate}
+  \item \textbf{Siła bezwładności ruchu postępowego} $\vc{F}_{\text{tr}} = -m\vc{A}_0$ -- skierowana przeciwnie do przyspieszenia układu (np. zmiana ciężaru pozornego w przyspieszającej windzie).
+  \item \textbf{Siła Coriolisa} $\vc{F}_{\text{Cor}} = -2m(\vc{\omega}\times\vc{v}')$ -- działa wyłącznie na ciała poruszające się względem układu obracającego się; jest zawsze prostopadła do $\vc{v}'$, więc nie wykonuje pracy w układzie $U'$, zmieniając jedynie kierunek prędkości.
+  \item \textbf{Siła odśrodkowa} $\vc{F}_{\text{odś}} = -m\,\vc{\omega}\times(\vc{\omega}\times\vc{r}') = m\omega^2\vc{r}'_\perp$ (gdzie $\vc{r}'_\perp$ to składowa wektora $\vc{r}'$ prostopadła do osi obrotu) -- skierowana radialnie na zewnątrz od osi obrotu; jest siłą zachowawczą o potencjale $U_{\text{odś}} = -\frac{1}{2}m\omega^2 r_\perp'^2$.
+  \item \textbf{Siła Eulera (transwersalna)} $\vc{F}_{\text{Eul}} = -m(\dot{\vc{\omega}}\times\vc{r}')$ -- występuje przy niejednostajnym obrocie układu ($\dot{\vc{\omega}} \neq \vc{0}$).
+\end{enumerate}
+
+\subsection*{Własności fizyczne i obserwowane efekty}
+
+W przeciwieństwie do sił rzeczywistych, siły bezwładności nie wynikają z oddziaływania z żadnym innym ciałem materialnym, nie mają swoich sił reakcji w sensie trzeciej zasady Newtona i znikają przy przejściu do układu inercjalnego. Wszystkie są proporcjonalne do masy bezwładnej $m$, co sprawia, że w polu jednorodnego przyspieszenia $\vc{A}_0$ wszystkie ciała spadają z takim samym przyspieszeniem -- fakt ten stał się punktem wyjścia dla \emph{zasady równoważności} Einsteina w ogólnej teorii względności.
+
+Ziemia, ze względu na ruch wirowy ($\omega_Z \approx 7{,}29\times 10^{-5}\,\mathrm{rad/s}$), jest układem słabo nieinercjalnym. Na szerokości geograficznej $\varphi$ siła odśrodkowa o wartości $F_{\text{odś}} = m\omega_Z^2 R_Z\cos\varphi$ powoduje spłaszczenie Ziemi na biegunach oraz zmniejszenie efektywnego przyspieszenia ziemskiego:
+\begin{equation*}
+  \vc{g}_{\text{ef}} = \vc{g}_0 - \vc{\omega}_Z\times(\vc{\omega}_Z\times\vc{r}'), \qquad \Omega_F = \omega_Z\sin\varphi,
+\end{equation*}
+gdzie $\Omega_F$ jest prędkością kątową powolnej precesji płaszczyzny drgań \emph{wahadła Foucaulta}, wywołanej przez siłę Coriolisa. Ta sama siła odpowiada za odchylanie wiatrów i prądów morskich w prawo na półkuli północnej (kierunek obrotu cyklonów i antycyklonów) oraz niewielkie odchylenie na wschód ciał spadających swobodnie.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Operator pochodnej w układzie obracającym się: $\left(\dv{\vc{A}}{t}\right)_U = \left(\dv{\vc{A}}{t}\right)_{U'} + \vc{\omega}\times\vc{A}$.
+  \item Równanie ruchu w układzie nieinercjalnym:
+  $m\vc{a}' = \vc{F} - m\vc{A}_0 - 2m(\vc{\omega}\times\vc{v}') - m\,\vc{\omega}\times(\vc{\omega}\times\vc{r}') - m(\dot{\vc{\omega}}\times\vc{r}')$.
+  \item Siły bezwładności nie mają źródła w innym ciele (brak reakcji z III zasady Newtona) i są proporcjonalne do masy bezwładnej $m$.
+  \item Siła Coriolisa jest prostopadła do $\vc{v}'$ (nie wykonuje pracy); siła odśrodkowa $m\omega^2\vc{r}'_\perp$ ma potencjał $U_{\text{odś}} = -\frac{1}{2}m\omega^2 r_\perp'^2$.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Praca i energia. Energia kinetyczna i potencjalna. Siły zachowawcze. Zasada zachowania energii mechanicznej.}
+
+Pojęcia pracy i energii pozwalają sformułować mechanikę w postaci skalarnych praw zachowania, które często umożliwiają wyznaczenie prędkości lub położeń ciała bez konieczności całkowania wektorowych równań ruchu Newtona.
+
+\subsection*{Praca, moc i twierdzenie o energii kinetycznej}
+
+Pracą elementarną $\delta W$ siły $\vc{F}$ na nieskończenie małym przesunięciu $\dd\vc{r}$ nazywamy iloczyn skalarny $\delta W = \vc{F}\cdot\dd\vc{r}$. Praca całkowita wykonana wzdłuż zorientowanej krzywej $\Gamma$ łączącej punkty $A$ i $B$ wyraża się całką krzywoliniową drugiego rodzaju:
+\begin{equation*}
+  W_{A\to B} = \int_{\Gamma} \vc{F}(\vc{r})\cdot\dd\vc{r}.
+\end{equation*}
+Szybkość wykonywania pracy określa \emph{moc chwilowa}: $P = \dv{W}{t} = \vc{F}\cdot\vc{v}$. Jednostką pracy i energii w układzie SI jest dżul ($1\,\mathrm{J} = 1\,\mathrm{N\cdot m}$), a mocy -- wat ($1\,\mathrm{W} = 1\,\mathrm{J/s}$).
+
+Rozważmy punkt materialny o stałej masie $m$ poruszający się pod wpływem wypadkowej siły $\vc{F}_{\text{wyp}} = m\dv{\vc{v}}{t}$. Korzystając z $\dd\vc{r} = \vc{v}\dd t$, obliczamy pracę wypadkowej siły w czasie od $t_1$ do $t_2$:
+\begin{equation*}
+  W_{\text{wyp}} = \int_{t_1}^{t_2} m\dv{\vc{v}}{t}\cdot\vc{v}\dd t = \int_{t_1}^{t_2} \dv{}{t}\!\left(\frac{1}{2}m v^2\right)\dd t = \frac{1}{2}mv_2^2 - \frac{1}{2}mv_1^2 = \Delta E_k.
+\end{equation*}
+Jest to \emph{twierdzenie o pracy i energii kinetycznej}: praca wypadkowej siły działającej na ciało równa się przyrostowi jego energii kinetycznej $E_k = \frac{1}{2}mv^2 = \frac{p^2}{2m}$. Twierdzenie to ma charakter uniwersalny i obowiązuje niezależnie od tego, czy działające siły są zachowawcze, czy dyssypatywne.
+
+\subsection*{Siły zachowawcze i energia potencjalna}
+
+Stacjonarne pole siłowe $\vc{F}(\vc{r})$ (niezależne jawnie od czasu i prędkości) nazywamy \emph{zachowawczym} (potencjalnym) w obszarze jednospójnym $D \subset \mathbb{R}^3$, jeżeli spełnia którykolwiek z czterech matematycznie równoważnych warunków:
+\begin{enumerate}
+  \item Praca siły $\vc{F}$ między dowolnymi dwoma punktami $A$ i $B$ nie zależy od kształtu drogi $\Gamma$, lecz wyłącznie od położeń końcowych.
+  \item Praca wzdłuż każdego konturu zamkniętego $C \subset D$ jest równa zeru:
+  \begin{equation*}
+    \oint_C \vc{F}(\vc{r})\cdot\dd\vc{r} = 0.
+  \end{equation*}
+  \item Istnieje skalarna funkcja położenia $U(\vc{r})$, zwana \emph{energią potencjalną}, taka że siła jest ujemnym gradientem tej funkcji:
+  \begin{equation*}
+    \vc{F}(\vc{r}) = -\grad U(\vc{r}).
+  \end{equation*}
+  \item Pole siłowe jest bezwirowe (na mocy twierdzenia Stokesa w obszarze jednospójnym): $\rot\vc{F} = \vc{0}$.
+\end{enumerate}
+
+Energia potencjalna wyraża się wówczas całką:
+\begin{equation*}
+  U(\vc{r}) - U(\vc{r}_0) = -\int_{\vc{r}_0}^{\vc{r}} \vc{F}(\vc{r}')\cdot\dd\vc{r}',
+\end{equation*}
+co oznacza, że $U(\vc{r})$ jest zdefiniowana z dokładnością do dowolnej stałej addytywnej $U(\vc{r}_0)$ (sens fizyczny mają wyłącznie różnice energii potencjalnej). Przykładowo dla jednorodnego pola grawitacyjnego $U(z) = mgz$, dla siły sprężystej Hooke'a $U(x) = \frac{1}{2}kx^2$, a dla pola centralnego grawitacyjnego $U(r) = -GMm/r$. Siły tarcia, oporu lepkiego czy siły zależne jawnie od czasu są siłami \emph{niezachowawczymi}. W przypadku ruchu jednowymiarowego punkty równowagi wyznacza warunek $F(x_0) = -U'(x_0) = 0$; równowaga jest trwała dla $U''(x_0) > 0$ (minimum $U$), nietrwała dla $U''(x_0) < 0$ (maksimum $U$) oraz obojętna dla $U''(x_0) = 0$ (w otoczeniu).
+
+\subsection*{Zasada zachowania energii mechanicznej}
+
+Rozdzielmy siłę wypadkową na część zachowawczą i niezachowawczą: $\vc{F}_{\text{wyp}} = \vc{F}_{\text{zach}} + \vc{F}_{\text{niezach}}$. Ponieważ praca siły zachowawczej wynosi $W_{\text{zach}} = -\Delta U$, z twierdzenia o energii kinetycznej dostajemy:
+\begin{equation*}
+  \Delta E_k = W_{\text{zach}} + W_{\text{niezach}} = -\Delta U + W_{\text{niezach}} \implies \Delta(E_k + U) = W_{\text{niezach}}.
+\end{equation*}
+Definiując \emph{całkowitą energię mechaniczną} układu jako $E = E_k + U$, otrzymujemy \textbf{zasadę zachowania energii mechanicznej}: jeżeli na układ działają wyłącznie siły zachowawcze (lub siły niezachowawcze nie wykonują pracy, jak siła reakcji gładkiego toru czy magnetyczna siła Lorentza), to energia mechaniczna pozostaje stała w czasie:
+\begin{equation*}
+  W_{\text{niezach}} = 0 \implies E = E_k + U = \const.
+\end{equation*}
+W układzie wielocząstkowym $U$ obejmuje potencjały oddziaływań zewnętrznych i wewnętrznych. Z perspektywy twierdzenia Noether zachowanie energii jest konsekwencją \emph{jednorodności czasu}, tj. niezależności praw przyrody od przesunięć w czasie. Obecność sił dyssypatywnych (np. tarcia) nie narusza ogólnej zasady zachowania energii -- powoduje jedynie rozproszenie energii mechanicznej w energię wewnętrzną (ciepło).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Praca i twierdzenie o energii kinetycznej: $W_{A\to B} = \int_\Gamma \vc{F}\cdot\dd\vc{r}$, $W_{\text{wyp}} = \Delta E_k = \Delta\!\left(\frac{1}{2}mv^2\right)$.
+  \item Warunki zachowawczości: $\oint \vc{F}\cdot\dd\vc{r} = 0 \iff \vc{F} = -\grad U \iff \rot\vc{F} = \vc{0}$ (w obszarze jednospójnym).
+  \item Bilans energii mechanicznej $E = E_k + U$: $\Delta E = W_{\text{niezach}}$; dla $W_{\text{niezach}} = 0$ zachodzi $E = \const$.
+  \item Stabilność równowagi 1D: $U'(x_0) = 0$ oraz $U''(x_0) > 0$ (równowaga trwała), $U''(x_0) < 0$ (nietrwała).
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Dynamika bryły sztywnej. Zasada zachowania momentu pędu.}
+
+Bryłą sztywną nazywamy wyidealizowany układ punktów materialnych (lub ciągły rozkład masy), w którym odległości między dowolnymi dwoma punktami są stałe w czasie: $\norm{\vc{r}_i - \vc{r}_j} = \const$. Swobodna bryła sztywna w przestrzeni trójwymiarowej ma $6$ stopni swobody: trzy określają położenie środka masy (ruch postępowy), a trzy opisują orientację kątową bryły (np. kąty Eulera -- ruch obrotowy).
+
+\subsection*{Moment pędu, moment siły i równania dynamiki}
+
+Dla pojedynczego punktu materialnego o położeniu $\vc{r}$ względem wybranego bieguna $O$ i pędzie $\vc{p} = m\vc{v}$ definiujemy \emph{moment pędu} $\vc{L}$ oraz \emph{moment siły} $\vc{M}$:
+\begin{equation*}
+  \vc{L} = \vc{r} \times \vc{p}, \qquad \vc{M} = \vc{r} \times \vc{F}.
+\end{equation*}
+Różniczkując $\vc{L}$ względem czasu w układzie inercjalnym i korzystając z $\vc{v}\times(m\vc{v}) = \vc{0}$, otrzymujemy równanie ruchu obrotowego punktu:
+\begin{equation*}
+  \dv{\vc{L}}{t} = \vc{v}\times\vc{p} + \vc{r}\times\dv{\vc{p}}{t} = \vc{r}\times\vc{F} = \vc{M}.
+\end{equation*}
+Dla układu $N$ punktów materialnych (w tym bryły sztywnej) całkowity moment pędu $\vc{L} = \sum_{i=1}^N \vc{r}_i \times \vc{p}_i$ spełnia równanie:
+\begin{equation*}
+  \dv{\vc{L}}{t} = \sum_{i=1}^N \vc{r}_i \times \vc{F}_i^{\text{zew}} + \sum_{i<j} (\vc{r}_i - \vc{r}_j) \times \vc{F}_{ij} = \vc{M}_{\text{zew}},
+\end{equation*}
+ponieważ dla centralnych sił wewnętrznych (silna III zasada Newtona: $\vc{F}_{ij} = -\vc{F}_{ji}$ równoległe do $\vc{r}_i - \vc{r}_j$) suma momentów sił wewnętrznych znika. Pełny opis ruchu bryły sztywnej sprowadza się zatem do dwóch niezależnych równań wektorowych:
+\begin{equation*}
+  M\dv{\vc{V}_{\text{CM}}}{t} = \vc{F}_{\text{zew}}, \qquad \dv{\vc{L}_{\text{CM}}}{t} = \vc{M}_{\text{zew}}^{\text{CM}},
+\end{equation*}
+przy czym równanie obrotowe względem środka masy zachowuje tę samą postać nawet wtedy, gdy środek masy porusza się z przyspieszeniem (siła bezwładności $-m_i\vc{A}_{\text{CM}}$ daje zerowy wypadkowy moment względem CM).
+
+\subsection*{Moment bezwładności i energia kinetyczna bryły sztywnej}
+
+Dla bryły obracającej się ze stałą osią obrotu (np. osią $z$) z prędkością kątową $\omega$ i przyspieszeniem kątowym $\varepsilon = \dot{\omega}$, prędkość każdego elementu wynosi $v_i = \omega r_{\perp i}$, gdzie $r_{\perp i}$ jest odległością od osi. Składowa momentu pędu wzdłuż osi obrotu oraz równanie dynamiki przyjmują postać:
+\begin{equation*}
+  L_z = I\omega, \qquad I\varepsilon = M_z, \qquad \text{gdzie} \quad I = \sum_i m_i r_{\perp i}^2 = \int_V r_\perp^2 \rho(\vc{r})\dd V
+\end{equation*}
+jest \emph{momentem bezwładności} względem danej osi (odpowiednikiem masy w ruchu obrotowym). Zależność między momentem bezwładności względem dowolnej osi a momentem $I_{\text{CM}}$ względem równoległej osi przechodzącej przez środek masy w odległości $d$ podaje \emph{twierdzenie Steinera}:
+\begin{equation*}
+  I = I_{\text{CM}} + Md^2.
+\end{equation*}
+Typowe wartości dla jednorodnych brył o masie $M$ to: cienki pręt długości $l$ względem środka $I = \frac{1}{12}Ml^2$, walec pełny o promieniu $R$ względem osi symetrii $I = \frac{1}{2}MR^2$, kula pełna $I = \frac{2}{5}MR^2$.
+
+W ogólnym ruchu trójwymiarowym moment pędu i prędkość kątowa nie muszą być równoległe -- wiąże je symetryczny \emph{tensor bezwładności} $\hat{I}$ o składowych $I_{\alpha\beta} = \int \rho(\vc{r})(r^2\delta_{\alpha\beta} - x_\alpha x_\beta)\dd V$: $\vc{L} = \hat{I}\vc{\omega}$. W układzie trzech wzajemnie prostopadłych \emph{głównych osi bezwładności} tensor jest diagonalny ($L_\alpha = I_\alpha \omega_\alpha$). Całkowita energia kinetyczna bryły (twierdzenie Königa) rozkłada się na energię ruchu postępowego środka masy oraz energię obrotu wokół środka masy:
+\begin{equation*}
+  E_k = \frac{1}{2}MV_{\text{CM}}^2 + \frac{1}{2}\vc{\omega}\cdot\hat{I}_{\text{CM}}\vc{\omega} \;\xrightarrow{\text{oś ustalona}}\; \frac{1}{2}MV_{\text{CM}}^2 + \frac{1}{2}I_{\text{CM}}\omega^2.
+\end{equation*}
+W ruchu płaskim bez poślizgu (np. toczenie walca po równi) zachodzi więź kinematyczna $V_{\text{CM}} = \omega R$.
+
+\subsection*{Zasada zachowania momentu pędu}
+
+Jeżeli wypadkowy moment sił zewnętrznych względem ustalonego bieguna (lub środka masy) jest równy zeru, to całkowity moment pędu układu jest zachowany:
+\begin{equation*}
+  \vc{M}_{\text{zew}} = \vc{0} \implies \vc{L} = \const.
+\end{equation*}
+Jeśli zeruje się jedynie składowa wzdłuż pewnej osi ($M_{\text{zew},z} = 0$), zachowana jest składowa $L_z = I\omega = \const$. Fundamentalnym źródłem tej zasady (twierdzenie Noether) jest \emph{izotropowość przestrzeni} -- niezmienniczość praw fizyki względem obrotów.
+
+Klasycznym przykładem jest piruet łyżwiarza: przyciągając ramiona do ciała, zmniejsza on moment bezwładności z $I_1$ do $I_2 < I_1$, wskutek czego jego prędkość kątowa rośnie do $\omega_2 = (I_1/I_2)\omega_1$; towarzyszący temu wzrost energii kinetycznej $E_{k,2} = \frac{L^2}{2I_2} > E_{k,1}$ odbywa się kosztem pracy wewnętrznej mięśni. Z kolei obecność stałego, niezerowego momentu siły prostopadłego do wektora $\vc{L}$ (np. siły ciężkości działającej na wirujący bąk lub żyroskop) wywołuje \emph{precesję} osi obrotu z prędkością kątową $\Omega_p = M/(I\omega)$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Podstawowe równania bryły sztywnej: $M\vc{A}_{\text{CM}} = \vc{F}_{\text{zew}}$ oraz $\dv{\vc{L}}{t} = \vc{M}_{\text{zew}}$ (dla ustalonej osi: $I\varepsilon = M_z$).
+  \item Twierdzenie Steinera: $I = I_{\text{CM}} + Md^2$; energia kinetyczna (tw. Königa): $E_k = \frac{1}{2}MV_{\text{CM}}^2 + \frac{1}{2}I_{\text{CM}}\omega^2$.
+  \item W ogólnym ruchu 3D: $\vc{L} = \hat{I}\vc{\omega}$, przy czym $\vc{L} \parallel \vc{\omega}$ wzdłuż głównych osi bezwładności.
+  \item Zasada zachowania momentu pędu: $\vc{M}_{\text{zew}} = \vc{0} \implies \vc{L} = \const$; wynika z izotropowości przestrzeni.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Oscylator harmoniczny i oscylator z tłumieniem oraz ich drgania niewymuszone. Drgania wymuszone i rezonans.}
+
+Oscylator harmoniczny jest jednym z najważniejszych modeli fizyki, ponieważ dowolny układ w pobliżu minimum energii potencjalnej $U(x) \approx U(x_0) + \frac{1}{2}U''(x_0)(x - x_0)^2$ wykonuje małe drgania opisywane równaniem harmonicznym. Ten sam formalizm opisuje wahadło matematyczne, drgania sieci krystalicznej oraz elektryczne obwody $RLC$.
+
+\subsection*{Oscylator harmoniczny nietłumiony}
+
+Na ciało o masie $m$ działa liniowa siła zwrotna $F = -kx$ ($k > 0$). Równanie ruchu ma postać:
+\begin{equation*}
+  \ddot{x} + \omega_0^2 x = 0, \qquad \omega_0 = \sqrt{\frac{k}{m}},
+\end{equation*}
+gdzie $\omega_0$ jest częstością kołową drgań własnych (okres $T_0 = 2\pi/\omega_0$). Rozwiązanie ogólne:
+\begin{equation*}
+  x(t) = A\cos(\omega_0 t + \varphi_0),
+\end{equation*}
+ze stałymi $A$ (amplituda) i $\varphi_0$ (faza początkowa) wyznaczonymi przez warunki początkowe $x(0)$ i $\dot{x}(0)$. Energia całkowita oscylatora jest zachowana i nie zależy od czasu: $E = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}kx^2 = \frac{1}{2}kA^2$, a średnie po okresie wartości energii kinetycznej i potencjalnej są równe: $\avg{E_k} = \avg{U} = \frac{1}{2}E$.
+
+\subsection*{Drgania niewymuszone oscylatora z tłumieniem}
+
+W rzeczywistych układach działa siła oporu, w najprostszym modelu wiskotycznym proporcjonalna do prędkości: $F_t = -b\dot{x}$ ($b > 0$). Wprowadzając współczynnik tłumienia $\beta = \frac{b}{2m}$, otrzymujemy równanie:
+\begin{equation*}
+  \ddot{x} + 2\beta\dot{x} + \omega_0^2 x = 0.
+\end{equation*}
+Szukając rozwiązania w postaci $x(t) \propto \ee^{rt}$, dostajemy równanie charakterystyczne $r^2 + 2\beta r + \omega_0^2 = 0$ o pierwiastkach $r_{1,2} = -\beta \pm \sqrt{\beta^2 - \omega_0^2}$. Wyróżniamy trzy reżimy ruchu:
+\begin{enumerate}
+  \item \textbf{Tłumienie słabe ($\beta < \omega_0$):} pierwiastki są zespolone, a układ wykonuje drgania quasi-okresowe o wykładniczo malejącej amplitudzie i obniżonej częstości $\omega = \sqrt{\omega_0^2 - \beta^2}$:
+  \begin{equation*}
+    x(t) = A_0 \ee^{-\beta t}\cos(\omega t + \varphi_0).
+  \end{equation*}
+  Tempo zaniku charakteryzuje \emph{logarytmiczny dekrement tłumienia} $\Lambda = \ln\frac{x(t)}{x(t+T)} = \beta T$ (gdzie $T = 2\pi/\omega$) oraz \emph{dobroć} oscylatora $Q = \frac{\omega_0}{2\beta}$.
+  \item \textbf{Tłumienie krytyczne ($\beta = \omega_0$):} pierwiastek podwójny $r = -\beta$ daje $x(t) = (C_1 + C_2 t)\ee^{-\beta t}$. Jest to najszybszy powrót do równowagi bez oscylacji (wykorzystywany np. w amortyzatorach i miernikach wskazówkowych).
+  \item \textbf{Tłumienie silne / przetłumienie ($\beta > \omega_0$):} oba pierwiastki są rzeczywiste i ujemne; ruch jest aperiodyczny, $x(t) = C_1\ee^{r_1 t} + C_2\ee^{r_2 t}$, a powrót do równowagi następuje wolniej niż w przypadku krytycznym.
+\end{enumerate}
+
+\subsection*{Drgania wymuszone i zjawisko rezonansu}
+
+Poddajmy oscylator z tłumieniem działaniu harmonicznej siły wymuszającej $F_{\text{wym}}(t) = F_0\cos(\Omega t)$. Równanie ruchu przyjmuje postać niejednorodną (gdzie $f_0 = F_0/m$):
+\begin{equation*}
+  \ddot{x} + 2\beta\dot{x} + \omega_0^2 x = f_0\cos(\Omega t).
+\end{equation*}
+Rozwiązanie ogólne jest sumą szybko zanikającego rozwiązania równania jednorodnego (stan przejściowy) oraz rozwiązania szczególnego opisującego drgania ustalone z częstością wymuszenia $\Omega$: $x_{\text{ust}}(t) = A(\Omega)\cos(\Omega t - \delta)$. Przechodząc do reprezentacji zespolonej $z(t) = \tilde{A}\ee^{\ii\Omega t}$, otrzymujemy $\tilde{A} = \frac{f_0}{\omega_0^2 - \Omega^2 + 2\ii\beta\Omega}$, skąd wynikają amplituda i opóźnienie fazowe:
+\begin{equation*}
+  A(\Omega) = \frac{f_0}{\sqrt{(\omega_0^2 - \Omega^2)^2 + 4\beta^2\Omega^2}}, \qquad \tan\delta = \frac{2\beta\Omega}{\omega_0^2 - \Omega^2}.
+\end{equation*}
+
+Maksimum amplitudy (\textbf{rezonans amplitudowy}) zachodzi, gdy znika pochodna mianownika względem $\Omega$, co dla słabego tłumienia ($\omega_0 > \sqrt{2}\beta$) daje częstość rezonansową:
+\begin{equation*}
+  \Omega_r = \sqrt{\omega_0^2 - 2\beta^2} < \omega_0.
+\end{equation*}
+Dla $\Omega \ll \omega_0$ amplituda dąży do ugięcia statycznego $A_{\text{stat}} = f_0/\omega_0^2 = F_0/k$ ($\delta \to 0$), przy $\Omega = \omega_0$ przesunięcie fazowe wynosi $\delta = \pi/2$, zaś dla $\Omega \gg \omega_0$ drgania odbywają się w przeciwfazie ($\delta \to \pi$) z amplitudą $A \sim f_0/\Omega^2 \to 0$. Z kolei średnia moc pobierana od źródła zewnętrznego, $\avg{P(\Omega)} = \frac{m\beta f_0^2 \Omega^2}{(\omega_0^2 - \Omega^2)^2 + 4\beta^2\Omega^2}$, osiąga maksimum dokładnie przy $\Omega = \omega_0$ (\emph{rezonans mocy / prędkościowy}). Dla małych tłumień szerokość połówkowa krzywej rezonansowej mocy wynosi $\Delta\Omega = 2\beta$, co bezpośrednio wiąże ostrość rezonansu z dobrocią: $Q = \frac{\omega_0}{\Delta\Omega} = \frac{\omega_0}{2\beta}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  % Osie
+  \draw[-{Latex[length=2.5mm]}, thick, DarkText] (0,0) -- (6.6,0) node[right] {\small $\Omega/\omega_0$};
+  \draw[-{Latex[length=2.5mm]}, thick, DarkText] (0,0) -- (0,4.0) node[above] {\small $A(\Omega)/A_{\text{stat}}$};
+  % Siatka pomocnicza i podziałka
+  \draw[dashed, MutedGray] (2.5,0) -- (2.5,3.7);
+  \node[below, font=\small] at (2.5,0) {$1$};
+  \node[below, font=\small] at (5.0,0) {$2$};
+  \node[left, font=\small] at (0,1.0) {$1$};
+  \node[left, font=\small] at (0,2.0) {$2$};
+  \node[left, font=\small] at (0,3.0) {$3$};
+  \draw[MutedGray] (5.0,0.06) -- (5.0,-0.06);
+  \draw[MutedGray] (0.06,1.0) -- (-0.06,1.0);
+  \draw[MutedGray] (0.06,2.0) -- (-0.06,2.0);
+  \draw[MutedGray] (0.06,3.0) -- (-0.06,3.0);
+  % Krzywe rezonansowe: x = 2.5 * (Omega/omega0), y = 1/sqrt((1-u^2)^2 + (2*g*u)^2)
+  % g = beta/omega0 = 0.15 -> max ~ 3.37 at u = 0.977
+  \draw[PrimaryBlue, very thick, domain=0:2.45, samples=140]
+    plot ({2.5*\x}, {1/sqrt((1-\x*\x)^2 + (0.30*\x)^2)});
+  % g = 0.30 -> max ~ 1.75 at u = 0.906
+  \draw[AccentBlue, thick, dashed, domain=0:2.45, samples=120]
+    plot ({2.5*\x}, {1/sqrt((1-\x*\x)^2 + (0.60*\x)^2)});
+  % g = 0.60 -> max ~ 1.03 at u = 0.529
+  \draw[MutedGray, thick, dotted, domain=0:2.45, samples=100]
+    plot ({2.5*\x}, {1/sqrt((1-\x*\x)^2 + (1.20*\x)^2)});
+  % Zaznaczenie maksimum krzywej 1
+  \fill[PrimaryBlue] (2.443, 3.371) circle (1.8pt);
+  \node[right, font=\footnotesize, PrimaryBlue] at (2.75, 3.35) {$\beta/\omega_0 = 0{,}15$ (wysokie $Q$)};
+  \node[right, font=\footnotesize, AccentBlue] at (2.85, 1.85) {$\beta/\omega_0 = 0{,}30$};
+  \node[right, font=\footnotesize, MutedGray] at (2.85, 0.95) {$\beta/\omega_0 = 0{,}60$};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Oscylator tłumiony: $\ddot{x} + 2\beta\dot{x} + \omega_0^2 x = 0$; słabe tłumienie ($\beta < \omega_0$) daje $\omega = \sqrt{\omega_0^2 - \beta^2}$, krytyczne ($\beta = \omega_0$) daje najszybszy powrót bez drgań.
+  \item Drgania wymuszone ustalone: $A(\Omega) = \frac{f_0}{\sqrt{(\omega_0^2 - \Omega^2)^2 + 4\beta^2\Omega^2}}$, $\tan\delta = \frac{2\beta\Omega}{\omega_0^2 - \Omega^2}$.
+  \item Częstość rezonansu amplitudowego $\Omega_r = \sqrt{\omega_0^2 - 2\beta^2}$; rezonans mocy wypada w $\Omega = \omega_0$.
+  \item Dobroć oscylatora: $Q = \frac{\omega_0}{2\beta} = \frac{\omega_0}{\Delta\Omega}$ (im mniejsze tłumienie, tym wyższy i węższy pik rezonansowy).
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Grawitacja: prawo grawitacji Newtona, prawa Keplera, grawitacyjna energia potencjalna.}
+
+Oddziaływanie grawitacyjne ma charakter powszechny i wyłącznie przyciągający. Jego klasyczny opis sformułowany przez Newtona łączy ruch ciał na powierzchni Ziemi z mechaniką nieba, pozwalając wyprowadzić empiryczne prawa Keplera z jednej zasady dynamicznej.
+
+\subsection*{Prawo powszechnego ciążenia i pole grawitacyjne}
+
+Zgodnie z \textbf{prawem powszechnego ciążenia Newtona} dwa punkty materialne o masach $m_1$ i $m_2$, oddalone o $r$, przyciągają się wzdłuż łączącej je prostej siłą:
+\begin{equation*}
+  \vc{F}_{21} = -G\frac{m_1 m_2}{r^2}\uv{r}_{12},
+\end{equation*}
+gdzie $\uv{r}_{12}$ jest wersorem skierowanym od masy $m_1$ do $m_2$, a $G \approx 6{,}674\times 10^{-11}\,\mathrm{N\cdot m^2/kg^2}$ jest stałą grawitacji (wyznaczoną laboratoryjnie przez H. Cavendisha w 1798 r.). Na mocy \emph{twierdzenia powłokowego Newtona} sferycznie symetryczny rozkład masy oddziałuje na punkty położone na zewnątrz tak, jakby cała jego masa była skupiona w środku sfery, natomiast wewnątrz jednorodnej pustej powłoki sferycznej wypadkowa siła grawitacji znika.
+
+Pole grawitacyjne charakteryzuje się natężeniem $\vc{g}(\vc{r}) = \vc{F}/m$ (równym przyspieszeniu spadku swobodnego dzięki równości masy bezwładnej i grawitacyjnej). Dla dowolnej powierzchni zamkniętej $S$ obowiązuje \emph{prawo Gaussa dla grawitacji}:
+\begin{equation*}
+  \oint_S \vc{g}\cdot\dd\vc{S} = -4\pi G M_{\text{wew}}, \qquad \text{postać lokalna:}\quad \div\vc{g} = -4\pi G\rho.
+\end{equation*}
+
+\subsection*{Grawitacyjna energia potencjalna i prędkości kosmiczne}
+
+Pole grawitacyjne masy punktowej $M$ jest polem centralnym i zachowawczym ($\rot\vc{g} = \vc{0}$). Przyjmując konwencjonalny poziom odniesienia w nieskończoności, $U(\infty) = 0$, obliczamy \emph{grawitacyjną energię potencjalną} masy $m$ w odległości $r$:
+\begin{equation*}
+  U(r) = -\int_{\infty}^{r} \left(-G\frac{Mm}{r'^2}\right)\dd r' = -G\frac{Mm}{r}, \qquad \varphi(r) = \frac{U(r)}{m} = -\frac{GM}{r}.
+\end{equation*}
+Znak minus oznacza, że układ związany grawitacyjnie ma niższą energię niż ciała rozdzielone w nieskończoności -- aby oddalić ciało do $r \to \infty$, trzeba wykonać pracę dodatnią.
+
+Z zasady zachowania energii oraz warunku ruchu po okręgu wynikają dwie podstawowe prędkości kosmiczne dla ciała startującego z powierzchni planety o masie $M$ i promieniu $R$:
+\begin{itemize}
+  \item \textbf{I prędkość kosmiczna} (kołowa, z $mv_I^2/R = GMm/R^2$): $v_I = \sqrt{\frac{GM}{R}}$ (dla Ziemi $\approx 7{,}91\,\mathrm{km/s}$); całkowita energia satelity na orbicie kołowej spełnia \emph{twierdzenie o wiriale}: $E = E_k + U = \frac{1}{2}U = -\frac{GMm}{2R}$.
+  \item \textbf{II prędkość kosmiczna} (ucieczki, z warunku $E = \frac{1}{2}mv_{II}^2 - \frac{GMm}{R} = 0$): $v_{II} = \sqrt{\frac{2GM}{R}} = \sqrt{2}\,v_I$ (dla Ziemi $\approx 11{,}19\,\mathrm{km/s}$).
+\end{itemize}
+
+\subsection*{Prawa Keplera i ich uzasadnienie dynamiczne}
+
+Ruch dwóch ciał o masach $M$ i $m$ pod wpływem wzajemnej grawitacji redukuje się w układzie środka masy do ruchu jednej cząstki o masie zredukowanej $\mu = \frac{Mm}{M+m}$ w polu centralnym $U(r) = -GMm/r$. Rozwiązanie tego zagadnienia (zwane zagadnieniem Keplera) prowadzi do trzech praw odkrytych wcześniej przez Johannesa Keplera:
+
+\begin{enumerate}
+  \item \textbf{I prawo Keplera (prawo orbit):} Każda planeta porusza się po elipsie, w której jednym z ognisk znajduje się Słońce. W ogólności trajektoria w polu $1/r^2$ jest krzywą stożkową opisaną we współrzędnych biegunowych równaniem:
+  \begin{equation*}
+    r(\theta) = \frac{p}{1 + e\cos\theta}, \qquad p = \frac{L^2}{GMm\mu}, \qquad e = \sqrt{1 + \frac{2EL^2}{\mu (GMm)^2}},
+  \end{equation*}
+  gdzie $e$ to mimośród. Dla $E < 0$ ($0 \le e < 1$) orbita jest związana (okrąg lub elipsa o półosi wielkiej $a = -\frac{GMm}{2E}$), dla $E = 0$ ($e = 1$) jest to parabola, a dla $E > 0$ ($e > 1$) -- hiperbola.
+  \item \textbf{II prawo Keplera (prawo pól):} Promień wodzący łączący Słońce z planetą zakreśla w równych odstępach czasu równe pola powierzchni. Wynika ono bezpośrednio z zachowania momentu pędu $\vc{L} = \const$ w dowolnym polu centralnym (ruch odbywa się w stałej płaszczyźnie):
+  \begin{equation*}
+    \dv{S}{t} = \frac{1}{2}r^2\dot{\theta} = \frac{L}{2\mu} = \const.
+  \end{equation*}
+  Planeta porusza się więc najszybciej w peryhelium, a najwolniej w aphelium.
+  \item \textbf{III prawo Keplera (prawo harmoniczne):} Kwadraty okresów obiegu planet są proporcjonalne do sześcianów wielkich półosi ich orbit. Całkując prędkość polową po pełnym okresie $T$ (pole elipsy $S = \pi ab = \pi a^2\sqrt{1 - e^2}$ oraz $b^2 = ap$), otrzymujemy dokładną postać newtonowską:
+  \begin{equation*}
+    \frac{T^2}{a^3} = \frac{4\pi^2}{G(M + m)} \approx \frac{4\pi^2}{GM} \qquad (\text{dla } m \ll M).
+  \end{equation*}
+\end{enumerate}
+Odstępstwa od prawa $1/r^2$ (np. perturbacje innych planet lub poprawki ogólnej teorii względności, jak precesja peryhelium Merkurego) powodują niezamkniętość orbit eliptycznych.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Prawo Newtona i energia potencjalna: $\vc{F} = -G\frac{Mm}{r^2}\uv{r}$, $U(r) = -G\frac{Mm}{r}$ ($U(\infty) = 0$).
+  \item Prędkości kosmiczne: $v_I = \sqrt{GM/R}$, $v_{II} = \sqrt{2GM/R}$; energia orbity eliptycznej $E = -\frac{GMm}{2a}$.
+  \item Prawa Keplera wynikają z pola centralnego $1/r^2$: I -- krzywe stożkowe (dla $E<0$ elipsa), II -- $\dv{S}{t} = \frac{L}{2\mu} = \const$ (zachowanie $\vc{L}$), III -- $\frac{T^2}{a^3} = \frac{4\pi^2}{G(M+m)}$.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Statyka i dynamika płynów: prawo Pascala, prawo Archimedesa, równanie ciągłości strugi, równanie Bernoulliego.}
+
+Mechanika płynów traktuje ciecze i gazy jako ośrodki ciągłe charakteryzowane polami gęstości $\rho(\vc{r},t)$, ciśnienia $p(\vc{r},t)$ oraz prędkości $\vc{v}(\vc{r},t)$. Podstawową cechą płynu jest niezdolność do przenoszenia naprężeń stycznych w stanie spoczynku.
+
+\subsection*{Statyka płynów: prawo Pascala i prawo Archimedesa}
+
+W płynie spoczywającym siła parcia na dowolny element powierzchni $\dd S$ jest zawsze normalna do tej powierzchni, a \emph{ciśnienie} $p = \dv{F_\perp}{S}$ jest wielkością skalarną, niezależną od orientacji elementu powierzchni (izotropowość ciśnienia). Bilans sił działających na nieskończenie mały element objętości w polu grawitacyjnym $\vc{g}$ prowadzi do podstawowego równania hydrostatyki:
+\begin{equation*}
+  \grad p = \rho\vc{g}.
+\end{equation*}
+Dla cieczy nieściśliwej ($\rho = \const$) w jednorodnym polu grawitacyjnym ($\vc{g} = -g\uv{e}_z$) otrzymujemy rozkład ciśnienia hydrostatycznego na głębokości $h$ pod powierzchnią swobodną o ciśnieniu $p_0$:
+\begin{equation*}
+  p(h) = p_0 + \rho g h.
+\end{equation*}
+
+\textbf{Prawo Pascala} stwierdza, że zmiana ciśnienia zewnętrznego $\Delta p_0$ wywieranego na zamknięty płyn nieściśliwy przenosi się jednakowo na każdy punkt płynu i na ścianki naczynia. Bezpośrednim zastosowaniem jest \emph{prasa hydrauliczna}: dla dwóch tłoków o polach $S_1$ i $S_2$ na tym samym poziomie zachodzi $\frac{F_1}{S_1} = \frac{F_2}{S_2}$, co pozwala zwielokrotnić siłę kosztem drogi przesunięcia (zgodnie z zachowaniem pracy $F_1 l_1 = F_2 l_2$).
+
+\textbf{Prawo Archimedesa} opisuje wypadkową siłę wyporu $\vc{F}_w$ działającą na ciało zanurzone w płynie o gęstości $\rho_p$. Całkując siły parcia po zamkniętej powierzchni $S$ części zanurzonej o objętości $V_{\text{zan}}$ i stosując uogólnione twierdzenie Gaussa-Ostrogradskiego, dostajemy:
+\begin{equation*}
+  \vc{F}_w = -\oint_S p\dd\vc{S} = -\int_{V_{\text{zan}}} \grad p\dd V = -\int_{V_{\text{zan}}} \rho_p\vc{g}\dd V = -m_{\text{wyp}}\vc{g}.
+\end{equation*}
+Wartość siły wyporu jest więc równa ciężarowi płynu wypartego przez zanurzoną część ciała ($F_w = \rho_p V_{\text{zan}} g$), a jej zwrot jest pionowo w górę. Ciało o średniej gęstości $\rho_c$ tonie dla $\rho_c > \rho_p$, unosi się w głębi dla $\rho_c = \rho_p$, zaś dla $\rho_c < \rho_p$ wypływa na powierzchnię, zanurzając ułamek objętości $V_{\text{zan}}/V = \rho_c/\rho_p$. Stabilność pływania zależy od wzajemnego położenia środka ciężkości oraz środka wyporu (położenia metacentrum).
+
+\subsection*{Dynamika płynu idealnego: równanie ciągłości i równanie Bernoulliego}
+
+Rozważmy przepływ ustalony ($\pdv{\vc{v}}{t} = \vc{0}$), laminarny (bezwirowy wzdłuż linii prądu) \emph{płynu idealnego}, czyli nielepkiego i nieściśliwego ($\rho = \const$). Wydzielmy \emph{rurkę prądu} ograniczoną liniami prądu o przekrojach poprzecznych $S_1$ i $S_2$, prostopadłych do prędkości $\vc{v}_1$ i $\vc{v}_2$.
+
+\textbf{Równanie ciągłości strugi} wyraża zasadę zachowania masy: w przepływie ustalonym masa płynu wpływająca przez przekrój $S_1$ w czasie $\dd t$ ($\dd m_1 = \rho_1 S_1 v_1 \dd t$) musi być równa masie wypływającej przez $S_2$. Ogólnie $\rho_1 S_1 v_1 = \rho_2 S_2 v_2$, a dla płynu nieściśliwego stały jest strumień objętości $Q_V$:
+\begin{equation*}
+  S_1 v_1 = S_2 v_2 = Q_V = \const \qquad \left(\text{postać lokalna:}\; \pdv{\rho}{t} + \div(\rho\vc{v}) = 0,\;\; \text{dla }\rho=\const:\; \div\vc{v} = 0\right).
+\end{equation*}
+W zwężeniu rurki prądu prędkość płynu musi zatem wzrosnąć.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  % Górna i dolna ścianka rurki prądu
+  \draw[PrimaryBlue, very thick] (0,0.9) .. controls (2.0,0.9) and (2.6,1.65) .. (4.4,1.65) -- (6.2,1.65);
+  \draw[PrimaryBlue, very thick] (0,-0.5) .. controls (2.0,-0.5) and (2.6,0.95) .. (4.4,0.95) -- (6.2,0.95);
+  % Przekrój S1 (lewy)
+  \fill[SoftBlue, opacity=0.7] (0.8,0.2) ellipse (0.22 and 0.7);
+  \draw[AccentBlue, thick] (0.8,0.2) ellipse (0.22 and 0.7);
+  \node[above, font=\small, PrimaryBlue] at (0.8, 0.95) {$S_1$};
+  % Przekrój S2 (prawy)
+  \fill[SoftBlue, opacity=0.7] (5.0,1.3) ellipse (0.14 and 0.35);
+  \draw[AccentBlue, thick] (5.0,1.3) ellipse (0.14 and 0.35);
+  \node[above, font=\small, PrimaryBlue] at (5.0, 1.7) {$S_2$};
+  % Wektory prędkości i ciśnienia
+  \draw[-{Latex[length=2.2mm]}, thick, AccentBlue] (0.8,0.2) -- (1.85,0.2) node[below, font=\small] {$\vc{v}_1$};
+  \draw[-{Latex[length=2.2mm]}, thick, AccentBlue] (5.0,1.3) -- (6.65,1.3) node[above, font=\small] {$\vc{v}_2$};
+  \node[left, font=\small, DarkText] at (0.55, 0.2) {$p_1$};
+  \node[left, font=\small, DarkText] at (4.82, 1.3) {$p_2$};
+  % Linia prądu w środku
+  \draw[MutedGray, dashed] (0.2,0.2) .. controls (2.2,0.2) and (2.8,1.3) .. (5.0,1.3);
+  % Poziom odniesienia h=0
+  \draw[MutedGray, thick] (-0.3,-1.0) -- (6.5,-1.0) node[right, font=\footnotesize] {$h = 0$};
+  \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, MutedGray] (0.8,-1.0) -- (0.8,0.18) node[midway, right, font=\footnotesize] {$h_1$};
+  \draw[{Latex[length=1.8mm]}-{Latex[length=1.8mm]}, MutedGray] (5.0,-1.0) -- (5.0,1.28) node[midway, right, font=\footnotesize] {$h_2$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{Równanie Bernoulliego} wynika z zastosowania twierdzenia o pracy i energii mechanicznej do porcji płynu o masie $\Delta m = \rho \Delta V$ przesuwającej się z przekroju $S_1$ (wysokość $h_1$) do $S_2$ (wysokość $h_2$). Praca sił parcia otoczenia wynosi $W = p_1 S_1 \Delta l_1 - p_2 S_2 \Delta l_2 = (p_1 - p_2)\Delta V$ i równa się przyrostowi sumy energii kinetycznej i potencjalnej grawitacyjnej:
+\begin{equation*}
+  (p_1 - p_2)\Delta V = \frac{1}{2}\rho\Delta V(v_2^2 - v_1^2) + \rho\Delta V g(h_2 - h_1).
+\end{equation*}
+Po podzieleniu przez $\Delta V$ otrzymujemy \emph{równanie Bernoulliego} wzdłuż linii prądu:
+\begin{equation*}
+  p + \frac{1}{2}\rho v^2 + \rho g h = \const,
+\end{equation*}
+gdzie $p$ to ciśnienie statyczne, $\frac{1}{2}\rho v^2$ -- ciśnienie dynamiczne, a $\rho g h$ -- ciśnienie hydrostatyczne (odpowiednio: gęstości energii wewnętrznej parcia, kinetycznej i potencjalnej). Dla przepływu poziomego ($h_1 = h_2$) wzrost prędkości w zwężeniu pociąga za sobą spadek ciśnienia statycznego (\emph{paradoks hydrodynamiczny}). Zastosowania obejmują: \emph{wzór Torricellego} na prędkość wypływu cieczy z otworu w zbiorniku ($v = \sqrt{2gh}$), pomiar natężenia przepływu zwężką Venturiego, pomiar prędkości lotu rurką Pitota-Prandtla oraz efekt Magnusa. W płynach rzeczywistych lepkość powoduje straty energii mechanicznej (równanie Hagena-Poiseuille'a i równanie Naviera-Stokesa).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Hydrostatyka: $\grad p = \rho\vc{g}$, ciśnienie $p(h) = p_0 + \rho g h$; prawo Pascala: $F_1/S_1 = F_2/S_2$.
+  \item Prawo Archimedesa: siła wyporu $F_w = \rho_p V_{\text{zan}} g$, skierowana przeciwnie do $\vc{g}$.
+  \item Równanie ciągłości (płyn nieściśliwy): $S_1 v_1 = S_2 v_2 = \const$ ($\div\vc{v} = 0$).
+  \item Równanie Bernoulliego (płyn idealny, przepływ ustalony): $p + \frac{1}{2}\rho v^2 + \rho g h = \const$; wzór Torricellego $v = \sqrt{2gh}$.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Transformacje Galileusza. Transformacja Lorentza. Relatywistyczne transformacje długości, prędkości i czasu. Relatywistyczny pęd, relatywistyczny wzór na energię kinetyczną.}
+
+Przejście od mechaniki klasycznej do szczególnej teorii względności (STW) wiąże się z zastąpieniem transformacji Galileusza przez transformację Lorentza oraz rewizją pojęć przestrzeni, czasu, pędu i energii. Rozważamy dwa układy inercjalne $U$ i $U'$ w konfiguracji standardowej: ich osie są równoległe, początki pokrywają się w chwili $t = t' = 0$, a układ $U'$ porusza się względem $U$ z prędkością $v$ wzdłuż osi $x$.
+
+\subsection*{Transformacje Galileusza i postulaty STW}
+
+W mechanice Newtona czas płynie jednakowo dla wszystkich obserwatorów ($t' = t$), a współrzędne przestrzenne i prędkość cząstki transformują się zgodnie z \textbf{transformacjami Galileusza}:
+\begin{equation*}
+  x' = x - vt, \qquad y' = y, \qquad z' = z, \qquad t' = t, \qquad u'_x = u_x - v.
+\end{equation*}
+Transformacje te zachowują równania Newtona, jednak naruszają postać równań Maxwella, przewidując, że prędkość światła zależy od ruchu obserwatora. Negatywny wynik doświadczenia Michelsona-Morleya (1887) doprowadził Alberta Einsteina (1905) do dwóch postulatów STW:
+\begin{enumerate}
+  \item \textbf{Zasada względności:} wszystkie prawa fizyki (mechaniczne i elektrodynamiczne) mają jednakową postać w każdym układzie inercjalnym.
+  \item \textbf{Stałość prędkości światła:} prędkość światła w próżni $c \approx 2{,}998\times 10^8\,\mathrm{m/s}$ jest jednakowa we wszystkich układach inercjalnych i nie zależy od ruchu źródła ani obserwatora.
+\end{enumerate}
+
+\subsection*{Transformacja Lorentza}
+
+Żądanie liniowości transformacji oraz niezmienniczości czoła fali kulistej ($c^2 t^2 - x^2 - y^2 - z^2 = c^2 t'^2 - x'^2 - y'^2 - z'^2$) wyznacza jednoznacznie \textbf{transformację Lorentza}:
+\begin{equation*}
+  x' = \gamma(x - vt), \qquad y' = y, \qquad z' = z, \qquad t' = \gamma\!\left(t - \frac{vx}{c^2}\right),
+\end{equation*}
+gdzie czynnik Lorentza $\gamma$ oraz parametr $\beta$ zdefiniowane są jako:
+\begin{equation*}
+  \gamma = \frac{1}{\sqrt{1 - \beta^2}} = \frac{1}{\sqrt{1 - v^2/c^2}} \ge 1, \qquad \beta = \frac{v}{c}.
+\end{equation*}
+Transformację odwrotną otrzymujemy przez zamianę $v \to -v$. W granicy małych prędkości ($v \ll c$, $\gamma \to 1$, $vx/c^2 \to 0$) transformacja Lorentza odtwarza transformację Galileusza. Podstawowym niezmiennikiem STW jest kwadrat interwału czasoprzestrzennego $\Delta s^2 = c^2\Delta t^2 - \Delta x^2 - \Delta y^2 - \Delta z^2$.
+
+\subsection*{Relatywistyczne transformacje czasu, długości i prędkości}
+
+Bezpośrednią konsekwencją zależności $t'$ od $x$ jest \emph{względność równoczesności}: dwa zdarzenia równoczesne w $U$ ($\Delta t = 0$) w różnych miejscach ($\Delta x \neq 0$) nie są równoczesne w $U'$ ($\Delta t' = -\gamma v\Delta x/c^2$).
+
+\textbf{Dylatacja czasu:} Rozważmy zegar spoczywający w $U'$ ($\Delta x' = 0$), odmierzający \emph{czas własny} $\Delta\tau = \Delta t'$. Z odwrotnej transformacji Lorentza $\Delta t = \gamma(\Delta t' + v\Delta x'/c^2)$ wynika:
+\begin{equation*}
+  \Delta t = \gamma\,\Delta\tau = \frac{\Delta\tau}{\sqrt{1 - v^2/c^2}} \ge \Delta\tau.
+\end{equation*}
+Poruszający się zegar chodzi wolniej z punktu widzenia obserwatora stacjonarnego (klasyczne potwierdzenie: wydłużony czas życia mionów promieniowania kosmicznego w atmosferze).
+
+\textbf{Skrócenie długości (Lorentza-FitzGeralda):} Niech pręt o \emph{długości własnej} $L_0 = x'_2 - x'_1$ spoczywa wzdłuż osi $x'$ w układzie $U'$. Aby zmierzyć jego długość $L = x_2 - x_1$ w układzie $U$, należy odczytać położenia obu końców równocześnie w $U$ ($\Delta t = 0$). Z równania $x'_2 - x'_1 = \gamma[(x_2 - x_1) - v(t_2 - t_1)]$ dostajemy:
+\begin{equation*}
+  L = \frac{L_0}{\gamma} = L_0\sqrt{1 - \frac{v^2}{c^2}} \le L_0.
+\end{equation*}
+Skrócenie dotyczy wyłącznie wymiaru równoległego do kierunku ruchu; wymiary poprzeczne ($y, z$) pozostają niezmienione.
+
+\textbf{Relatywistyczne składanie prędkości:} Dzieląc różniczki $\dd x, \dd y, \dd z$ z odwrotnej transformacji Lorentza przez $\dd t = \gamma(\dd t' + v\dd x'/c^2)$, uzyskujemy transformację składowych prędkości $\vc{u} = \dv{\vc{r}}{t}$:
+\begin{equation*}
+  u_x = \frac{u'_x + v}{1 + \dfrac{u'_x v}{c^2}}, \qquad u_y = \frac{u'_y}{\gamma\!\left(1 + \dfrac{u'_x v}{c^2}\right)}, \qquad u_z = \frac{u'_z}{\gamma\!\left(1 + \dfrac{u'_x v}{c^2}\right)}.
+\end{equation*}
+Jeśli $u'_x = c$, to $u_x = \frac{c + v}{1 + v/c} = c$ niezależnie od $v$, co potwierdza nieprzekraczalność i niezmienniczość prędkości światła.
+
+\subsection*{Relatywistyczny pęd i energia kinetyczna}
+
+Aby zasada zachowania pędu w zderzeniach była niezmiennicza względem transformacji Lorentza, pęd cząstki o (niezmienniczej) masie spoczynkowej $m$ musi mieć postać:
+\begin{equation*}
+  \vc{p} = \gamma m\vc{v} = \frac{m\vc{v}}{\sqrt{1 - v^2/c^2}},
+\end{equation*}
+a relatywistyczne równanie ruchu zachowuje formę $\vc{F} = \dv{\vc{p}}{t}$. Energię kinetyczną $E_k$ wyznaczamy jako pracę potrzebną do rozpędzenia cząstki od spoczynku do prędkości $v$:
+\begin{equation*}
+  E_k = \int_0^v \vc{F}\cdot\dd\vc{r} = \int_0^v \vc{v}\cdot\dd\vc{p} = \int_0^v \frac{mv\dd v}{(1 - v^2/c^2)^{3/2}} = \left[\frac{mc^2}{\sqrt{1 - v^2/c^2}}\right]_0^v = (\gamma - 1)mc^2.
+\end{equation*}
+Rozwijając $\gamma = (1 - v^2/c^2)^{-1/2} = 1 + \frac{1}{2}\frac{v^2}{c^2} + \frac{3}{8}\frac{v^4}{c^4} + \dots$ dla $v \ll c$, odzyskujemy granicę klasyczną $E_k \approx \frac{1}{2}mv^2$. Całkowita energia cząstki swobodnej wynosi $E = E_0 + E_k = \gamma mc^2$, gdzie $E_0 = mc^2$ to \emph{energia spoczynkowa}. Eliminując prędkość między $E$ i $p$, otrzymujemy fundamentalny niezmienniczy związek dyspersyjny:
+\begin{equation*}
+  E^2 = (pc)^2 + (mc^2)^2,
+\end{equation*}
+obowiązujący również dla cząstek bezmasowych (np. fotonów, dla których $m = 0 \implies E = pc$).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Transformacja Lorentza ($\gamma = (1 - v^2/c^2)^{-1/2}$): $x' = \gamma(x - vt)$, $t' = \gamma(t - vx/c^2)$, $y'=y$, $z'=z$.
+  \item Dylatacja czasu: $\Delta t = \gamma\Delta\tau$; skrócenie długości: $L = L_0/\gamma$; składanie prędkości: $u_x = \frac{u'_x + v}{1 + u'_x v/c^2}$.
+  \item Relatywistyczny pęd i energia: $\vc{p} = \gamma m\vc{v}$, $E_k = (\gamma - 1)mc^2$, $E = \gamma mc^2$, $E^2 = p^2 c^2 + m^2 c^4$.
+  \item W granicy $v \ll c$ ($\gamma \to 1$) wszystkie wzory przechodzą w mechanikę Newtona i transformację Galileusza.
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Gaz doskonały, jego przemiany i równanie stanu.}
+
+Model gazu doskonałego stanowi podstawowy układ odniesienia termodynamiki i fizyki statystycznej, dobrze przybliżający zachowanie gazów rzeczywistych w warunkach niskiego ciśnienia (małej gęstości) oraz wysokiej temperatury (daleko od punktu skraplania).
+
+\subsection*{Założenia modelu i równanie stanu Clapeyrona}
+
+W ujęciu kinetyczno-molekularnym \emph{gaz doskonały} składa się z ogromnej liczby identycznych cząsteczek traktowanych jako punkty materialne o zaniedbywalnej objętości własnej, nieoddziałujących ze sobą z wyjątkiem doskonale sprężystych, chwilowych zderzeń między sobą oraz ze ściankami naczynia. Cząsteczki wykonują nieustanny, izotropowy ruch termiczny. Obliczenie przekazu pędu ściankom naczynia prowadzi do podstawowego równania kinetycznej teorii gazów:
+\begin{equation*}
+  p = \frac{1}{3}n_0 m \avg{v^2} = \frac{2}{3}n_0 \avg{E_{k,\text{post}}},
+\end{equation*}
+gdzie $n_0 = N/V$ jest koncentracją cząsteczek. Utożsamiając średnią energię kinetyczną ruchu postępowego z temperaturą bezwzględną, $\avg{E_{k,\text{post}}} = \frac{3}{2}k_B T$, otrzymujemy \textbf{równanie stanu gazu doskonałego (Clapeyrona)}:
+\begin{equation*}
+  pV = nRT = Nk_B T,
+\end{equation*}
+gdzie $n = m/\mu$ to liczba moli gazu ($\mu$ -- masa molowa), $R = N_A k_B \approx 8{,}314\,\mathrm{J/(mol\cdot K)}$ to uniwersalna stała gazowa, a $k_B \approx 1{,}381\times 10^{-23}\,\mathrm{J/K}$ to stała Boltzmanna. Równoważnie można wyrazić gęstość gazu jako $\rho = \frac{p\mu}{RT}$. Przy dużych gęstościach skończony rozmiar cząsteczek i przyciąganie międzycząsteczkowe uwzględnia np. równanie van der Waalsa: $(p + an^2/V^2)(V - nb) = nRT$.
+
+\subsection*{Podstawowe przemiany kwazistatyczne gazu doskonałego}
+
+Rozważmy ustaloną ilość gazu doskonałego ($n = \const$) poddaną odwracalnym (kwazistatycznym) przemianom ze stanu $(p_1, V_1, T_1)$ do $(p_2, V_2, T_2)$. Praca objętościowa wykonana przez gaz wynosi $W = \int_{V_1}^{V_2} p\dd V$, a zmiana energii wewnętrznej zależy wyłącznie od temperatury (prawo Joule'a): $\Delta U = nC_V\Delta T$.
+
+\begin{enumerate}
+  \item \textbf{Przemiana izotermiczna ($T = \const$):} Równanie stanu przyjmuje postać \emph{prawa Boyle'a-Mariotte'a}: $pV = \const$ (hiperbola na wykresie $p$-$V$). Ponieważ $\Delta T = 0$, energia wewnętrzna nie ulega zmianie ($\Delta U = 0$), a całe dostarczone ciepło zamienia się na pracę:
+  \begin{equation*}
+    Q = W = \int_{V_1}^{V_2} \frac{nRT}{V}\dd V = nRT\ln\frac{V_2}{V_1} = nRT\ln\frac{p_1}{p_2}.
+  \end{equation*}
+  \item \textbf{Przemiana izobaryczna ($p = \const$):} Obowiązuje \emph{prawo Gay-Lussaca}: $\frac{V}{T} = \const$. Praca i wymienione ciepło wynoszą:
+  \begin{equation*}
+    W = p(V_2 - V_1) = nR\Delta T, \qquad Q = \Delta U + W = n(C_V + R)\Delta T = nC_p\Delta T.
+  \end{equation*}
+  \item \textbf{Przemiana izochoryczna ($V = \const$):} Obowiązuje \emph{prawo Charlesa}: $\frac{p}{T} = \const$. Gaz nie wykonuje pracy ($W = 0$), więc całe ciepło zmienia jego energię wewnętrzną:
+  \begin{equation*}
+    W = 0, \qquad Q = \Delta U = nC_V\Delta T.
+  \end{equation*}
+  \item \textbf{Przemiana adiabatyczna ($\delta Q = 0$):} Układ jest izolowany termicznie (lub proces zachodzi bardzo szybko). Z I zasady termodynamiki $nC_V\dd T + p\dd V = 0$; korzystając z $p = nRT/V$ oraz $C_p - C_V = R$ i wprowadzając wykładnik adiabaty $\kappa = C_p/C_V > 1$, otrzymujemy \emph{równanie Poissona}:
+  \begin{equation*}
+    pV^\kappa = \const, \qquad TV^{\kappa - 1} = \const, \qquad T^\kappa p^{1-\kappa} = \const.
+  \end{equation*}
+  Praca w rozprężaniu adiabatycznym odbywa się kosztem energii wewnętrznej (gaz się ochładza):
+  \begin{equation*}
+    W = -\Delta U = -nC_V(T_2 - T_1) = \frac{p_1 V_1 - p_2 V_2}{\kappa - 1}.
+  \end{equation*}
+\end{enumerate}
+
+Porównując nachylenia krzywych przechodzących przez wspólny punkt $(V_0, p_0)$ na diagramie $p$-$V$, otrzymujemy $\left(\dv{p}{V}\right)_{\text{izot}} = -\frac{p}{V}$ oraz $\left(\dv{p}{V}\right)_{\text{ad}} = -\kappa\frac{p}{V}$. Ponieważ $\kappa > 1$, \emph{adiabata jest zawsze bardziej stroma od izotermy}. Wszystkie cztery przemiany można ująć wspólnie jako \emph{przemianę politropową} $pV^k = \const$ dla wykładników odpowiednio $k = 0$ (izobara), $k = 1$ (izoterma), $k = \kappa$ (adiabata) oraz $k \to \infty$ (izochora).
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  % Osie
+  \draw[-{Latex[length=2.5mm]}, thick, DarkText] (0,0) -- (6.2,0) node[right] {\small $V$};
+  \draw[-{Latex[length=2.5mm]}, thick, DarkText] (0,0) -- (0,4.2) node[above] {\small $p$};
+  % Punkt startowy (V0, p0) = (2.2, 2.2)
+  % Izobara (p = 2.2)
+  \draw[AccentBlue, thick] (0.9,2.2) -- (5.2,2.2) node[right, font=\footnotesize] {izobara ($p = \const$)};
+  % Izochora (V = 2.2)
+  \draw[MutedGray, thick] (2.2,0.5) -- (2.2,3.8) node[above, font=\footnotesize] {izochora ($V = \const$)};
+  % Izoterma (p*V = 4.84)
+  \draw[PrimaryBlue, very thick, domain=1.25:5.3, samples=90]
+    plot (\x, {4.84/\x});
+  \node[right, font=\footnotesize, PrimaryBlue] at (5.3, 0.95) {izoterma ($pV = \const$)};
+  % Adiabata (p*V^1.4 = 2.2 * 2.2^1.4 = 6.634)
+  \draw[PrimaryBlue, very thick, dashed, domain=1.42:5.3, samples=90]
+    plot (\x, {2.2 * pow(2.2/\x, 1.4)});
+  \node[right, font=\footnotesize, PrimaryBlue] at (5.3, 0.50) {adiabata ($pV^\kappa = \const$)};
+  % Punkt wspólny
+  \fill[PrimaryBlue] (2.2,2.2) circle (2.2pt);
+  \node[above right, font=\footnotesize, DarkText] at (2.25,2.25) {$(V_0, p_0)$};
+  \draw[dotted, MutedGray] (2.2,0) -- (2.2,0.5);
+  \draw[dotted, MutedGray] (0,2.2) -- (0.9,2.2);
+  \node[below, font=\footnotesize] at (2.2,0) {$V_0$};
+  \node[left, font=\footnotesize] at (0,2.2) {$p_0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Równanie Clapeyrona i związek kinetyczny: $pV = nRT = Nk_B T$, $p = \frac{1}{3}n_0 m\avg{v^2}$.
+  \item Przemiany: izotermiczna ($pV=\const$, $W = nRT\ln(V_2/V_1)$), izobaryczna ($W = p\Delta V$, $Q = nC_p\Delta T$), izochoryczna ($W = 0$, $Q = nC_V\Delta T$).
+  \item Przemiana adiabatyczna ($Q = 0$): $pV^\kappa = \const$, $TV^{\kappa-1} = \const$, $W = -\Delta U = \frac{p_1 V_1 - p_2 V_2}{\kappa - 1}$.
+  \item Nachylenie krzywych na wykresie $p$-$V$: $\left(\dv{p}{V}\right)_{\text{ad}} = \kappa\left(\dv{p}{V}\right)_{\text{izot}}$ ($\kappa = C_p/C_V > 1$, adiabata jest bardziej stroma).
+\end{itemize}
+\end{keybox}
+
+
+% ============================================================================
+\topic{Pierwsza zasada termodynamiki. Zasada ekwipartycji energii.}
+
+Termodynamika fenomenologiczna opisuje przemiany energii w układach makroskopowych za pomocą wielkości stanu (takich jak ciśnienie $p$, objętość $V$, temperatura $T$ czy energia wewnętrzna $U$), podczas gdy fizyka statystyczna pozwala wyprowadzić te wielkości -- w szczególności energię wewnętrzną i pojemności cieplne -- z mikroskopowej dynamiki cząsteczek.
+
+\subsection*{Pierwsza zasada termodynamiki}
+
+\textbf{Pierwsza zasada termodynamiki} jest uogólnieniem zasady zachowania energii na procesy z udziałem wymiany ciepła. Stwierdza ona, że istnieje funkcja stanu zwana \emph{energią wewnętrzną} $U$, której zmiana $\Delta U$ podczas dowolnego przejścia między dwoma stanami równowagi jest równa różnicy ciepła $Q$ dostarczonego do układu i pracy $W$ wykonanej przez układ nad otoczeniem (w popularnej konwencji fizycznej):
+\begin{equation*}
+  \Delta U = Q - W, \qquad \text{postać różniczkowa:}\quad \mathrm{d}U = \delta Q - \delta W.
+\end{equation*}
+Ważna różnica matematyczna polega na tym, że $U$ jest \emph{funkcją stanu} -- $\mathrm{d}U$ jest różniczką zupełną, więc $\oint \mathrm{d}U = 0$ dla dowolnego cyklu zamkniętego. Natomiast ciepło i praca są \emph{funkcjami procesu}: $\delta Q$ i $\delta W$ są różniczkami niezupełnymi, a wartości $Q$ i $W$ zależą od drogi przejścia w przestrzeni stanów. W procesie kwazistatycznym jedyną pracą układu prostego jest praca objętościowa $\delta W = p\dd V$, skąd $\mathrm{d}U = \delta Q - p\dd V$. Równoważnym sformułowaniem pierwszej zasady jest zakaz istnienia \emph{perpetuum mobile pierwszego rodzaju}, tj. maszyny cyklicznej wykonującej pracę bez poboru równoważnej ilości energii ($\Delta U_{\text{cykl}} = 0 \implies W_{\text{cykl}} = Q_{\text{cykl}}$).
+
+\subsection*{Pojemności cieplne i relacja Mayera}
+
+Molowe ciepło właściwe w stałej objętości ($C_V$) oraz pod stałym ciśnieniem ($C_p$) definiujemy jako:
+\begin{equation*}
+  C_V = \frac{1}{n}\left(\frac{\delta Q}{\mathrm{d}T}\right)_V = \frac{1}{n}\left(\pdv{U}{T}\right)_V, \qquad C_p = \frac{1}{n}\left(\frac{\delta Q}{\mathrm{d}T}\right)_p = \frac{1}{n}\left(\pdv{H}{T}\right)_p,
+\end{equation*}
+gdzie $H = U + pV$ jest \emph{entalpią} układu. Dla gazu doskonałego energia wewnętrzna zależy wyłącznie od temperatury ($U = U(T)$), zatem $H(T) = U(T) + nRT$. Różniczkując $H$ względem $T$ i dzieląc przez $n$, otrzymujemy \emph{relację Roberta Mayera}:
+\begin{equation*}
+  C_p - C_V = R.
+\end{equation*}
+Sens fizyczny tej różnicy jest przejrzysty: podczas ogrzewania pod stałym ciśnieniem o $1\,\mathrm{K}$ gaz musi otrzymać dodatkową porcję ciepła $R$ na wykonanie pracy rozszerzania $p\Delta V = R\Delta T$ (dla $1\,\mathrm{mola}$).
+
+\subsection*{Zasada ekwipartycji energii i jej granice stosowalności}
+
+W klasycznej mechanice statystycznej stan układu opisywany jest w przestrzeni fazowej przez współrzędne i pędy uogólnione, a prawdopodobieństwo stanu o energii $E$ zadaje rozkład kanoniczny Boltzmanna $P \propto \ee^{-E/(k_B T)}$. \textbf{Zasada ekwipartycji energii} głosi, że w równowadze termodynamicznej o temperaturze $T$ każdy niezależny człon kwadratowy w hamiltonianie cząsteczki postaci $E_j = \alpha_j \xi_j^2$ (gdzie $\xi_j$ to składowa pędu lub współrzędna przyjmująca wartości z $(-\infty, \infty)$, a $\alpha_j > 0$) wnosi do średniej energii jednakowy wkład równy $\frac{1}{2}k_B T$:
+\begin{equation*}
+  \avg{E_j} = \frac{\int_{-\infty}^{\infty} \alpha_j \xi_j^2 \ee^{-\alpha_j \xi_j^2 / (k_B T)}\dd \xi_j}{\int_{-\infty}^{\infty} \ee^{-\alpha_j \xi_j^2 / (k_B T)}\dd \xi_j} = \frac{1}{2}k_B T.
+\end{equation*}
+Jeśli cząsteczka ma $f$ takich \emph{kwadratowych stopni swobody}, to średnia energia jednej cząsteczki wynosi $\avg{E} = \frac{f}{2}k_B T$, a energia wewnętrzna $n$ moli gazu doskonałego oraz jego parametry termodynamiczne wyrażają się wzorami:
+\begin{equation*}
+  U = \frac{f}{2}nRT, \qquad C_V = \frac{f}{2}R, \qquad C_p = \frac{f+2}{2}R, \qquad \kappa = \frac{C_p}{C_V} = \frac{f+2}{f}.
+\end{equation*}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lcccc@{}}
+  \toprule
+  \textbf{Układ (model klasyczny)} & \textbf{Stopnie swobody $f$} & $\bm{C_V}$ & $\bm{C_p}$ & $\bm{\kappa = C_p/C_V}$ \\
+  \midrule
+  Gaz jednoatomowy (np. He, Ar) & $3$ (translacja) & $\frac{3}{2}R$ & $\frac{5}{2}R$ & $\frac{5}{3} \approx 1{,}67$ \\
+  Gaz dwuatomowy sztywny (np. $\mathrm{N}_2$ w $300\,\mathrm{K}$) & $3 + 2 = 5$ (tr. + rot.) & $\frac{5}{2}R$ & $\frac{7}{2}R$ & $\frac{7}{5} = 1{,}40$ \\
+  Gaz dwuatomowy z drganiami (wysokie $T$) & $3 + 2 + 2 = 7$ (+ osc.) & $\frac{7}{2}R$ & $\frac{9}{2}R$ & $\frac{9}{7} \approx 1{,}29$ \\
+  Ciało stałe (prawo Dulonga-Petita) & $6$ ($3$ oscylatory 1D) & $3R$ & -- & -- \\
+  \bottomrule
+\end{tabular}
+\end{center}
+Warto podkreślić, że każdy mod drgań harmonicznych wnosi \emph{dwa} człony kwadratowe (energię kinetyczną $\frac{p^2}{2\mu}$ oraz potencjalną $\frac{1}{2}kq^2$), a więc wkład $k_B T$ na cząsteczkę.
+
+Klasyczna zasada ekwipartycji załamuje się w niskich temperaturach, co doświadczalnie objawia się schodkowym spadkiem $C_V(T)$ (np. dla wodoru $\mathrm{H}_2$: $C_V$ spada z $\frac{7}{2}R$ do $\frac{5}{2}R$ poniżej ok. $2000\,\mathrm{K}$ oraz do $\frac{3}{2}R$ poniżej ok. $100\,\mathrm{K}$, a w ciałach stałych $C_V \to 0$ przy $T \to 0$). Zjawisko to, zwane \emph{,,zamrażaniem'' stopni swobody}, ma naturę kwantową: gdy energia termiczna $k_B T$ staje się znacznie mniejsza od odstępu między skwantowanymi poziomami energetycznymi $\Delta E$ danego rodzaju ruchu (rotacyjnego lub oscylacyjnego), zderzenia termiczne nie wzbudzają tych modów i przestają one uczestniczyć w magazynowaniu ciepła (opisują to m.in. kwantowe modele Einsteina i Debye'a).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Pierwsza zasada termodynamiki: $\Delta U = Q - W$, różniczkowo $\mathrm{d}U = \delta Q - p\dd V$ ($U$ -- funkcja stanu; $Q, W$ -- funkcje procesu).
+  \item Ciepła molowe i relacja Mayera dla gazu doskonałego: $C_V = \frac{1}{n}\left(\pdv{U}{T}\right)_V$, $C_p - C_V = R$.
+  \item Zasada ekwipartycji energii: na każdy kwadratowy stopień swobody przypada $\frac{1}{2}k_B T$, stąd $U = \frac{f}{2}nRT$, $C_V = \frac{f}{2}R$, $\kappa = \frac{f+2}{f}$.
+  \item Ograniczenie klasyczne: w niskich temperaturach ($k_B T \ll \Delta E$) następuje kwantowe ,,zamrażanie'' stopni swobody.
+\end{itemize}
+\end{keybox}

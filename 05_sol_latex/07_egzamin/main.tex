@@ -1,0 +1,91 @@
+\documentclass[11pt, a4paper]{report}
+
+\input{preamble}
+
+\begin{document}
+
+% ============================================================================
+% Strona tytułowa
+% ============================================================================
+\begin{titlepage}
+  \centering
+  \vspace*{1.2cm}
+  {\large\scshape\color{MutedGray} Wydział Fizyki i Astronomii Uniwersytetu Wrocławskiego\par}
+  \vspace{0.3cm}
+  {\normalsize\color{MutedGray} Studia I stopnia -- Fizyka\par}
+
+  \vspace{1.8cm}
+  {\color{AccentBlue}\rule{\textwidth}{1.5pt}\par}
+  \vspace{0.7cm}
+  {\Huge\bfseries\color{PrimaryBlue} Opracowanie zagadnień na egzamin licencjacki z fizyki\par}
+  \vspace{0.5cm}
+  {\Large\color{AccentBlue} Fizyka ogólna $\cdot$ Fizyka teoretyczna $\cdot$ Ekonofizyka\par}
+  \vspace{0.7cm}
+  {\color{AccentBlue}\rule{\textwidth}{1.5pt}\par}
+
+  \vspace{1.6cm}
+  \begin{tcolorbox}[
+    colback=SoftBlue,
+    colframe=BorderBlue,
+    width=0.88\textwidth,
+    arc=4pt,
+    boxrule=0.8pt,
+    left=14pt,
+    right=14pt,
+    top=10pt,
+    bottom=10pt
+  ]
+    \centering
+    \textbf{\color{PrimaryBlue}Zakres opracowania (62 zagadnienia)}\\[6pt]
+    \begin{tabular}{@{}lr@{}}
+      \toprule
+      \textbf{Część egzaminu} & \textbf{Liczba pytań} \\
+      \midrule
+      I. Lista pytań z fizyki ogólnej & 37 \\
+      II. Lista pytań z fizyki teoretycznej & 17 \\
+      III. Lista pytań z ekonofizyki & 8 \\
+      \midrule
+      \textbf{Razem} & \textbf{62} \\
+      \bottomrule
+    \end{tabular}
+  \end{tcolorbox}
+
+  \vfill
+  {\small\color{MutedGray}
+    Opracowanie na podstawie oficjalnej listy pytań na egzamin dyplomowy (Fizyka I stopnia):\\
+    \url{https://wfa.uwr.edu.pl/wp-content/uploads/sites/216/2025/10/Pytania-lic-Fizyka-I-st.pdf}\\[8pt]
+    Projekt \LaTeX{} przygotowany do kompilacji w serwisie Overleaf (pdf\LaTeX{}) oraz lokalnie.
+  \par}
+\end{titlepage}
+
+% ============================================================================
+% Spis treści
+% ============================================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% ============================================================================
+% Część I: Lista pytań z fizyki ogólnej (1--37)
+% ============================================================================
+\chapter{Lista pytań z fizyki ogólnej}
+\input{sections/ogolna_01_10}
+\input{sections/ogolna_11_20}
+\input{sections/ogolna_21_30}
+\input{sections/ogolna_31_37}
+
+% ============================================================================
+% Część II: Lista pytań z fizyki teoretycznej (1--17)
+% ============================================================================
+\chapter{Lista pytań z fizyki teoretycznej}
+\input{sections/teoretyczna_01_09}
+\input{sections/teoretyczna_10_17}
+
+% ============================================================================
+% Część III: Lista pytań z ekonofizyki (1--8)
+% ============================================================================
+\chapter{Lista pytań z ekonofizyki}
+\input{sections/ekonofizyka_01_08}
+
+\end{document}

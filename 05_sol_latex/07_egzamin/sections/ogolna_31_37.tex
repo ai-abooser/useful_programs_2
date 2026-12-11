@@ -1,0 +1,551 @@
+% ============================================================================
+% Fizyka ogólna -- Zagadnienia 31--37
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 31
+% ----------------------------------------------------------------------------
+\topic{Widmo promieniowania rentgenowskiego; ogólna charakterystyka, promieniowanie charakterystyczne, promieniowanie hamowania.}
+
+\subsection*{Ogólna charakterystyka promieniowania rentgenowskiego}
+
+Promieniowanie rentgenowskie (promieniowanie X) jest promieniowaniem elektromagnetycznym o długościach fal $\lambda \in [10^{-3},\, 10]\,\mathrm{nm}$, co odpowiada energiom fotonów od ok.\ $10^2\,\mathrm{eV}$ (miękkie promieniowanie X) do kilkuset $\mathrm{keV}$ lub kilku $\mathrm{MeV}$ (twarde promieniowanie X). W klasycznej lampie rentgenowskiej (Coolidge'a) elektrony emitowane w wyniku termoemisji z katody są przyspieszane w próżni napięciem anodowym $U$ (zwykle $10$--$200\,\mathrm{kV}$) do energii kinetycznej $E_k = eU$, po czym bombardują tarczę anodową wykonaną z metalu o dużej liczbie atomowej $Z$ i wysokiej temperaturze topnienia (np.\ $\mathrm{W}$, $\mathrm{Mo}$, $\mathrm{Cu}$).
+
+Analiza rozkładu natężenia promieniowania w funkcji długości fali $\lambda$ (wykonywana np.\ spektrometrem krystalicznym opartym na dyfrakcji Bragga $2d\sin\theta = n\lambda$) pokazuje, że widmo emisyjne lampy rentgenowskiej stanowi superpozycję dwóch składników o odmiennym pochodzeniu fizycznym:
+\begin{enumerate}
+  \item \textbf{widma ciągłego} (promieniowania hamowania, ang.\ \textit{Bremsstrahlung}), ograniczonego od strony krótkich fal ostrą krawędzią $\lambda_{\min}$;
+  \item \textbf{widma liniowego} (promieniowania charakterystycznego), złożonego z ostrych maksimów pojawiających się na tle widma ciągłego dopiero po przekroczeniu pewnego napięcia progowego, zależnego od materiału anody.
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0, >=Stealth]
+  % Osie
+  \draw[->, thick, DarkText] (0,0) -- (8.8,0) node[right, font=\small] {$\lambda$};
+  \draw[->, thick, DarkText] (0,0) -- (0,4.3) node[above, font=\small] {$\mathrm{d}I/\mathrm{d}\lambda$};
+
+  % Krzywa nizszego napiecia U1 (samo widmo ciagle)
+  \draw[dashed, MutedGray, thick]
+    (2.3,0) .. controls (2.7,0.95) and (3.3,1.25) .. (4.0,1.05)
+    .. controls (5.2,0.72) and (6.7,0.35) .. (8.2,0.12);
+  \node[font=\footnotesize, MutedGray] at (6.3,0.92) {$U_1 < U_{\text{prog}}$};
+
+  % Krzywa wyzszego napiecia U2 (widmo ciagle + piki charakterystyczne)
+  \draw[PrimaryBlue, very thick]
+    (1.1,0) .. controls (1.45,1.65) and (2.05,2.25) .. (2.8,2.05)
+    -- (2.92,2.01) -- (3.04,3.15) -- (3.16,1.93)
+    .. controls (3.45,1.82) and (3.70,1.72) .. (3.88,1.64)
+    -- (4.00,3.95) -- (4.12,1.53)
+    .. controls (5.1,1.15) and (6.6,0.58) .. (8.2,0.22);
+
+  % Oznaczenia pikow i progow
+  \node[font=\footnotesize, PrimaryBlue] at (3.04,3.42) {$K_\beta$};
+  \node[font=\footnotesize, PrimaryBlue] at (4.00,4.20) {$K_\alpha$};
+  \node[font=\footnotesize, PrimaryBlue] at (6.7,1.45) {$U_2 > U_{\text{prog}}$};
+
+  % Granice krotkofalowe
+  \draw[dotted, AccentBlue] (1.1,0) -- (1.1,-0.15) node[below, font=\footnotesize, PrimaryBlue] {$\lambda_{\min}(U_2)$};
+  \draw[dotted, MutedGray] (2.3,0) -- (2.3,-0.15) node[below, font=\footnotesize, MutedGray] {$\lambda_{\min}(U_1)$};
+\end{tikzpicture}
+\caption{Schemat widma emisji lampy rentgenowskiej: dla $U_1 < U_{\text{prog}}$ występuje wyłącznie ciągłe widmo hamowania, natomiast dla $U_2 > U_{\text{prog}}$ na przesunięte w lewo tło ciągłe nakładają się ostre linie charakterystyczne $K_\alpha$ i $K_\beta$.}
+\end{figure}
+
+\subsection*{Promieniowanie hamowania (widmo ciągłe)}
+
+Promieniowanie hamowania powstaje w wyniku gwałtownego opóźniania (odchylania) rozpędzonych elektronów w polu kulombowskim jąder atomów tarczy. Zgodnie z elektrodynamiką klasyczną (wzór Larmora) cząstka o ładunku $e$ i przyspieszeniu $a$ wypromieniowuje moc proporcjonalną do $e^2 a^2 / c^3$. Ponieważ siła kulombowska jądra o liczbie atomowej $Z$ skaluje się jak $Z$, natężenie promieniowania hamowania rośnie liniowo z $Z$ materiału anody.
+
+W ujęciu kwantowym elektron o energii $E_k = eU$ oddziałując z jądrem (które przejmuje nadmiarowy pęd) emituje foton o dowolnej energii $h\nu \le eU$, tracąc odpowiednią część swojej energii kinetycznej. Ponieważ elektron nie może przekazać fotonowi energii większej niż posiada, w widmie ciągłym występuje ostra \textbf{granica krótkofalowa} $\lambda_{\min}$, określona przez \textbf{prawo Duane'a--Hunta}:
+\begin{equation*}
+  h\nu_{\max} = \frac{hc}{\lambda_{\min}} = eU \implies \lambda_{\min} = \frac{hc}{eU} \approx \frac{1{,}240\,\mathrm{nm\cdot kV}}{U}.
+\end{equation*}
+Granica $\lambda_{\min}$ zależy wyłącznie od napięcia przyspieszającego $U$ i nie zależy od rodzaju pierwiastka anody, co stanowi bezpośredni dowód kwantowej natury promieniowania (jest to proces odwrotny do efektu fotoelektrycznego).
+
+Rozkład widmowy natężenia promieniowania hamowania (przy pominięciu samoabsorpcji w tarczy) opisuje półklasyczne \textbf{prawo Kramersa}:
+\begin{equation*}
+  \dv{I}{\lambda} = K \, i \, Z \left(\frac{\lambda}{\lambda_{\min}} - 1\right)\frac{1}{\lambda^3} \qquad (\lambda \ge \lambda_{\min}),
+\end{equation*}
+gdzie $i$ oznacza prąd anodowy, a $K$ jest stałą proporcjonalności. Funkcja ta osiąga maksimum przy $\lambda_{\text{maks}} = \frac{3}{2}\lambda_{\min}$. Scałkowanie po wszystkich długościach fal $\lambda \in [\lambda_{\min}, \infty)$ daje całkowitą moc promieniowania hamowania oraz sprawność energetyczną $\eta$ lampy:
+\begin{equation*}
+  P_{\text{ham}} = \int_{\lambda_{\min}}^{\infty} \dv{I}{\lambda}\dd\lambda = c_K \, i \, Z \, U^2, \qquad \eta = \frac{P_{\text{ham}}}{iU} = c_K \, Z \, U,
+\end{equation*}
+gdzie $c_K \approx 1{,}1 \times 10^{-9}\,\mathrm{V}^{-1}$. Dla typowych napięć diagnostycznych ($U \sim 100\,\mathrm{kV}$, anoda wolframowa $Z = 74$) sprawność wynosi zaledwie ok.\ $0{,}8\%$; ponad $99\%$ energii elektronów zamienia się w ciepło w anodzie, co wymusza jej intensywne chłodzenie.
+
+\subsection*{Promieniowanie charakterystyczne (widmo liniowe)}
+
+Gdy energia kinetyczna padającego elektronu przekroczy energię wiązania $E_K$ (lub $E_L, E_M$) elektronu na wewnętrznej powłoce atomu anody ($eU > E_K$), w wyniku zderzenia nieelastycznego może dojść do jonizacji wewnętrznej i utworzenia wakansu (dziury) w tej powłoce. Wzbudzony atom deekscytuje się w czasie rzędu $10^{-16}\,\mathrm{s}$ poprzez przeskok elektronu z wyższej powłoki na miejsce wakansu, z emisją fotonu o ściśle określonej energii:
+\begin{equation*}
+  h\nu = E_i - E_f = E_B(n_1) - E_B(n_2),
+\end{equation*}
+gdzie $E_B(n_1) > E_B(n_2)$ oznaczają energie wiązania elektronu na powłoce niższej i wyższej. Przejścia podlegają elektryczno-dipolowym regułom wyboru:
+\begin{equation*}
+  \Delta l = \pm 1, \qquad \Delta j = 0, \pm 1 \quad (\text{bez } 0 \to 0).
+\end{equation*}
+Linie grupuje się w serie nazwane od powłoki docelowej wakansu: seria $K$ powstaje przy zapełnianiu powłoki $K$ ($n_1=1$) przez elektrony z powłoki $L$ (linia $K_\alpha$), $M$ (linia $K_\beta$) itd.; seria $L$ przy przejściach na powłokę $L$ ($n_1=2$). Ze względu na sprzężenie spin--orbita powłoki o $l \ge 1$ są rozszczepione (np.\ $2p_{3/2}$ i $2p_{1/2}$), wobec czego linia $K_\alpha$ tworzy dublet złożony ze składowych $K_{\alpha_1}$ ($2p_{3/2} \to 1s_{1/2}$) oraz $K_{\alpha_2}$ ($2p_{1/2} \to 1s_{1/2}$) o stosunku natężeń bliskim $2:1$ (stosunek wag statystycznych $2j+1$).
+
+Częstości linii charakterystycznych dla różnych pierwiastków spełniają \textbf{prawo Moseleya} (1913):
+\begin{equation*}
+  \sqrt{\nu} = a(Z - \sigma) \iff \frac{1}{\lambda} = R_\infty (Z - \sigma)^2 \left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right),
+\end{equation*}
+gdzie $R_\infty \approx 1{,}097 \times 10^7\,\mathrm{m}^{-1}$ jest stałą Rydberga, a $\sigma$ stałą ekranowania ładunku jądra przez pozostałe elektrony wewnętrzne. Dla linii $K_\alpha$ ($n_1 = 1$, $n_2 = 2$) w powłoce $K$ pozostaje jeden ekranujący elektron, stąd $\sigma_K \approx 1$ oraz:
+\begin{equation*}
+  E_{K_\alpha} \approx \frac{3}{4} \, \mathrm{Ry} \, (Z - 1)^2 \approx 10{,}2\,\mathrm{eV} \cdot (Z - 1)^2,
+\end{equation*}
+natomiast dla linii $L_\alpha$ ($n_1 = 2$, $n_2 = 3$) mamy $\sigma_L \approx 7{,}4$. Zależność liniowa $\sqrt{\nu}(Z)$ pozwoliła jednoznacznie ustalić porządek pierwiastków w układzie okresowym według liczby atomowej $Z$ (zamiast masy atomowej), przewidzieć brakujące pierwiastki ($Z = 43, 61, 72, 75$) oraz stanowi podstawę rentgenowskiej analizy fluorescencyjnej (XRF).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item \textbf{Prawo Duane'a--Hunta}: $\lambda_{\min} = \frac{hc}{eU} \approx \frac{1{,}240\,\mathrm{nm\cdot kV}}{U}$ -- granica krótkofalowa widma ciągłego zależy wyłącznie od napięcia anodowego $U$.
+  \item \textbf{Promieniowanie hamowania (Kramers)}: $\dv{I}{\lambda} = K i Z \left(\frac{\lambda}{\lambda_{\min}} - 1\right)\lambda^{-3}$, maksimum przy $\lambda_{\text{maks}} = \frac{3}{2}\lambda_{\min}$, całkowita moc $P_{\text{ham}} \propto i Z U^2$, sprawność lampy $\eta \propto Z U \ll 1$.
+  \item \textbf{Prawo Moseleya}: $\sqrt{\nu} = a(Z - \sigma)$, w szczególności $E_{K_\alpha} \approx \frac{3}{4}\,\mathrm{Ry}\,(Z-1)^2$ ($\sigma_K \approx 1$); linie charakterystyczne powstają powyżej progu $eU > E_B(n_1)$ i spełniają reguły $\Delta l = \pm 1$, $\Delta j = 0, \pm 1$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 32
+% ----------------------------------------------------------------------------
+\topic{Wzbudzanie i deekscytacja jąder i atomowych powłok elektronowych (kwanty gamma i X, elektrony konwersji wewnętrznej i elektrony Augera; zjawisko M\"ossbauera).}
+
+\subsection*{Wzbudzanie i deekscytacja jąder atomowych: kwanty $\gamma$ i konwersja wewnętrzna}
+
+Jądro atomowe może znaleźć się w stanie wzbudzonym o energii $E_i$, spinie $I_i$ i parzystości $\pi_i$ w następstwie rozpadów promieniotwórczych ($\alpha$, $\beta^\pm$, wychwytu elektronu), reakcji jądrowych, wzbudzenia kulombowskiego lub rezonansowej absorpcji fotonów. Powrót do niższego stanu $(E_f, I_f, \pi_f)$ o różnicy energii $\Delta E = E_i - E_f$ zachodzi na drodze oddziaływania elektromagnetycznego poprzez dwa główne, konkurujące ze sobą kanały (a dla $\Delta E > 2m_e c^2 = 1{,}022\,\mathrm{MeV}$ również przez produkcję par wewnętrznych $e^- e^+$):
+
+\begin{enumerate}
+  \item \textbf{Emisja kwantu gamma ($\gamma$)}: Jądro emituje foton o energii $E_\gamma = \Delta E - E_R \approx \Delta E$ (gdzie $E_R$ jest niewielką energią odrzutu jądra), unoszący moment pędu o multipolowości $L$. Zasady zachowania momentu pędu i parzystości narzucają reguły wyboru:
+  \begin{equation*}
+    \abs{I_i - I_f} \le L \le I_i + I_f \quad (L \ge 1), \qquad \pi_i \pi_f = \begin{cases} (-1)^L & \text{dla przejść elektrycznych } EL, \\ (-1)^{L+1} & \text{dla przejść magnetycznych } ML. \end{cases}
+  \end{equation*}
+  Ponieważ foton ma spin $1$ (jest falą poprzeczną), przejścia monopolowe $L = 0$ (w szczególności $0^+ \to 0^+$) z emisją pojedynczego fotonu $\gamma$ są ściśle wzbronione. Zgodnie z jednocząstkowymi oszacowaniami Weisskopfa prawdopodobieństwo emisji maleje o ok.\ $4$--$6$ rzędów wielkości przy wzroście $L$ o jednostkę; stany wzbudzone wymagające dużej zmiany spinu $\Delta I$ żyją długo ($\tau$ od mikrosekund do lat) i nazywane są \textbf{izomerami jądrowymi}.
+
+  \item \textbf{Konwersja wewnętrzna (IC)}: Wzbudzone jądro przekazuje energię $\Delta E$ bezpośrednio jednemu z elektronów powłok atomowych ($K, L, M, \dots$) w wyniku przekrywania się funkcji falowej elektronu z obszarem jądra (nie jest to dwuetapowy efekt fotoelektryczny z udziałem rzeczywistego fotonu $\gamma$). Wybity elektron konwersji opuszcza atom z dyskretną energią kinetyczną:
+  \begin{equation*}
+    E_{e,\text{IC}}^{(n)} = \Delta E - E_B^{(n)} - E_R \approx \Delta E - E_B^{(n)},
+  \end{equation*}
+  gdzie $E_B^{(n)}$ jest energią wiązania elektronu na powłoce $n$. Względne natężenie tego kanału określa \textbf{współczynnik konwersji wewnętrznej}:
+  \begin{equation*}
+    \alpha = \frac{\lambda_{\text{IC}}}{\lambda_\gamma} = \alpha_K + \alpha_L + \alpha_M + \dots, \qquad \lambda_{\text{całk}} = \lambda_\gamma (1 + \alpha).
+  \end{equation*}
+  Współczynnik $\alpha$ silnie rośnie z liczbą atomową ($\alpha \propto Z^3$) i multipolowością $L$ oraz maleje ze wzrostem energii przejścia ($\alpha \propto (\Delta E)^{-L-5/2}$ dla $EL$). Ponadto konwersja wewnętrzna jest jedynym dozwolonym jednoprocesowym kanałem deekscytacji w przejściach $0^+ \to 0^+$ (monopolowych $E0$).
+\end{enumerate}
+
+\subsection*{Deekscytacja powłok elektronowych: promieniowanie X i elektrony Augera}
+
+Konwersja wewnętrzna, wychwyt elektronu (EC) lub zderzenie z szybką cząstką pozostawiają wakans w wewnętrznej powłoce atomowej (np.\ $K$). Wzbudzona powłoka elektronowa relaksuje poprzez przeskok elektronu z wyższej powłoki (np.\ $L_1$), przy czym uwolniona energia $E_K - E_{L_1}$ może zostać oddana w jednym z dwóch konkurencyjnych procesów:
+\begin{itemize}
+  \item \textbf{Kanał promienisty (fluorescencja rentgenowska)}: emisja charakterystycznego kwantu X o energii $E_X = E_K - E_{L_1}$.
+  \item \textbf{Kanał bezpromienisty (efekt Augera)}: bezpośrednie przekazanie energii przejścia (przez oddziaływanie kulombowskie elektron--elektron) innemu elektronowi powłoki atomowej (np.\ z podpowłoki $L_2$), który zostaje wyrzucony z atomu jako \textbf{elektron Augera} o dyskretnej energii kinetycznej:
+  \begin{equation*}
+    E_{\text{Auger}}(K L_1 L_2) = E_K - E_{L_1} - E_{L_2}^*,
+  \end{equation*}
+  gdzie $E_{L_2}^*$ oznacza energię wiązania elektronu $L_2$ w atomie z już istniejącym wakansem w powłoce $L_1$ (w przybliżeniu równą energii wiązania w atomie o liczbie atomowej $Z+1$). Po emisji elektronu Augera atom pozostaje dwukrotnie zjonizowany, co może zapoczątkować kaskadę kolejnych przejść (kaskadę Augera).
+\end{itemize}
+Konkurencję obu kanałów charakteryzuje \textbf{wydajność fluorescencji} $\omega_K = \Gamma_X / (\Gamma_X + \Gamma_A)$. Ponieważ szerokość promienista rośnie jak $\Gamma_X \propto Z^4$, a prawdopodobieństwo przejścia Augera $\Gamma_A$ jest niemal niezależne od $Z$, otrzymuje się przybliżoną zależność:
+\begin{equation*}
+  \omega_K \approx \frac{Z^4}{Z^4 + C_K} \qquad (C_K \approx 10^6).
+\end{equation*}
+Dla lekkich pierwiastków ($Z < 30$) dominuje efekt Augera ($\omega_K \ll 1$), natomiast dla ciężkich pierwiastków ($Z > 50$) przeważa emisja charakterystycznego promieniowania X ($\omega_K \to 1$).
+
+\subsection*{Zjawisko M\"ossbauera}
+
+Jeżeli swobodne jądro o masie $M$ emituje kwant $\gamma$ o energii $E_\gamma \approx E_0$, to z zasady zachowania pędu ($p_R = E_\gamma / c$) doznaje ono odrzutu z energią kinetyczną:
+\begin{equation*}
+  E_R = \frac{p_R^2}{2M} = \frac{E_\gamma^2}{2Mc^2} \approx \frac{E_0^2}{2Mc^2}.
+\end{equation*}
+W rezultacie energia emitowanego fotonu jest pomniejszona do $E_{\text{em}} = E_0 - E_R$, natomiast do rezonansowego wzbudzenia drugiego spoczywającego jądra tego samego izotopu wymagany jest foton o energii $E_{\text{abs}} = E_0 + E_R$. Dla kwantów $\gamma$ różnica $2E_R$ jest o wiele rzędów wielkości większa niż naturalna szerokość linii $\Gamma = \hbar/\tau$ (np.\ dla jądra $^{57}\mathrm{Fe}$: $E_0 = 14{,}4\,\mathrm{keV}$, $\tau = 141\,\mathrm{ns}$, skąd $\Gamma \approx 4{,}7 \times 10^{-9}\,\mathrm{eV}$, podczas gdy $E_R \approx 1{,}95 \times 10^{-3}\,\mathrm{eV} \gg \Gamma$). Przekrycie linii emisyjnej i absorpcyjnej jest więc znikome (nawet przy poszerzeniu dopplerowskim), co uniemożliwia rezonansową absorpcję $\gamma$ w gazach i cieczach.
+
+\textbf{Zjawisko M\"ossbauera} (odkryte w 1958 r.) polega na \textbf{bezodrzutowej rezonansowej emisji i absorpcji promieniowania $\gamma$} przez jądra związane w sieci krystalicznej ciała stałego. Jeżeli energia odrzutu $E_R$ jest mniejsza lub porównywalna z typową energią fononów sieci ($k_B \Theta_D$), istnieje niezerowe prawdopodobieństwo, że podczas emisji lub absorpcji nie zostanie wzbudzony ani jeden fonon -- wówczas pęd odrzutu przejmuje cały kryształ o makroskopowej masie $M_{\text{kryst}} \gg M$. Energia odrzutu $E_R^{\text{kryst}} = E_0^2/(2M_{\text{kryst}}c^2) \to 0$ staje się całkowicie zaniedbywalna w porównaniu z $\Gamma$, a linie emisyjna i absorpcyjna pokrywają się idealnie.
+
+Ułamek przejść bezodrzutowych określa \textbf{czynnik Lamba--M\"ossbauera} (analogiczny do czynnika Debye'a--Wallera w dyfrakcji rentgenowskiej):
+\begin{equation*}
+  f = \exp\!\left(-k_\gamma^2 \avg{x^2}\right) = \exp\!\left(-\frac{E_\gamma^2 \avg{x^2}}{\hbar^2 c^2}\right),
+\end{equation*}
+gdzie $\avg{x^2}$ jest średnim kwadratem termicznego wychylenia jądra wzdłuż kierunku emisji. W modelu Debye'a w granicy niskich temperatur ($T \ll \Theta_D$) przyjmuje on postać:
+\begin{equation*}
+  f(T=0) = \exp\!\left(-\frac{3 E_R}{2 k_B \Theta_D}\right).
+\end{equation*}
+Dużą wartość $f$ uzyskuje się więc dla niskich energii $E_\gamma$ (zwykle poniżej $150\,\mathrm{keV}$), sztywnych sieci krystalicznych (wysoka temperatura Debye'a $\Theta_D$) oraz niskich temperatur $T$. Niezwykle wysoka względna zdolność rozdzielcza ($\Gamma / E_0 \sim 10^{-13}$ dla $^{57}\mathrm{Fe}$) sprawia, że linię rezonansową można przestrajać za pomocą efektu Dopplera $\Delta E = E_0 (v/c)$ przy prędkościach źródła rzędu $\mathrm{mm/s}$. Spektroskopia M\"ossbauera pozwala badać oddziaływania nadsubtelne (przesunięcie izomeryczne, rozszczepienie kwadrupolowe i magnetyczne) oraz umożliwiła laboratoryjne potwierdzenie grawitacyjnego przesunięcia ku czerwieni (eksperyment Pounda--Rebki, 1960).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item \textbf{Przejścia $\gamma$}: $\abs{I_i - I_f} \le L \le I_i + I_f$ ($L \ge 1$, brak $0 \to 0$), parzystość $\pi(EL) = (-1)^L$, $\pi(ML) = (-1)^{L+1}$.
+  \item \textbf{Konwersja wewnętrzna vs.\ efekt Augera}: $E_{e,\text{IC}} = \Delta E - E_B^{(n)}$ ($\alpha = \lambda_{\text{IC}}/\lambda_\gamma \propto Z^3$, zachodzi nawet dla $0^+ \to 0^+$); dla powłoki elektronowej $E_{\text{Auger}} = E_K - E_{L_1} - E_{L_2}^*$, a wydajność fluorescencji $\omega_K \approx Z^4 / (Z^4 + C_K)$ rośnie z $Z$.
+  \item \textbf{Zjawisko M\"ossbauera}: energia odrzutu swobodnego jądra $E_R = \frac{E_\gamma^2}{2Mc^2} \gg \Gamma$; w krysztale bez emisji fononów pęd przejmuje cała sieć ($E_R^{\text{kryst}} \approx 0$) z prawdopodobieństwem $f = \exp(-k_\gamma^2 \avg{x^2})$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 33
+% ----------------------------------------------------------------------------
+\topic{Jądro atomowe, jego odkrycie, budowa, własności.}
+
+\subsection*{Odkrycie jądra atomowego}
+
+Współczesny obraz jądra atomowego wywodzi się z doświadczeń Hansa Geigera i Ernesta Marsdena (1909), zinterpretowanych przez Ernesta Rutherforda (1911). W eksperymencie tym kierowano skolimowaną wiązkę cząstek $\alpha$ (o energii kilku $\mathrm{MeV}$) na bardzo cienką folię złota i mierzono rozkład kątowy cząstek rozproszonych za pomocą ekranu scyntylacyjnego z $\mathrm{ZnS}$. Według obowiązującego wcześniej modelu J.J.\ Thomsona (,,ciasta z rodzynkami'') ładunek dodatni był rozmyty w całej objętości atomu ($R_{\text{at}} \sim 10^{-10}\,\mathrm{m}$), co pozwalało jedynie na minimalne odchylenia cząstek $\alpha$ (rzędu pojedynczych stopni). Tymczasem zaobserwowano, że ok.\ $1$ na $8000$ cząstek ulega rozproszeniu pod kątami większymi niż $90^\circ$, a nawet wstecznie ($\theta \approx 180^\circ$).
+
+Rutherford wykazał, że tak silne pole elektryczne może istnieć tylko wtedy, gdy niemal cała masa i cały dodatni ładunek $+Ze$ atomu skupione są w centralnym jądrze o rozmiarach mniejszych niż $10^{-14}\,\mathrm{m}$. Przy założeniu punktowego oddziaływania kulombowskiego między cząstką o ładunku $Z_1 e$ i energii kinetycznej $E_k$ a ciężkim jądrem $Z_2 e$ różniczkowy przekrój czynny na rozpraszanie w kąt bryłowy $\dd\Omega$ opisuje \textbf{wzór Rutherforda}:
+\begin{equation*}
+  \dv{\sigma}{\Omega} = \left(\frac{Z_1 Z_2 e^2}{16\pi\varepsilon_0 E_k}\right)^2 \frac{1}{\sin^4(\theta/2)}.
+\end{equation*}
+Z zasady zachowania energii dla zderzenia centralnego ($\theta = 180^\circ$) wynika minimalna odległość zbliżenia, dająca górne oszacowanie promienia jądra:
+\begin{equation*}
+  d_{\min} = \frac{Z_1 Z_2 e^2}{4\pi\varepsilon_0 E_k} \sim 3 \times 10^{-14}\,\mathrm{m} \quad (\text{dla } E_k \approx 7{,}7\,\mathrm{MeV},\; {}^{197}\mathrm{Au}).
+\end{equation*}
+Przy wyższych energiach cząstek $\alpha$ zaobserwowano odstępstwa od wzoru Rutherforda, wskazujące na pojawienie się krótkozasięgowego oddziaływania jądrowego.
+
+\subsection*{Budowa jądra i podstawowa klasyfikacja}
+
+Po odkryciu protonu w reakcji ${}^{14}\mathrm{N}(\alpha, p){}^{17}\mathrm{O}$ (Rutherford, 1919) i neutronu w reakcji ${}^{9}\mathrm{Be}(\alpha, n){}^{12}\mathrm{C}$ (Chadwick, 1932) ukształtował się model protonowo-neutronowy jądra (Heisenberg, Iwanienko). Jądro atomowe (nuklid) oznaczane jako ${}^{A}_{Z}\mathrm{X}_{N}$ składa się z nukleonów -- fermionów o spinie $s = 1/2$:
+\begin{itemize}
+  \item $Z$ protonów (ładunek $+e$, masa $m_p \approx 938{,}272\,\mathrm{MeV}/c^2 \approx 1{,}00728\,\mathrm{u}$),
+  \item $N$ neutronów (ładunek $0$, masa $m_n \approx 939{,}565\,\mathrm{MeV}/c^2 \approx 1{,}00866\,\mathrm{u}$),
+\end{itemize}
+przy czym liczba masowa wynosi $A = Z + N$. Nuklidy dzieli się na: \textbf{izotopy} (to samo $Z$, różne $N$), \textbf{izobary} (to samo $A$), \textbf{izotony} (to samo $N$) oraz \textbf{izomery} (te same $Z$ i $A$, lecz różne długożyciowe stany energetyczne).
+
+\subsection*{Własności fizyczne jądra i sił jądrowych}
+
+\textbf{1. Rozmiar i gęstość materii jądrowej.} Doświadczenia z rozpraszaniem wysokoenergetycznych elektronów (R.\ Hofstadter) pozwoliły zmierzyć rozkład gęstości ładunku w jądrze, dobrze opisywany dwuparametrowym \textbf{rozkładem Fermiego (Woodsa--Saxona)}:
+\begin{equation*}
+  \rho(r) = \frac{\rho_0}{1 + \exp\!\left(\dfrac{r - R}{a}\right)},
+\end{equation*}
+gdzie $a \approx 0{,}54\,\mathrm{fm}$ jest parametrem rozmycia powierzchni (grubość warstwy powierzchniowej $t_{90\text{--}10} \approx 4{,}4a \approx 2{,}4\,\mathrm{fm}$), a promień połowiczny skaluje się z liczbą masową według zależności:
+\begin{equation*}
+  R = r_0 A^{1/3}, \qquad r_0 \approx 1{,}2\text{--}1{,}25\,\mathrm{fm} \quad (1\,\mathrm{fm} = 10^{-15}\,\mathrm{m}).
+\end{equation*}
+Z zależności $R \propto A^{1/3}$ wynika, że objętość jądra $V = \frac{4}{3}\pi r_0^3 A$ jest proporcjonalna do $A$, a zatem gęstość nukleonów we wnętrzu jądra jest praktycznie stała i niezależna od liczby masowej: $\rho_0 \approx 0{,}17\,\mathrm{fm}^{-3}$, co odpowiada ogromnej gęstości masowej $\rho_m \approx 2{,}3 \times 10^{17}\,\mathrm{kg/m^3}$.
+
+\textbf{2. Deficyt masy i energia wiązania.} Rzeczywista masa jądra $M(Z,N)$ jest mniejsza od sumy mas tworzących je swobodnych nukleonów o deficyt masy $\Delta m$, któremu zgodnie z relacją Einsteina odpowiada \textbf{energia wiązania} $B(Z,N)$:
+\begin{equation*}
+  B(Z, N) = \left[ Z m_p + N m_n - M(Z, N) \right] c^2 \approx \left[ Z M_{\text{at}}({}^{1}\mathrm{H}) + N m_n - M_{\text{at}}(Z, A) \right] c^2.
+\end{equation*}
+Energia wiązania przypadająca na jeden nukleon $B/A$ rośnie gwałtownie dla jąder lekkich (z wyraźnymi lokalnymi maksimami dla silnie związanych jąder parzysto-parzystych ${}^{4}\mathrm{He}$, ${}^{12}\mathrm{C}$, ${}^{16}\mathrm{O}$), osiąga maksimum ok.\ $8{,}79\,\mathrm{MeV}$ w pobliżu $A \approx 56$--$62$ (${}^{62}\mathrm{Ni}$, ${}^{56}\mathrm{Fe}$), po czym powoli maleje do ok.\ $7{,}6\,\mathrm{MeV}$ dla ${}^{238}\mathrm{U}$ wskutek rosnącego dalekozasięgowego odpychania kulombowskiego protonów. Taki przebieg krzywej $B/A$ wyjaśnia egzoenergetyczność syntezy jąder lekkich i rozszczepienia jąder ciężkich.
+
+\textbf{3. Spin, parzystość, izospin i momenty elektromagnetyczne.} Całkowity moment pędu (spin) jądra $\vc{I} = \sum_{i=1}^{A}(\vc{l}_i + \vc{s}_i)$ jest całkowity dla parzystych $A$ (jądra są bozonami) i połówkowy dla nieparzystych $A$ (fermiony); wszystkie jądra parzysto-parzyste mają w stanie podstawowym $I^\pi = 0^+$. Parzystość $\pi = \pm 1$ jest dobrą liczbą kwantową z uwagi na niezmienniczość oddziaływań silnych przy inwersji przestrzennej. Z niezależności ładunkowej sił jądrowych wynika formalizm \textbf{izospinu} ($t = 1/2$: proton i neutron są dwoma stanami tego samego nukleonu).
+
+Magnetyczny moment dipolowy jądra wyraża się w magnetonach jądrowych $\mu_N = \frac{e\hbar}{2m_p} \approx 5{,}051 \times 10^{-27}\,\mathrm{J/T}$:
+\begin{equation*}
+  \mu = g_I \, \mu_N \, I.
+\end{equation*}
+Anomalne wartości czynników żyromagnetycznych swobodnych nukleonów ($g_p \approx 5{,}586$, $g_n \approx -3{,}826$) świadczą o ich złożonej strukturze wewnętrznej (kwarkowo-gluonowej). Elektryczny moment kwadrupolowy
+\begin{equation*}
+  Q = \frac{1}{e} \int \rho(\vc{r}) (3z^2 - r^2) \dd^3 r
+\end{equation*}
+mierzy deformację rozkładu ładunku ($Q > 0$ dla jądra wydłużonego, $Q < 0$ dla spłaszczonego; $Q = 0$ dla $I = 0$ lub $1/2$). Elektryczny moment dipolowy jądra znika z uwagi na zachowanie parzystości $P$ i symetrię odwrócenia czasu $T$.
+
+\textbf{4. Własności sił jądrowych.} Oddziaływanie nukleon--nukleon (resztkowe oddziaływanie silne opisywane wymianą mezonów, w najprostszym przybliżeniu potencjałem Yukawy $V(r) \propto -\frac{1}{r}\ee^{-r/r_\pi}$ z $r_\pi = \hbar/(m_\pi c) \approx 1{,}4\,\mathrm{fm}$) charakteryzuje się: krótkim zasięgiem ($\sim 1$--$2\,\mathrm{fm}$), odpychającym rdzeniem na odległościach $r < 0{,}5\,\mathrm{fm}$, własnością \textbf{wysycenia} (stąd stała gęstość $\rho_0$ i $B/A \approx \const$), niezależnością od ładunku elektrycznego (symetria izospinowa), a także silną zależnością od wzajemnej orientacji spinów (składowa spinowa, tensorowa oraz sprzężenie spin--orbita).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item \textbf{Wzór Rutherforda}: $\dv{\sigma}{\Omega} = \left(\frac{Z_1 Z_2 e^2}{16\pi\varepsilon_0 E_k}\right)^2 \sin^{-4}(\theta/2)$ -- rozpraszanie wielkokątowe cząstek $\alpha$ dowiodło istnienia małego, masywnego jądra.
+  \item \textbf{Promień i gęstość}: $R = r_0 A^{1/3}$ ($r_0 \approx 1{,}2\,\mathrm{fm}$), rozkład Woodsa--Saxona $\rho(r) = \rho_0[1 + \ee^{(r-R)/a}]^{-1}$, stała gęstość $\rho_0 \approx 0{,}17\,\mathrm{fm}^{-3}$.
+  \item \textbf{Energia wiązania}: $B(Z,N) = [Z m_p + N m_n - M(Z,N)]c^2$; maksimum $B/A \approx 8{,}79\,\mathrm{MeV}$ przy $A \approx 56$--$62$.
+  \item \textbf{Siły jądrowe}: krótkozasięgowe, bardzo silne, wysycone, niezależne od ładunku, z odpychającym rdzeniem oraz składową spinową, tensorową i spin--orbita.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 34
+% ----------------------------------------------------------------------------
+\topic{Modele jądra atomowego -- kroplowy, powłokowy.}
+
+\subsection*{Potrzeba stosowania modeli jądrowych}
+
+Jądro atomowe jest układem wielociałowym ($A$ od kilku do kilkuset nukleonów), w którym oddziaływanie silne ma skomplikowaną postać i nie pozwala na stosowanie rachunku zaburzeń. W konsekwencji opis własności jądrowych opiera się na komplementarnych modelach fenomenologicznych: makroskopowym \textbf{modelu kroplowym} (opisującym globalne własności energii wiązania i ruchy kolektywne) oraz mikroskopowym \textbf{modelu powłokowym} (wyjaśniającym strukturę poziomów kwantowych, liczby magiczne i spiny jąder).
+
+\subsection*{Model kroplowy i wzór Weizs\"ackera}
+
+Model kroplowy (Gamow, Bohr, Weizs\"acker, 1935) wykorzystuje analogię między jądrem atomowym a naładowaną kroplą nieściśliwej cieczy. Podstawą tej analogii są dwie własności doświadczalne wynikające z wysycenia sił jądrowych: stała gęstość materii jądrowej ($V \propto A$) oraz niemal stała energia wiązania przypadająca na nukleon ($B/A \approx 8\,\mathrm{MeV}$), odpowiadająca stałemu ciepłu parowania cieczy.
+
+Na tej podstawie konstruuje się półempiryczny \textbf{wzór Bethego--Weizs\"ackera} na całkowitą energię wiązania jądra:
+\begin{equation*}
+  B(Z, A) = a_V A - a_S A^{2/3} - a_C \frac{Z(Z-1)}{A^{1/3}} - a_A \frac{(A - 2Z)^2}{A} + \delta(A, Z).
+\end{equation*}
+Poszczególne składniki mają jasną interpretację fizyczną (wraz z typowymi dopasowanymi parametrami):
+\begin{enumerate}
+  \item \textbf{Człon objętościowy} $+a_V A$ ($a_V \approx 15{,}6\,\mathrm{MeV}$): energia wiązania sił krótkiego zasięgu; każdy nukleon oddziałuje tylko ze stałą liczbą najbliższych sąsiadów.
+  \item \textbf{Człon powierzchniowy} $-a_S A^{2/3}$ ($a_S \approx 17{,}2\,\mathrm{MeV}$): poprawka dla nukleonów leżących na powierzchni o polu $S \propto R^2 \propto A^{2/3}$, mających mniej sąsiadów (analogia napięcia powierzchniowego).
+  \item \textbf{Człon kulombowski} $-a_C \frac{Z(Z-1)}{A^{1/3}}$ ($a_C \approx 0{,}71\,\mathrm{MeV}$): energia elektrostatycznego odpychania $Z$ protonów rozłożonych jednorodnie w kuli o promieniu $R = r_0 A^{1/3}$, czyli $E_C = \frac{3}{5}\frac{Z(Z-1)e^2}{4\pi\varepsilon_0 R}$.
+  \item \textbf{Człon asymetrii} $-a_A \frac{(N - Z)^2}{A}$ ($a_A \approx 23{,}3\,\mathrm{MeV}$): efekt czysto kwantowy wynikający z zakazu Pauliego (model gazu Fermiego). Przy ustalonym $A$ najniższą całkowitą energię kinetyczną uzyskuje się dla $N = Z$; nadmiar neutronów wymusza obsadzanie wyższych stanów energetycznych.
+  \item \textbf{Człon parowania} $\delta(A, Z)$: odzwierciedla zwiększoną stabilność par jednakowych nukleonów sprzężonych do spinu $0$:
+  \begin{equation*}
+    \delta(A, Z) = \begin{cases}
+      +a_P A^{-1/2} & \text{dla jąder parzysto-parzystych } (Z\text{ parz.},\, N\text{ parz.}), \\
+      0 & \text{dla nieparzystych } A, \\
+      -a_P A^{-1/2} & \text{dla jąder nieparzysto-nieparzystych } (Z\text{ niep.},\, N\text{ niep.}),
+    \end{cases}
+  \end{equation*}
+  gdzie $a_P \approx 11{,}2\,\mathrm{MeV}$ (stosuje się także parametryzację $A^{-3/4}$).
+\end{enumerate}
+
+Model kroplowy trafnie odtwarza średni przebieg $B/A$ w funkcji $A$, opisuje parabole masowe dla łańcuchów izobarycznych (jedną dla nieparzystych $A$ oraz dwie przesunięte o $2\abs{\delta}$ dla parzystych $A$), wyjaśnia mechanizm rozszczepienia jąder oraz pozwala wyznaczyć \textbf{linię stabilności $\beta$} z warunku minimum masy $\left(\pdv{M(Z,A)}{Z}\right)_A = 0$:
+\begin{equation*}
+  Z_{\text{opt}}(A) \approx \frac{A}{2 + \dfrac{a_C}{2a_A} A^{2/3}} \approx \frac{A}{2 + 0{,}015\,A^{2/3}}.
+\end{equation*}
+Dla lekkich jąder $Z_{\text{opt}} \approx A/2$ ($N \approx Z$), natomiast dla ciężkich odpychanie kulombowskie faworyzuje nadmiar neutronów ($N/Z \approx 1{,}54$ dla ${}^{208}\mathrm{Pb}$).
+
+Model kroplowy nie potrafi jednak wyjaśnić skokowych odstępstw energii wiązania od gładkiej krzywej Weizs\"ackera, wyjątkowo dużych energii separacji nukleonów, małych przekrojów czynnych na wychwyt neutronów ani zerowych momentów kwadrupolowych występujących dla tzw.\ \textbf{liczb magicznych}:
+\begin{equation*}
+  Z \text{ lub } N \in \{2,\; 8,\; 20,\; 28,\; 50,\; 82,\; 126\}.
+\end{equation*}
+
+\subsection*{Model powłokowy i sprzężenie spin--orbita}
+
+Istnienie liczb magicznych oraz analogia do powłok elektronowych w atomach doprowadziły Marię Goeppert-Mayer i J.\ Hansa D.\ Jensena (1949) do sformułowania \textbf{jądrowego modelu powłokowego}. Zakłada on, że każdy nukleon porusza się niemal niezależnie w uśrednionym potencjale centralnym $V(r)$ wytwarzanym przez pozostałe $A-1$ nukleonów. Pozorny paradoks dużej drogi swobodnej nukleonów w gęstej materii jądrowej rozwiązuje zakaz Pauliego: zderzenia między nukleonami poniżej powierzchni Fermiego są zablokowane, ponieważ wszystkie niższe stany kwantowe są już obsadzone.
+
+Sam potencjał centralny -- czy to izotropowy oscylator harmoniczny, czy realistyczny potencjał Woodsa--Saxona $V_{\text{WS}}(r) = -V_0 \left[1 + \exp\!\left(\frac{r-R}{a}\right)\right]^{-1}$ ($V_0 \approx 50\,\mathrm{MeV}$) -- poprawnie odtwarza jedynie pierwsze trzy liczby magiczne ($2, 8, 20$). Przełomem było wprowadzenie do hamiltonianu jednocząstkowego silnego, przyciągającego \textbf{sprzężenia spin--orbita}:
+\begin{equation*}
+  \hat{H} = -\frac{\hbar^2}{2m}\lapl + V_{\text{WS}}(r) - f(r)\,\vc{l}\cdot\vc{s}, \qquad f(r) > 0 \quad \left(\text{np.\ } f(r) \propto \frac{1}{r}\dv{V_{\text{WS}}}{r}\right).
+\end{equation*}
+Znak sprzężenia jest przeciwny niż w atomie. Ponieważ $\vc{l}\cdot\vc{s} = \frac{1}{2}(\vc{j}^2 - \vc{l}^2 - \vc{s}^2)$, dla stanów o ustalonym $l$ i całkowitym momencie pędu $j = l \pm 1/2$ wartości własne operatora $\vc{l}\cdot\vc{s}$ wynoszą:
+\begin{equation*}
+  \avg{\vc{l}\cdot\vc{s}} = \begin{cases}
+    +\dfrac{1}{2}\hbar^2 l & \text{dla } j = l + \dfrac{1}{2}, \\[6pt]
+    -\dfrac{1}{2}\hbar^2 (l + 1) & \text{dla } j = l - \dfrac{1}{2}.
+  \end{cases}
+\end{equation*}
+Zatem poziom $j = l + 1/2$ zostaje obniżony (silniej związany), a poziom $j = l - 1/2$ podniesiony, przy czym rozszczepienie energetyczne rośnie proporcjonalnie do $(2l + 1)$:
+\begin{equation*}
+  \Delta E_{ls} = E_{j=l-1/2} - E_{j=l+1/2} = \frac{1}{2}\hbar^2 (2l + 1)\avg{f(r)}.
+\end{equation*}
+Dla dużych wartości $l$ (począwszy od $1f_{7/2}$, a dalej $1g_{9/2}$, $1h_{11/2}$, $1i_{13/2}$) rozszczepienie jest porównywalne z odstępem między głównymi powłokami oscylatora. W rezultacie podpoziom o najwyższym $j = l + 1/2$ (z krotnością degeneracji $2j + 1$) ,,spada'' do niższej powłoki, generując dokładnie wszystkie obserwowane liczby magiczne:
+\begin{itemize}
+  \item $1s_{1/2}$: $2 \implies \mathbf{2}$; \quad $1p_{3/2},\, 1p_{1/2}$: $+6 \implies \mathbf{8}$; \quad $1d_{5/2},\, 2s_{1/2},\, 1d_{3/2}$: $+12 \implies \mathbf{20}$;
+  \item $1f_{7/2}$: $+8 \implies \mathbf{28}$; \quad $2p_{3/2},\, 1f_{5/2},\, 2p_{1/2},\, 1g_{9/2}$: $+22 \implies \mathbf{50}$;
+  \item $1g_{7/2},\, 2d_{5/2},\, 2d_{3/2},\, 3s_{1/2},\, 1h_{11/2}$: $+32 \implies \mathbf{82}$; \quad $1h_{9/2},\, 2f_{7/2},\, 2f_{5/2},\, 3p_{3/2},\, 3p_{1/2},\, 1i_{13/2}$: $+44 \implies \mathbf{126}$.
+\end{itemize}
+
+\textbf{Przewidywania i granice stosowalności.} Model powłokowy (z uwzględnieniem siły parowania) wyjaśnia wyjątkową stabilność i sferyczność jąder podwójnie magicznych (${}^{4}\mathrm{He}, {}^{16}\mathrm{O}, {}^{40}\mathrm{Ca}, {}^{208}\mathrm{Pb}$), przewiduje spin i parzystość stanów podstawowych jąder o nieparzystym $A$ na podstawie ostatniego niesparowanego nukleonu ($I = j$, $\pi = (-1)^l$), tłumaczy istnienie wysp izomerii jądrowej (sąsiedztwo stanów o dużej różnicy $j$, np.\ $1g_{9/2}$ i $2p_{1/2}$) oraz przybliżone wartości momentów magnetycznych (linie Schmidta). Dla jąder z niecałkowicie zapełnionymi powłokami (silnie zdeformowanych, wykazujących duże momenty kwadrupolowe i widma rotacyjne) model sferyczny uogólnia się do modelu kolektywno-powłokowego (Bohra--Mottelsona i Nilssona).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item \textbf{Wzór Weizs\"ackera}: $B(Z,A) = a_V A - a_S A^{2/3} - a_C \frac{Z(Z-1)}{A^{1/3}} - a_A \frac{(A-2Z)^2}{A} + \delta(A,Z)$; określa ścieżkę stabilności $\beta$: $Z_{\text{opt}} \approx A/(2 + 0{,}015 A^{2/3})$.
+  \item \textbf{Model powłokowy}: potencjał centralny Woodsa--Saxona + przyciągające sprzężenie spin--orbita $-f(r)\,\vc{l}\cdot\vc{s}$ obniża stany $j = l + 1/2$ o rozszczepieniu $\Delta E_{ls} \propto (2l+1)$.
+  \item \textbf{Liczby magiczne}: $2, 8, 20, 28, 50, 82, 126$; w jądrach o nieparzystym $A$ stan podstawowy wyznacza ostatni niesparowany nukleon: $I = j$, $\pi = (-1)^l$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 35
+% ----------------------------------------------------------------------------
+\topic{Spontaniczne przemiany jądrowe -- rodzaje, teoria.}
+
+\subsection*{Prawo rozpadu promieniotwórczego}
+
+Spontaniczny rozpad jądra nietrwałego jest procesem kwantowym i stochastycznym, pozbawionym ,,pamięci'': prawdopodobieństwo rozpadu danego jądra w przedziale czasu $\dd t$ wynosi $\lambda \dd t$, gdzie stała rozpadu $\lambda$ jest charakterystyczna dla izotopu i niezależna od czynników zewnętrznych (poza niewielkim wpływem gęstości elektronowej na wychwyt elektronu). Dla dużej próbki $N(t)$ jąder prowadzi to do \textbf{prawa rozpadu promieniotwórczego}:
+\begin{equation*}
+  \dv{N}{t} = -\lambda N(t) \implies N(t) = N_0 \ee^{-\lambda t}, \qquad A(t) = -\dv{N}{t} = \lambda N(t) = A_0 \ee^{-\lambda t},
+\end{equation*}
+gdzie $A(t)$ jest aktywnością próbki (mierzoną w bekerelach: $1\,\mathrm{Bq} = 1\,\mathrm{s}^{-1}$). Podstawowe skale czasowe to czas połowicznego zaniku $T_{1/2}$ oraz średni czas życia $\tau$:
+\begin{equation*}
+  T_{1/2} = \frac{\ln 2}{\lambda}, \qquad \tau = \frac{1}{\lambda} = \frac{T_{1/2}}{\ln 2}.
+\end{equation*}
+Jeżeli jądro może rozpadać się wieloma niezależnymi kanałami, ich stałe rozpadu dodają się ($\lambda = \sum_i \lambda_i$). W przypadku szeregów promieniotwórczych ($1 \to 2 \to 3 \to \dots$) ewolucję liczebności opisują równania Batemana ($\dv{N_2}{t} = \lambda_1 N_1 - \lambda_2 N_2$); gdy jądro macierzyste żyje znacznie dłużej niż potomne ($\lambda_1 \ll \lambda_2$), po czasie $t \gg T_{1/2}^{(2)}$ ustala się równowaga wiekowa ($A_2 \approx A_1$).
+
+\subsection*{Rodzaje spontanicznych przemian jądrowych}
+
+Przemiana spontaniczna może zajść wyłącznie wtedy, gdy energia rozpadu (ciepło reakcji) $Q = (M_{\text{pocz}} - M_{\text{końc}})c^2 > 0$. Główne rodzaje przemian to:
+\begin{itemize}
+  \item \textbf{Rozpad $\alpha$}: ${}^{A}_{Z}\mathrm{X} \to {}^{A-4}_{Z-2}\mathrm{Y} + {}^{4}_{2}\mathrm{He}$, z $Q_\alpha = [M(X) - M(Y) - M({}^{4}\mathrm{He})]c^2 > 0$. Z zachowania pędu wynika dyskretna energia kinetyczna cząstki $\alpha$: $E_\alpha = \frac{A-4}{A}Q_\alpha$ (typowo $4$--$9\,\mathrm{MeV}$). Występuje głównie w ciężkich jądrach ($A > 200$).
+  \item \textbf{Rozpady $\beta$ (oddziaływanie słabe, $\Delta A = 0$)}:
+  \begin{align*}
+    \beta^-:\quad & {}^{A}_{Z}\mathrm{X} \to {}^{A}_{Z+1}\mathrm{Y} + e^- + \bar{\nu}_e, && Q_{\beta^-} = [M_{\text{at}}(X) - M_{\text{at}}(Y)]c^2 > 0, \\
+    \beta^+:\quad & {}^{A}_{Z}\mathrm{X} \to {}^{A}_{Z-1}\mathrm{Y} + e^+ + \nu_e, && Q_{\beta^+} = [M_{\text{at}}(X) - M_{\text{at}}(Y) - 2m_e]c^2 > 0, \\
+    \text{EC}:\quad & {}^{A}_{Z}\mathrm{X} + e^- \to {}^{A}_{Z-1}\mathrm{Y} + \nu_e, && Q_{\text{EC}} = [M_{\text{at}}(X) - M_{\text{at}}(Y)]c^2 - E_B > 0.
+  \end{align*}
+  Rozpad $\beta^+$ wymaga przekroczenia progu masowego $2m_e c^2 = 1{,}022\,\mathrm{MeV}$, podczas gdy wychwyt elektronu (EC) zachodzi dla dowolnej dodatniej różnicy mas atomowych większej od energii wiązania wychwytywanego elektronu $E_B$ i emituje monoenergetyczne neutrino (z wtórną emisją promieniowania X lub elektronów Augera).
+  \item \textbf{Przemiana $\gamma$ i konwersja wewnętrzna}: deekscytacja jądra bez zmiany $Z$ i $A$ (${}^{A}_{Z}\mathrm{X}^* \to {}^{A}_{Z}\mathrm{X} + \gamma$).
+  \item \textbf{Rozszczepienie spontaniczne (SF)} (konkurujące z rozpadem $\alpha$ dla najcięższych aktynowców, np.\ ${}^{252}\mathrm{Cf}$) oraz rzadkie przemiany z emisją protonu, neutronu lub cięższych klasterów (np.\ ${}^{14}\mathrm{C}$).
+\end{itemize}
+
+\subsection*{Teoria rozpadu $\alpha$ (tunelowanie Gamowa)}
+
+Cząstka $\alpha$ uformowana wewnątrz jądra ma energię $Q_\alpha \approx 4$--$9\,\mathrm{MeV}$, podczas gdy wysokość bariery kulombowskiej na brzegu jądra potomnego o promieniu $R$ wynosi $V_B = \frac{2 Z_Y e^2}{4\pi\varepsilon_0 R} \approx 25$--$30\,\mathrm{MeV}$. Klasycznie ucieczka cząstki $\alpha$ jest zabroniona; w 1928 r.\ George Gamow (oraz niezależnie Gurney i Condon) wyjaśnił ten proces jako \textbf{kwantowe zjawisko tunelowe}.
+
+Stałą rozpadu zapisuje się jako iloczyn częstości uderzeń cząstki o ścianę studni potencjału $f \approx v_\alpha / (2R)$ oraz współczynnika transmisji przez barierę w przybliżeniu WKB:
+\begin{equation*}
+  \lambda = f \, T \approx \frac{v_\alpha}{2R} \exp(-2G), \qquad G = \frac{1}{\hbar}\int_{R}^{b} \sqrt{2\mu \left(\frac{2 Z_Y e^2}{4\pi\varepsilon_0 r} - Q_\alpha\right)} \dd r,
+\end{equation*}
+gdzie $\mu$ jest masą zredukowaną układu $\alpha + Y$, a $b = \frac{2 Z_Y e^2}{4\pi\varepsilon_0 Q_\alpha}$ zewnętrznym punktem zwrotnym. Dla grubych barier ($b \gg R$) obliczenie całki prowadzi do czynnika Gamowa:
+\begin{equation*}
+  2G \approx \frac{2\pi Z_Y Z_\alpha e^2}{4\pi\varepsilon_0 \hbar v_\alpha} - \frac{4}{\hbar}\sqrt{\frac{2\mu Z_Y Z_\alpha e^2 R}{4\pi\varepsilon_0}} = \frac{c_1 Z_Y}{\sqrt{Q_\alpha}} - c_2 \sqrt{Z_Y R}.
+\end{equation*}
+Wynika stąd empiryczne \textbf{prawo Geigera--Nuttalla}:
+\begin{equation*}
+  \ln \lambda \approx -\frac{c_1 Z_Y}{\sqrt{Q_\alpha}} + \text{const}(Z_Y, R),
+\end{equation*}
+które tłumaczy gigantyczną rozpiętość czasów połowicznego zaniku (ponad 24 rzędy wielkości, od mikrosekund do $10^{10}$ lat) przy zaledwie dwukrotnej zmianie energii $Q_\alpha$.
+
+\subsection*{Teoria rozpadu $\beta$ (teoria Fermiego)}
+
+W przeciwieństwie do dyskretnych linii rozpadu $\alpha$, widmo energii elektronów (i pozytonów) w rozpadzie $\beta$ jest ciągłe od $0$ do energii granicznej $E_{\max} \approx Q_\beta$. Aby uratować zasady zachowania energii, pędu i momentu pędu, Wolfgang Pauli (1930) postulował istnienie lekkiej, elektrycznie obojętnej cząstki o spinie $1/2$ -- neutrina (antyneutrina), dzielącego energię z elektronem w rozpadzie trójciałowym.
+
+Enrico Fermi (1934) sformułował teorię rozpadu $\beta$ jako punktowego oddziaływania słabego czterech fermionów ze stałą sprzężenia $G_F \approx 1{,}166 \times 10^{-5}\,\mathrm{GeV}^{-2}$. Zastosowanie złotej reguły Fermiego $\dd\lambda = \frac{2\pi}{\hbar}\abs{M_{fi}}^2 \rho(E_e)$ wraz z gęstością stanów końcowych pary $e\nu$ (w granicy $m_\nu = 0$) daje rozkład pędów emitowanych elektronów:
+\begin{equation*}
+  N(p_e)\dd p_e = \frac{G_F^2 \abs{\mathcal{M}_{fi}}^2}{2\pi^3 \hbar^7 c^3} \, F(Z_Y, p_e) \, p_e^2 (E_{\max} - E_e)^2 \dd p_e,
+\end{equation*}
+gdzie $\mathcal{M}_{fi}$ jest jądrowym elementem macierzowym, a funkcja Fermiego $F(Z_Y, p_e)$ uwzględnia kulombowskie przyciąganie ($e^-$) lub odpychanie ($e^+$) przez jądro potomne. Wykres Kuriego, czyli zależność $\sqrt{N(p_e)/[p_e^2 F(Z_Y, p_e)]}$ od $E_e$, jest dla przejść dozwolonych linią prostą przecinającą oś w punkcie $E_{\max}$ (precyzyjny pomiar kształtu końca widma trytu, np.\ w eksperymencie KATRIN, nakłada górne ograniczenie na masę neutrina).
+
+W przejściach dozwolonych ($\Delta\pi = \text{brak}$, orbitalny moment pędu układu $e\nu$ wynosi $L=0$) wyróżnia się:
+\begin{itemize}
+  \item \textbf{przejścia Fermiego} (spiny $e\nu$ antyrównoległe, $S = 0$): $\Delta I = 0$;
+  \item \textbf{przejścia Gamowa--Tellera} (spiny $e\nu$ równoległe, $S = 1$): $\Delta I = 0, \pm 1$ (z wykluczeniem $0 \to 0$).
+\end{itemize}
+Współcześnie teoria elektrosłaba opisuje rozpad $\beta^-$ na poziomie fundamentalnym jako przemianę kwarku $d \to u + W^- \to u + e^- + \bar{\nu}_e$ za pośrednictwem ciężkiego bozonu $W^\pm$, przy czym struktura sprzężenia $V - A$ prowadzi do maksymalnego łamania symetrii parzystości $P$ (potwierdzonego w doświadczeniu C.S.\ Wu w 1957 r.\ na spolaryzowanych jądrach ${}^{60}\mathrm{Co}$).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item \textbf{Prawo rozpadu}: $N(t) = N_0 \ee^{-\lambda t}$, $A(t) = \lambda N(t)$, $T_{1/2} = \frac{\ln 2}{\lambda}$, $\tau = \frac{1}{\lambda}$.
+  \item \textbf{Rozpad $\alpha$ (Gamow)}: tunelowanie przez barierę kulombowską, $\lambda \propto \ee^{-2G}$, skąd prawo Geigera--Nuttalla $\ln\lambda \approx -c_1 Z_Y Q_\alpha^{-1/2} + \const$.
+  \item \textbf{Rozpad $\beta$ (Fermi)}: ciągłe widmo trójciałowe $N(p_e) \propto F(Z_Y, p_e)\, p_e^2 (E_{\max} - E_e)^2$; przejścia dozwolone ($\Delta\pi = \text{brak}$): Fermiego ($\Delta I = 0$) i Gamowa--Tellera ($\Delta I = 0, \pm 1$, bez $0 \to 0$); oddziaływanie słabe łamie parzystość $P$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 36
+% ----------------------------------------------------------------------------
+\topic{Oddziaływanie promieniowania jądrowego z materią.}
+
+\subsection*{Ciężkie cząstki naładowane ($\alpha$, protony, jony)}
+
+Ciężkie cząstki naładowane (o masie $M \gg m_e$) tracą energię w materii niemal wyłącznie w wyniku licznych nieelastycznych zderzeń kulombowskich z elektronami atomów ośrodka, powodując ich jonizację i wzbudzenie. Ponieważ w pojedynczym zderzeniu z lekkim elektronem ciężka cząstka traci bardzo mały ułamek energii i praktycznie nie zmienia kierunku ruchu, tory cząstek $\alpha$ czy protonów są niemal prostoliniowe, a same cząstki mają dobrze określony, skończony \textbf{zasięg} $R$.
+
+Średnią stratę energii na jednostkę długości drogi (liniową zdolność hamowania) opisuje relatywistyczny \textbf{wzór Bethego--Blocha}:
+\begin{equation*}
+  -\dv{E}{x} = \frac{4\pi n_e z^2 e^4}{(4\pi\varepsilon_0)^2 m_e v^2} \left[\ln\!\left(\frac{2 m_e v^2}{I}\right) - \ln(1 - \beta^2) - \beta^2\right],
+\end{equation*}
+gdzie $ze$ i $v = \beta c$ oznaczają ładunek i prędkość cząstki, $n_e = \frac{Z \rho N_A}{A}$ jest koncentracją elektronów w ośrodku, a $I \approx 10\,\mathrm{eV}\cdot Z$ średnim potencjałem jonizacji atomów ośrodka. W obszarze nierelatywistycznym dominuje czynnik $z^2 / v^2$: gdy cząstka zwalnia, jonizacja gwałtownie rośnie, osiągając ostre maksimum tuż przed całkowitym zatrzymaniem, zwane \textbf{pikiem Bragga} (właściwość ta jest podstawą precyzyjnej radioterapii protonowej i jonowej nowotworów). Zasięg wyznacza całka $R = \int_0^{E_0} (-\dd E/\dd x)^{-1}\dd E$. Dla cząstek $\alpha$ o energii $5\,\mathrm{MeV}$ zasięg wynosi ok.\ $3{,}5\,\mathrm{cm}$ w powietrzu i ok.\ $40\,\mu\mathrm{m}$ w tkance (zatrzymuje je kartka papieru).
+
+\subsection*{Lekkie cząstki naładowane (elektrony i pozytony)}
+
+Elektrony i pozytony ($\beta^\pm$) oddziałują z elektronami o takiej samej masie $m_e$, przez co mogą w pojedynczym zderzeniu przekazać do połowy swojej energii i ulegają silnemu wielokrotnemu rozpraszaniu na jądrach. Ich tory w materii są kręte (zygzakowate), a zasięg ma charakter znacznie bardziej rozmyty niż dla cząstek $\alpha$. Dodatkowo, ze względu na małą masę, przyspieszenie w polu jąder jest duże i istotne stają się \textbf{straty radiacyjne} (promieniowanie hamowania):
+\begin{equation*}
+  \left(-\dv{E}{x}\right)_{\text{całk}} = \left(-\dv{E}{x}\right)_{\text{jon}} + \left(-\dv{E}{x}\right)_{\text{rad}}, \qquad \frac{(-\dd E/\dd x)_{\text{rad}}}{(-\dd E/\dd x)_{\text{jon}}} \approx \frac{E \, Z}{800\,\mathrm{MeV}}.
+\end{equation*}
+Powyżej \textbf{energii krytycznej} $E_c \approx 800\,\mathrm{MeV}/Z$ dominują straty radiacyjne, a średnia energia elektronu maleje wykładniczo: $E(x) = E_0 \ee^{-x/X_0}$, gdzie $X_0$ jest długością radiacyjną ośrodka.
+
+Dla cząstek naładowanych poruszających się w dielektryku o współczynniku załamania $n$ z prędkością $v > c/n$ pojawia się spójna emisja \textbf{promieniowania Czerenkowa} pod kątem stożka $\cos\theta_C = \frac{1}{\beta n}$. Pozytony po wyhamowaniu (termalizacji) ulegają ponadto anihilacji z elektronami ośrodka ($e^+ + e^- \to 2\gamma$), dając dwa przeciwnie skierowane kwanty o energii $511\,\mathrm{keV}$ (wykorzystywane w pozytonowej tomografii emisyjnej, PET).
+
+\subsection*{Promieniowanie elektromagnetyczne (kwanty $\gamma$ i X)}
+
+Fotony są elektrycznie obojętne, więc nie tracą energii w sposób ciągły i nie mają skończonego zasięgu. Wąska, monoenergetyczna wiązka kwantów $\gamma$ ulega w jednorodnym absorberze wykładniczemu osłabieniu zgodnie z \textbf{prawem Lamberta--Beera}:
+\begin{equation*}
+  I(x) = I_0 \ee^{-\mu x}, \qquad \mu = \mu_{\text{foto}} + \mu_{\text{C}} + \mu_{\text{par}} = n_{\text{at}}\left(\sigma_{\text{foto}} + \sigma_{\text{C}} + \sigma_{\text{par}}\right),
+\end{equation*}
+gdzie $\mu$ jest liniowym współczynnikiem osłabienia (odpowiada mu warstwa połówkowa $x_{1/2} = \frac{\ln 2}{\mu}$ i masowy współczynnik $\mu/\rho$). Na osłabienie składają się trzy główne mechanizmy:
+\begin{enumerate}
+  \item \textbf{Efekt fotoelektryczny} (dominuje przy niskich energiach $E_\gamma \lesssim 0{,}1$--$0{,}5\,\mathrm{MeV}$ i dużych $Z$): całkowite pochłonięcie fotonu przez elektron związany (niemożliwe dla swobodnego elektronu z powodu zachowania czteropędu), który zyskuje energię $E_e = E_\gamma - E_B$. Przekrój czynny rośnie gwałtownie z $Z$ i silnie maleje z energią:
+  \begin{equation*}
+    \sigma_{\text{foto}} \propto \frac{Z^{4\text{--}5}}{E_\gamma^{3{,}5}},
+  \end{equation*}
+  z charakterystycznymi skokami przy krawędziach absorpcji $K, L$.
+  \item \textbf{Rozpraszanie Comptona} (dominuje dla energii pośrednich $E_\gamma \sim 0{,}5$--$5\,\mathrm{MeV}$): nieelastyczne rozpraszanie fotonu na słabo związanym elektronie atomowym. Zmiana długości fali i energia rozproszonego fotonu wynoszą:
+  \begin{equation*}
+    \Delta\lambda = \lambda' - \lambda = \frac{h}{m_e c}(1 - \cos\theta), \qquad E_\gamma' = \frac{E_\gamma}{1 + \dfrac{E_\gamma}{m_e c^2}(1 - \cos\theta)}.
+  \end{equation*}
+  Elektron odrzutu tworzy w detektorze ciągłe widmo aż do krawędzi Comptona ($\theta = 180^\circ$). Przekrój czynny (opisany wzorem Kleina--Nishiny) jest proporcjonalny do liczby elektronów w atomie: $\sigma_{\text{C}} \propto Z$.
+  \item \textbf{Tworzenie par elektron--pozyton} (proces progowy dla $E_\gamma \ge 2m_e c^2 = 1{,}022\,\mathrm{MeV}$, dominuje przy wysokich energiach $E_\gamma \gtrsim 5$--$10\,\mathrm{MeV}$): zamiana fotonu w parę $e^- e^+$ w polu kulombowskim jądra atomowego (przejmującego pęd odrzutu). Przekrój czynny rośnie logarytmicznie z energią i kwadratowo z liczbą atomową: $\sigma_{\text{par}} \propto Z^2 \ln(E_\gamma / m_e c^2)$.
+\end{enumerate}
+
+\subsection*{Oddziaływanie neutronów z materią}
+
+Neutrony nie mają ładunku elektrycznego i oddziałują z materią wyłącznie poprzez krótkozasięgowe siły jądrowe (wiązka podlega osłabieniu wykładniczemu $I(x) = I_0 \ee^{-\Sigma x}$, gdzie $\Sigma = n_{\text{at}}\sigma_{\text{tot}}$ jest makroskopowym przekrojem czynnym). Główne procesy to:
+\begin{itemize}
+  \item \textbf{Rozpraszanie sprężyste $(n, n)$}: główny mechanizm spowalniania (moderacji) neutronów prędkich. W zderzeniu centralnym z jądrem o liczbie masowej $A$ maksymalny ułamek utraconej energii wynosi $\Delta E_{\max} / E_0 = \frac{4A}{(A+1)^2}$, stąd najefektywniejszymi moderatorami są materiały bogate w wodór ($A = 1$, możliwa utrata $100\%$ energii w jednym zderzeniu).
+  \item \textbf{Rozpraszanie niesprężyste $(n, n'\gamma)$}: powyżej progu wzbudzenia pierwszego poziomu jądra tarczy.
+  \item \textbf{Wychwyt radiacyjny $(n, \gamma)$} i \textbf{reakcje jądrowe} $(n, p)$, $(n, \alpha)$, $(n, f)$: dla powolnych neutronów przekrój czynny rośnie odwrotnie proporcjonalnie do prędkości ($\sigma \propto 1/v$, prawo $1/v$), natomiast w zakresie epitermicznym występują ostre maksima rezonansowe.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l X l l}
+\toprule
+\textbf{Rodzaj} & \textbf{Główne mechanizmy oddziaływania} & \textbf{Zasięg / osłabienie} & \textbf{Typowa osłona} \\
+\midrule
+$\alpha$, $p$, jony & Jonizacja i wzbudzenie (Bethe--Bloch, pik Bragga) & Ściśle określony, krótki & Papier, skóra \\
+$\beta^-, \beta^+$ & Jonizacja, rozpraszanie wielokrotne, \textit{Bremsstrahlung} (+ anihilacja $e^+$) & Rozmyty, średni & Aluminium, pleksi (niskie $Z$) \\
+$\gamma$, X & Efekt fotoelektryczny, Comptona, tworzenie par & Wykładnicze $\ee^{-\mu x}$ & Ołów, wolfram, beton \\
+Neutrony ($n$) & Rozpraszanie sprężyste/niesprężyste, wychwyt $(n,\gamma)$, $(n,f)$ & Wykładnicze $\ee^{-\Sigma x}$ & Woda, parafina + bor/kadm \\
+\bottomrule
+\end{tabularx}
+\caption{Porównanie oddziaływania podstawowych rodzajów promieniowania jądrowego z materią.}
+\end{table}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item \textbf{Wzór Bethego--Blocha}: dla ciężkich cząstek naładowanych $-\dv{E}{x} \propto \frac{n_e z^2}{v^2}$ (nierelatywistycznie) $\implies$ prostoliniowy tor, skończony zasięg i ostry pik Bragga pod koniec toru.
+  \item \textbf{Elektrony}: obok jonizacji istotne straty radiacyjne (\textit{Bremsstrahlung}), $\frac{(\dd E/\dd x)_{\text{rad}}}{(\dd E/\dd x)_{\text{jon}}} \approx \frac{EZ}{800\,\mathrm{MeV}}$; osłony wykonuje się z materiałów o niskim $Z$, aby ograniczyć wtórne promieniowanie X.
+  \item \textbf{Kwanty $\gamma$}: wykładnicze osłabienie $I(x) = I_0 \ee^{-\mu x}$ przez efekt fotoelektryczny ($\propto Z^{4\text{--}5}/E_\gamma^{3{,}5}$), rozpraszanie Comptona ($\propto Z$) i tworzenie par ($E_\gamma \ge 1{,}022\,\mathrm{MeV}$, $\propto Z^2$).
+  \item \textbf{Neutrony}: oddziałują wyłącznie z jądrami; najefektywniejsze spowalnianie na lekkich jądrach ($\Delta E_{\max}/E_0 = \frac{4A}{(A+1)^2}$), silny wychwyt neutronów termicznych według prawa $1/v$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 37
+% ----------------------------------------------------------------------------
+\topic{Rozszczepienie jąder atomowych, energetyka jądrowa.}
+
+\subsection*{Mechanizm rozszczepienia jąder w modelu kroplowym}
+
+Rozszczepienie jądra atomowego (odkryte w 1938 r.\ przez O.\ Hahna i F.\ Strassmanna, zinterpretowane przez L.\ Meitner i O.\ Frischa w 1939 r.) polega na podziale ciężkiego jądra (spontanicznym lub wymuszonym, najczęściej przez absorpcję neutronu) na dwa średnio ciężkie fragmenty, zwykle o nierównych masach (dla ${}^{235}\mathrm{U}$ rozkład mas ma dwa wyraźne maksima wokół $A \approx 95$ i $A \approx 140$), kilka neutronów natychmiastowych oraz promieniowanie $\gamma$.
+
+Mechanizm zjawiska opisuje teoria Bohra--Wheelera oparta na modelu kroplowym. Przy małej kwadrupolowej deformacji kulistej kropli jądrowej (parametryzowanej przez $\varepsilon$) rośnie pole jej powierzchni (energia powierzchniowa wzrasta o $\Delta E_S \approx +\frac{2}{5}E_S^{(0)}\varepsilon^2$, stabilizując kształt kulisty), ale jednocześnie oddalają się od siebie ładunki dodatnie (energia kulombowska maleje o $\Delta E_C \approx -\frac{1}{5}E_C^{(0)}\varepsilon^2$, faworyzując podział). Całkowita zmiana energii potencjalnej wynosi:
+\begin{equation*}
+  \Delta E(\varepsilon) = \Delta E_S + \Delta E_C \approx \frac{1}{5}\varepsilon^2 \left(2 E_S^{(0)} - E_C^{(0)}\right).
+\end{equation*}
+Wprowadza się \textbf{parametr rozszczepialności} $x$:
+\begin{equation*}
+  x = \frac{E_C^{(0)}}{2 E_S^{(0)}} = \frac{a_C}{2 a_S}\frac{Z^2}{A} \approx \frac{1}{48}\frac{Z^2}{A}.
+\end{equation*}
+Gdy $x \ge 1$ ($Z^2/A \gtrsim 48$), bariera rozszczepienia znika i jądro jest natychmiast niestabilne. Dla ciężkich jąder takich jak uran ($Z^2/A \approx 36$, $x \approx 0{,}75$) istnieje bariera potencjału o wysokości $E_f \approx 5{,}5$--$6{,}5\,\mathrm{MeV}$. Rozszczepienie może zajść spontanicznie (przez tunelowanie kwantowe) lub po dostarczeniu energii wzbudzenia przekraczającej $E_f$.
+
+Kluczowa dla energetyki różnica między izotopami ${}^{235}\mathrm{U}$ i ${}^{238}\mathrm{U}$ wynika z energii parowania nukleonów:
+\begin{itemize}
+  \item Wychwyt powolnego (termicznego, $E_n \approx 0{,}025\,\mathrm{eV}$) neutronu przez ${}^{235}\mathrm{U}$ tworzy parzysto-parzyste jądro złożone ${}^{236}\mathrm{U}^*$, którego energia wzbudzenia (energia wiązania przyłączonego neutronu) wynosi $S_n \approx 6{,}5\,\mathrm{MeV} > E_f \approx 5{,}8\,\mathrm{MeV}$. Dlatego ${}^{235}\mathrm{U}$ (podobnie jak ${}^{233}\mathrm{U}$ i ${}^{239}\mathrm{Pu}$) jest materiałem \textbf{rozszczepialnym} przez neutrony termiczne ($\sigma_f \approx 585\,\mathrm{b}$).
+  \item Wychwyt neutronu przez ${}^{238}\mathrm{U}$ daje parzysto-nieparzyste jądro ${}^{239}\mathrm{U}^*$ z $S_n \approx 4{,}8\,\mathrm{MeV} < E_f \approx 6{,}2\,\mathrm{MeV}$. Rozszczepienie ${}^{238}\mathrm{U}$ wymaga więc neutronów prędkich ($E_n \gtrsim 1{,}4\,\mathrm{MeV}$). Izotop ten jest jednak \textbf{paliworodny}: po wychwycie neutronu i dwóch rozpadach $\beta^-$ przekształca się w rozszczepialny pluton:
+  \begin{equation*}
+    {}^{238}_{92}\mathrm{U} + n \longrightarrow {}^{239}_{92}\mathrm{U} \xrightarrow{\beta^-\,(23{,}5\,\text{min})} {}^{239}_{93}\mathrm{Np} \xrightarrow{\beta^-\,(2{,}36\,\text{d})} {}^{239}_{94}\mathrm{Pu}.
+  \end{equation*}
+\end{itemize}
+
+\subsection*{Bilans energetyczny rozszczepienia $^{235}\mathrm{U}$}
+
+Ponieważ energia wiązania przypadająca na jeden nukleon wzrasta od ok.\ $7{,}6\,\mathrm{MeV}$ dla jąder uranu do ok.\ $8{,}5\,\mathrm{MeV}$ dla średnich jąder produktów rozszczepienia, pojedynczy akt rozszczepienia ${}^{235}\mathrm{U}$ uwalnia energię:
+\begin{equation*}
+  Q \approx 235 \times (8{,}5 - 7{,}6)\,\mathrm{MeV} \approx 200\text{--}205\,\mathrm{MeV}.
+\end{equation*}
+Szczegółowy bilans tej energii przedstawia się następująco:
+\begin{itemize}
+  \item energia kinetyczna fragmentów rozszczepienia: $\approx 167\,\mathrm{MeV}$ (zamieniana natychmiast na ciepło w paliwie);
+  \item energia kinetyczna neutronów natychmiastowych ($\nu \approx 2{,}43$, średnio $2\,\mathrm{MeV}$ każdy): $\approx 5\,\mathrm{MeV}$;
+  \item natychmiastowe kwanty $\gamma$: $\approx 7\,\mathrm{MeV}$;
+  \item energia rozpadów $\beta^-$ i opóźnionych kwantów $\gamma$ bogatych w neutrony produktów rozszczepienia: $\approx 13\,\mathrm{MeV}$ (źródło tzw.\ ciepła powyłączeniowego, wymagającego chłodzenia rdzenia po wyłączeniu reaktora);
+  \item energia antyneutrin $\bar{\nu}_e$: $\approx 11\,\mathrm{MeV}$ (opuszcza reaktor bez oddziaływania z materią).
+\end{itemize}
+Użyteczna energia cieplna z jednego rozszczepienia wynosi ok.\ $195$--$200\,\mathrm{MeV}$, co oznacza, że całkowite rozszczepienie $1\,\mathrm{kg}$ ${}^{235}\mathrm{U}$ dostarcza ok.\ $8{,}2 \times 10^{13}\,\mathrm{J}$ (odpowiednik spalenia ok.\ $2{,}8 \times 10^6\,\mathrm{kg}$ węgla kamiennego).
+
+\subsection*{Reakcja łańcuchowa, współczynnik mnożenia $k$ i sterowanie reaktorem}
+
+Emisja średnio $\nu \approx 2{,}43$ neutronów w pojedynczym akcie rozszczepienia umożliwia zajście samopodtrzymującej się \textbf{reakcji łańcuchowej}. Jej przebieg charakteryzuje \textbf{efektywny współczynnik mnożenia neutronów} $k_{\text{eff}}$ -- stosunek liczby neutronów w danym pokoleniu do ich liczby w pokoleniu poprzednim. W reaktorze termicznym opisuje go \textbf{wzór sześcioczynnikowy} (dla ośrodka nieskończonego czteroczynnikowy $k_\infty$):
+\begin{equation*}
+  k_\infty = \eta \, \varepsilon \, p \, f, \qquad k_{\text{eff}} = k_\infty \, P_{\text{NL}} = \eta \, \varepsilon \, p \, f \, P_f \, P_t,
+\end{equation*}
+gdzie: $\eta$ to średnia liczba neutronów rozszczepieniowych na jeden neutron pochłonięty w paliwie, $\varepsilon$ -- współczynnik mnożenia na neutronach prędkich (rozszczepienie ${}^{238}\mathrm{U}$), $p$ -- prawdopodobieństwo uniknięcia wychwytu rezonansowego podczas spowalniania, $f$ -- współczynnik wykorzystania neutronów termicznych w paliwie, a $P_{\text{NL}} = P_f P_t$ -- prawdopodobieństwo nieucieczki neutronów prędkich i termicznych z rdzenia o skończonych rozmiarach (związane z masą i geometrią krytyczną).
+
+Wyróżnia się trzy reżimy pracy reaktora (definiując reaktywność $\rho = \frac{k_{\text{eff}} - 1}{k_{\text{eff}}}$):
+\begin{equation*}
+  k_{\text{eff}} < 1 \;\; (\text{podkrytyczny}), \qquad k_{\text{eff}} = 1 \;\; (\text{krytyczny, moc stała}), \qquad k_{\text{eff}} > 1 \;\; (\text{nadkrytyczny}).
+\end{equation*}
+Bezpieczna regulacja mocy reaktora jest możliwa dzięki istnieniu \textbf{neutronów opóźnionych} (stanowiących ułamek $\beta \approx 0{,}65\%$ wszystkich neutronów z ${}^{235}\mathrm{U}$), emitowanych z opóźnieniem rzędu $0{,}2$--$55\,\mathrm{s}$ w wyniku rozpadów $\beta^-$ wzbudzonych produktów rozszczepienia. Ponieważ czas życia pokolenia neutronów natychmiastowych wynosi zaledwie $l_p \sim 10^{-4}\,\mathrm{s}$, utrzymanie reaktywności w przedziale $0 < \rho < \beta$ (stan krytyczny na neutronach opóźnionych) wydłuża efektywny czas pokolenia do ok.\ $0{,}1\,\mathrm{s}$, pozwalając na spokojne sterowanie prętami regulacyjnymi.
+
+\subsection*{Energetyka jądrowa -- budowa i typy reaktorów}
+
+Podstawowymi elementami reaktora termicznego są: \textbf{paliwo jądrowe} (najczęściej $\mathrm{UO}_2$ wzbogacone do $3$--$5\%$ w ${}^{235}\mathrm{U}$ w osłonie ze stopu cyrkonu), \textbf{moderator} spowalniający neutrony z $\sim 2\,\mathrm{MeV}$ do energii termicznych ($\mathrm{H}_2\mathrm{O}$, ciężka woda $\mathrm{D}_2\mathrm{O}$ lub grafit), \textbf{chłodziwo} odbierające ciepło do obiegu parowo-turbinowego, \textbf{pręty kontrolne i bezpieczeństwa} z materiałów o dużym przekroju czynnym na pochłanianie neutronów ($\mathrm{B}$, $\mathrm{Cd}$, $\mathrm{Hf}$) oraz reflektor i szczelna obudowa bezpieczeństwa. Kluczową cechą współczesnych elektrowni jest ujemny temperaturowy i parowy współczynnik reaktywności (wzrost temperatury poszerza dopplerowsko rezonanse wychwytu w ${}^{238}\mathrm{U}$ i obniża gęstość wodnego moderatora, co samoczynnie zmniejsza $k_{\text{eff}}$).
+
+W światowej energetyce dominują reaktory lekkowodne -- ciśnieniowe (\textbf{PWR}, woda pod ciśnieniem ok.\ $15\,\mathrm{MPa}$ w dwuobiegowym układzie z wytwornicą pary) oraz wrzące (\textbf{BWR}), obok ciężkowodnych (\textbf{CANDU}, mogących pracować na uranie naturalnym). Rozwijane są także \textbf{reaktory prędkie powielające (FBR)} (bez moderatora, chłodzone np.\ ciekłym sodem), zdolne do efektywnego przetwarzania ${}^{238}\mathrm{U}$ w ${}^{239}\mathrm{Pu}$ i dopalania długożyciowych aktynowców, a także małe reaktory modułowe (\textbf{SMR}) oraz reaktory IV generacji. Energetyka jądrowa zapewnia stabilną, niskoemisyjną produkcję energii o najwyższej gęstości energetycznej paliwa; głównymi wyzwaniami pozostają rygorystyczne zapewnienie bezpieczeństwa (w tym pasywnego chłodzenia powyłączeniowego) oraz bezpieczne zagospodarowanie lub przerób wypalonego paliwa.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item \textbf{Model kroplowy rozszczepienia}: parametr rozszczepialności $x = \frac{E_C^{(0)}}{2E_S^{(0)}} \propto \frac{Z^2}{A}$; dla ${}^{235}\mathrm{U} + n_{\text{term}}$ energia wzbudzenia $S_n \approx 6{,}5\,\mathrm{MeV} > E_f \approx 5{,}8\,\mathrm{MeV}$ (rozszczepienie bezprogowe), dla ${}^{238}\mathrm{U}$ wymagane neutrony prędkie ($E_n \gtrsim 1{,}4\,\mathrm{MeV}$).
+  \item \textbf{Bilans energii ${}^{235}\mathrm{U}$}: $Q \approx 200\,\mathrm{MeV}$ na rozszczepienie ($\approx 167\,\mathrm{MeV}$ fragmenty, $\approx 5\,\mathrm{MeV}$ neutrony, $\approx 7\,\mathrm{MeV}$ $\gamma$ natychmiastowe, $\approx 13\,\mathrm{MeV}$ rozpady $\beta/\gamma$ opóźnione, $\approx 11\,\mathrm{MeV}$ antyneutrina).
+  \item \textbf{Reakcja łańcuchowa}: $k_{\text{eff}} = \eta \varepsilon p f P_f P_t$; stan krytyczny przy $k_{\text{eff}} = 1$; stabilne sterowanie reaktorem jest możliwe dzięki neutronom opóźnionym ($\beta \approx 0{,}65\%$) oraz ujemnym sprzężeniom zwrotnym reaktywności.
+\end{itemize}
+\end{keybox}

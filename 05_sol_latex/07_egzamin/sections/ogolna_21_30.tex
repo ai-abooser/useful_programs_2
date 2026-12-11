@@ -1,0 +1,615 @@
+% ============================================================================
+% Część I: Fizyka ogólna -- Zagadnienia 21--30
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 21
+% ----------------------------------------------------------------------------
+\topic{Zasada superpozycji fal; fale stojące, dudnienia.}
+
+\subsection*{Zasada superpozycji fal}
+Rozchodzenie się małych zaburzeń falowych w ośrodku jednorodnym, izotropowym i liniowym (np.\ drgań struny, fal akustycznych o niewielkim natężeniu lub fal elektromagnetycznych w próżni) opisuje liniowe równanie falowe d'Alemberta:
+\begin{equation*}
+  \ppdv{\psi}{t} = v^2 \lapl \psi,
+\end{equation*}
+gdzie $\psi(\vc{r},t)$ oznacza funkcję falową (np.\ wychylenie poprzeczne, ciśnienie akustyczne lub składową pola elektrycznego), a $v$ jest prędkością fazową fali. Ponieważ operator różniczkowy $\partial^2/\partial t^2 - v^2\lapl$ jest liniowy, dla dowolnych dwóch rozwiązań $\psi_1(\vc{r},t)$ i $\psi_2(\vc{r},t)$ ich kombinacja liniowa
+\begin{equation*}
+  \psi(\vc{r},t) = c_1 \psi_1(\vc{r},t) + c_2 \psi_2(\vc{r},t)
+\end{equation*}
+również spełnia równanie falowe. Ta własność stanowi treść \textbf{zasady superpozycji fal}: w obszarze nakładania się fal wypadkowe zaburzenie jest sumą algebraiczną (lub wektorową) zaburzeń wywołanych przez każdą z fal z osobna, a po minięciu obszaru nakładania fale rozchodzą się dalej bez wzajemnej zmiany amplitudy, częstotliwości ani kierunku propagacji. Zasada ta załamuje się w ośrodkach nieliniowych (np.\ przy bardzo dużych amplitudach fal akustycznych tworzących fale uderzeniowe lub w optyce nieliniowej dla silnych wiązek laserowych).
+
+\subsection*{Fale stojące}
+Fala stojąca powstaje w wyniku superpozycji dwóch fal harmonicznych o jednakowej amplitudzie $A$, częstości kołowej $\omega$ i liczbie falowej $k = 2\pi/\lambda$, biegnących naprzeciw siebie wzdłuż tej samej osi (najczęściej wskutek interferencji fali padającej i odbitej od granicy ośrodka):
+\begin{equation*}
+  \psi(x,t) = A\cos(kx - \omega t) + A\cos(kx + \omega t) = 2A\cos(kx)\cos(\omega t).
+\end{equation*}
+W powyższym wyrażeniu zmienne przestrzenna i czasowa uległy rozdzieleniu: każdy punkt ośrodka drga harmonicznie z tą samą częstością $\omega$, ale z amplitudą zależną od położenia, $A(x) = 2A\abs{\cos(kx)}$. W odróżnieniu od fali biegnącej faza nie przesuwa się w przestrzeni, lecz pozostaje stała w przedziałach między sąsiednimi węzłami, zmieniając znak na przeciwny (skok fazy o $\pi$) przy przejściu przez węzeł. Wyróżniamy:
+\begin{itemize}
+  \item \textbf{węzły} (punkty trwale spoczywające): $\cos(kx) = 0 \implies x_n = \left(n + \tfrac{1}{2}\right)\frac{\lambda}{2}$ ($n \in \mathbb{Z}$),
+  \item \textbf{strzałki} (punkty o maksymalnej amplitudzie $2A$): $\abs{\cos(kx)} = 1 \implies x_m = m\frac{\lambda}{2}$ ($m \in \mathbb{Z}$).
+\end{itemize}
+Odległość między dwoma sąsiednimi węzłami (lub sąsiednimi strzałkami) wynosi $\Delta x = \lambda/2$, natomiast między węzłem a sąsiednią strzałką $\lambda/4$. Ponieważ węzły nie wykonują ruchu, średni strumień energii przez przekrój ośrodka jest równy zeru -- energia nie jest transportowana wzdłuż ośrodka, lecz uwięziona w przedziałach między węzłami, periodycznie przemieniając się między energią kinetyczną (maksymalną przy przejściu przez położenie równowagi) a potencjalną sprężystości (maksymalną przy największym wychyleniu).
+
+W układach ograniczonych warunki brzegowe kwantują dopuszczalne długości fal (mody własne). Dla struny o długości $L$ zamocowanej sztywno na obu końcach ($\psi(0,t) = \psi(L,t) = 0$, odbicie ze zmianą fazy o $\pi$) oraz piszczałki obustronnie otwartej otrzymujemy szereg harmonicznych:
+\begin{equation*}
+  L = n\frac{\lambda_n}{2}, \qquad f_n = n\frac{v}{2L}, \qquad n = 1, 2, 3, \dots
+\end{equation*}
+Dla piszczałki jednostronnie zamkniętej (węzeł przemieszczeń na dnie, strzałka u wylotu) dopuszczalne są wyłącznie nieparzyste harmoniczne: $f_n = (2n - 1)v/(4L)$.
+
+\subsection*{Dudnienia}
+Dudnienia obserwuje się przy superpozycji dwóch drgań (lub fal w ustalonym punkcie przestrzeni) o jednakowej amplitudzie $A$ i nieznacznie różniących się częstościach kołowych $\omega_1$ oraz $\omega_2$, takich że $\abs{\omega_1 - \omega_2} \ll \omega_1 + \omega_2$:
+\begin{equation*}
+  \psi(t) = A\cos(\omega_1 t) + A\cos(\omega_2 t) = 2A\cos\!\left(\frac{\omega_1 - \omega_2}{2}\,t\right)\cos\!\left(\frac{\omega_1 + \omega_2}{2}\,t\right).
+\end{equation*}
+Wypadkowe drganie ma postać szybkich oscylacji o częstości nośnej $\bar{\omega} = (\omega_1 + \omega_2)/2$, których amplituda jest powoli modulowana czynnikiem obwiedni $A_{\text{obw}}(t) = 2A\abs{\cos\!\left(\frac{\omega_1 - \omega_2}{2}t\right)}$. Ponieważ natężenie fali (w akustyce głośność) jest proporcjonalne do kwadratu amplitudy chwilowej,
+\begin{equation*}
+  I(t) \propto 4A^2 \cos^2\!\left(\frac{\omega_1 - \omega_2}{2}\,t\right) = 2A^2\bigl[1 + \cos\bigl((\omega_1 - \omega_2)t\bigr)\bigr],
+\end{equation*}
+kolejne maksima natężenia (wzmocnienia) pojawiają się z częstotliwością dudnień równą różnicy częstotliwości składowych:
+\begin{equation*}
+  f_{\text{d}} = \abs{f_1 - f_2}, \qquad T_{\text{d}} = \frac{1}{\abs{f_1 - f_2}}.
+\end{equation*}
+Zjawisko dudnień znajduje zastosowanie m.in.\ w strojeniu instrumentów muzycznych (dążenie do $f_{\text{d}} \to 0$) oraz w detekcji heterodynowej sygnałów radiowych i optycznych. Jeśli ponadto składamy dwie fale biegnące o bliskich $(\omega_1, k_1)$ i $(\omega_2, k_2)$ w ośrodku dyspersyjnym, obwiednia dudnień (paczka falowa) porusza się z prędkością grupową $v_{\text{g}} = \Delta\omega/\Delta k \to \dv{\omega}{k}$, podczas gdy fala nośna biegnie z prędkością fazową $v_{\text{f}} = \bar{\omega}/\bar{k}$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Zasada superpozycji wynika z liniowości równania falowego: $\psi = c_1\psi_1 + c_2\psi_2$.
+  \item Fala stojąca: $\psi(x,t) = 2A\cos(kx)\cos(\omega t)$; brak transportu energii netto, odległość sąsiednich węzłów $\Delta x = \lambda/2$, mody struny $f_n = nv/(2L)$.
+  \item Dudnienia: $\psi(t) = 2A\cos\!\left(\frac{\Delta\omega}{2}t\right)\cos(\bar{\omega}t)$; częstotliwość dudnień $f_{\text{d}} = \abs{f_1 - f_2}$ (dwukrotnie większa niż częstość obwiedni amplitudy).
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 22
+% ----------------------------------------------------------------------------
+\topic{Interferencja fal z dwóch identycznych źródeł punktowych; warunki wzmocnienia i wygaszenia fal, warunki interferencji w punkcie bardzo odległym od źródeł. Doświadczenie Younga -- rozkład natężeń fali w prążkach interferencyjnych. Interferometr Michelsona.}
+
+\subsection*{Interferencja z dwóch identycznych źródeł punktowych}
+Interferencją nazywamy zjawisko nakładania się fal spójnych (koherentnych), prowadzące do trwałego w czasie przestrzennego rozkładu maksimów i minimów natężenia. Warunkami koherencji dwóch fal są: jednakowa częstotliwość $\omega$, stała w czasie różnica faz początkowych $\Delta\varphi_0$ oraz (dla fal poprzecznych, np.\ świetlnych) nieortogonalne kierunki polaryzacji; ponadto różnica dróg optycznych nie może przekraczać drogi spójności źródła $l_{\text{c}} = c\tau_{\text{c}}$.
+
+Rozważmy dwa identyczne punktowe źródła $S_1$ i $S_2$ drgające zgodnie w fazie ($\Delta\varphi_0 = 0$), odległe od siebie o $d$. W punkcie obserwacji $P$, oddalonym od źródeł o $r_1$ i $r_2$, fale (przy założeniu $r_1 \approx r_2$, aby amplitudy w punkcie $P$ były niemal równe: $E_{01} \approx E_{02} = E_0$) mają postać:
+\begin{equation*}
+  E_1(P,t) = E_0\cos(kr_1 - \omega t), \qquad E_2(P,t) = E_0\cos(kr_2 - \omega t).
+\end{equation*}
+Korzystając z tożsamości $\cos\alpha + \cos\beta = 2\cos\!\left(\frac{\alpha-\beta}{2}\right)\cos\!\left(\frac{\alpha+\beta}{2}\right)$, otrzymujemy falę wypadkową:
+\begin{equation*}
+  E(P,t) = 2E_0 \cos\!\left(\frac{\Delta\varphi}{2}\right) \cos\!\left(k\frac{r_1+r_2}{2} - \omega t\right), \qquad \Delta\varphi = k(r_2 - r_1) = \frac{2\pi}{\lambda}\,\Delta r,
+\end{equation*}
+gdzie $\Delta r = r_2 - r_1$ jest geometryczną różnicą dróg (w ośrodku o współczynniku załamania $n$ należy zastąpić $\Delta r$ przez różnicę dróg optycznych $\Delta L_{\text{opt}} = n\Delta r$, a $\lambda$ przez długość fali w próżni $\lambda_0$). Ponieważ natężenie fali jest proporcjonalne do uśrednionego po czasie kwadratu pola elektrycznego ($I \propto \avg{E^2}$, przy czym dla pojedynczej fali $I_0 \propto \frac{1}{2}E_0^2$), rozkład natężenia wyraża się wzorem:
+\begin{equation*}
+  I(P) = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\Delta\varphi \xrightarrow{I_1=I_2=I_0} I(P) = 2I_0(1 + \cos\Delta\varphi) = 4I_0 \cos^2\!\left(\frac{\Delta\varphi}{2}\right).
+\end{equation*}
+Z powyższej zależności wynikają bezpośrednio warunki interferencji:
+\begin{itemize}
+  \item \textbf{maksimum (wzmocnienie konstruktywne, $I = 4I_0$):} $\Delta\varphi = 2m\pi \iff \Delta r = m\lambda$ ($m \in \mathbb{Z}$),
+  \item \textbf{minimum (wygaszenie destruktywne, $I = 0$):} $\Delta\varphi = (2m + 1)\pi \iff \Delta r = \left(m + \tfrac{1}{2}\right)\lambda$ ($m \in \mathbb{Z}$).
+\end{itemize}
+W przestrzeni trójwymiarowej zbiory punktów o stałej różnicy odległości $\abs{r_2 - r_1} = \const$ tworzą rodzinę współogniskowych hiperboloid obrotowych o ogniskach $S_1$ i $S_2$. Średnia przestrzenna natężenia wynosi $\avg{I} = 2I_0$, co potwierdza zasadę zachowania energii -- energia nie znika w minimach, lecz ulega redystrybucji do maksimów.
+
+\subsection*{Pole dalekie i doświadczenie Younga}
+W punkcie obserwacji bardzo odległym od źródeł ($r \gg d$, przybliżenie pola dalekiego) promienie z $S_1$ i $S_2$ biegnące do punktu $P$ pod kątem $\theta$ względem symetralnej odcinka $S_1 S_2$ są praktycznie równoległe, a różnica dróg wynosi $\Delta r = d\sin\theta$.
+
+W klasycznym doświadczeniu Thomasa Younga (1801) spójne źródła realizuje się przez podział czoła fali monochromatycznej padającej na przesłonę z dwiema wąskimi szczelinami w odległości $d$. Obraz interferencyjny obserwuje się na ekranie ustawionym w odległości $L \gg d$. Dla punktu na ekranie o współrzędnej $y$ (liczonej od osi symetrii) zachodzi $\tan\theta = y/L$, a w przybliżeniu małych kątów ($\theta \ll 1$) mamy $\sin\theta \approx \tan\theta = y/L$, co prowadzi do rozkładu natężeń w prążkach interferencyjnych:
+\begin{equation*}
+  I(\theta) = 4I_0 \cos^2\!\left(\frac{\pi d \sin\theta}{\lambda}\right) \approx 4I_0 \cos^2\!\left(\frac{\pi d y}{\lambda L}\right).
+\end{equation*}
+Położenia maksimów i minimów na ekranie wynoszą odpowiednio:
+\begin{equation*}
+  y_m^{\text{max}} = m\frac{\lambda L}{d}, \qquad y_m^{\text{min}} = \left(m + \frac{1}{2}\right)\frac{\lambda L}{d}, \qquad \Delta y = \frac{\lambda L}{d},
+\end{equation*}
+gdzie $\Delta y$ jest stałą szerokością (odstępem) sąsiednich prążków interferencyjnych. W rzeczywistym doświadczeniu przy skończonej szerokości szczelin $a$ powyższy rozkład jest dodatkowo modulowany obwiednią dyfrakcyjną pojedynczej szczeliny $(\sin\beta/\beta)^2$.
+
+\subsection*{Interferometr Michelsona}
+Interferometr Michelsona wykorzystuje interferencję przez podział amplitudy. Wiązka ze źródła pada pod kątem $45^\circ$ na półprzepuszczalną płytkę światłodzielącą $P_1$, rozdzielając się na dwie wiązki biegnące w prostopadłych ramionach o długościach $l_1$ i $l_2$ do zwierciadeł płaskich $Z_1$ (nieruchomego) i $Z_2$ (przesuwanego precyzyjną śrubą mikrometryczną). Po odbiciu wiązki wracają do $P_1$, gdzie ulegają ponownemu złożeniu i trafiają do detektora. Płytka kompensacyjna $P_2$ (tej samej grubości i z tego samego szkła co $P_1$) gwarantuje, że obie wiązki przechodzą tę samą grubość szkła, eliminując różnicę dyspersji.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92, >=Stealth, font=\small]
+  % Źródło
+  \draw[fill=SoftBlue, draw=PrimaryBlue, thick] (-3.2,-0.35) rectangle (-2.1,0.35);
+  \node[PrimaryBlue] at (-2.65,0) {Źródło};
+  % Płytka półprzepuszczalna P1
+  \draw[thick, fill=BorderBlue!50, draw=PrimaryBlue] (-0.6,-0.6) -- (0.6,0.6) -- (0.72,0.48) -- (-0.48,-0.72) -- cycle;
+  \node[PrimaryBlue, below right] at (0.55,-0.55) {$P_1$};
+  % Płytka kompensacyjna P2
+  \draw[thick, fill=SoftBlue, draw=AccentBlue] (0.95,-0.55) -- (1.85,0.35) -- (1.95,0.25) -- (1.05,-0.65) -- cycle;
+  \node[AccentBlue, below right] at (1.55,-0.35) {$P_2$};
+  % Zwierciadło Z1 (górne)
+  \draw[very thick, PrimaryBlue] (-0.7,2.5) -- (0.7,2.5);
+  \pattern[pattern=north east lines, pattern color=MutedGray] (-0.7,2.5) rectangle (0.7,2.68);
+  \node[PrimaryBlue, above] at (0,2.7) {$Z_1$ (nieruchome)};
+  % Zwierciadło Z2 (prawe, ruchome)
+  \draw[very thick, PrimaryBlue] (3.2,-0.7) -- (3.2,0.7);
+  \pattern[pattern=north east lines, pattern color=MutedGray] (3.2,-0.7) rectangle (3.38,0.7);
+  \node[PrimaryBlue, right] at (3.45,0.25) {$Z_2$};
+  \draw[<->, AccentBlue, thick] (2.95,-0.95) -- (3.55,-0.95);
+  \node[AccentBlue, below] at (3.25,-0.95) {$\Delta x$};
+  % Detektor
+  \draw[fill=SoftBlue, draw=PrimaryBlue, thick] (-0.65,-2.5) rectangle (0.65,-1.9);
+  \node[PrimaryBlue] at (0,-2.2) {Detektor};
+  % Promienie świetlne
+  \draw[->, red!75!black, thick] (-2.1,0) -- (-0.15,0);
+  \draw[->, red!75!black, thick] (0,0) -- (0,2.48);
+  \draw[->, red!75!black, thick, dashed] (-0.12,2.48) -- (-0.12,-1.88);
+  \draw[->, red!75!black, thick] (0,0) -- (3.18,0);
+  \draw[->, red!75!black, thick, dashed] (3.18,-0.12) -- (0.02,-0.12) -- (0.02,-1.88);
+  % Etykiety ramion
+  \node[MutedGray, left] at (-0.18,1.35) {$l_1$};
+  \node[MutedGray, above] at (2.4,0.05) {$l_2$};
+\end{tikzpicture}
+\end{center}
+
+Dla promieni nachylonych pod kątem $\theta$ do osi przyrządu (źródło rozciągłe daje współśrodkowe pierścienie równego nachylenia) różnica dróg optycznych wynosi $\Delta L = 2(l_2 - l_1)\cos\theta$ (z uwzględnieniem stałego przesunięcia fazy o $\pi$ przy odbiciu od ośrodka gęstszego). Przesunięcie zwierciadła $Z_2$ o $\Delta x$ zmienia drogę optyczną o $2\Delta x$, co powoduje przesunięcie o $\Delta N$ prążków w polu widzenia:
+\begin{equation*}
+  2\Delta x = \Delta N \cdot \lambda \implies \lambda = \frac{2\Delta x}{\Delta N}.
+\end{equation*}
+Interferometr Michelsona pozwala na niezwykle precyzyjne pomiary długości fali, przesunięć rzędu ułamków nanometra oraz współczynnika załamania gazów (wprowadzenie rury o długości $L$ zmienia drogę optyczną o $2(n-1)L$). Odegrał kluczową rolę historyczną w doświadczeniu Michelsona--Morleya (1887), wykazującym brak wiatru eteru i izotropowość prędkości światła, a współcześnie stanowi serce obserwatoriów fal grawitacyjnych (LIGO, Virgo).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Natężenie dla dwóch identycznych źródeł koherentnych: $I = 4I_0\cos^2(\Delta\varphi/2)$, gdzie $\Delta\varphi = \frac{2\pi}{\lambda}\Delta r$.
+  \item Wzmocnienie: $\Delta r = m\lambda$; wygaszenie: $\Delta r = (m+\tfrac{1}{2})\lambda$. W polu dalekim ($r \gg d$): $\Delta r = d\sin\theta$.
+  \item Doświadczenie Younga ($L \gg d$): $I(y) = 4I_0\cos^2\!\left(\frac{\pi d y}{\lambda L}\right)$, rozstaw prążków $\Delta y = \lambda L/d$.
+  \item Interferometr Michelsona: przesunięcie zwierciadła o $\Delta x = \lambda/2$ przesuwa obraz o jeden prążek ($\Delta N = 2\Delta x/\lambda$).
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 23
+% ----------------------------------------------------------------------------
+\topic{Zjawisko Dopplera dla fal mechanicznych i elektromagnetycznych; fala uderzeniowa.}
+
+\subsection*{Zjawisko Dopplera dla fal mechanicznych}
+Zjawisko Dopplera polega na zmianie częstotliwości fali rejestrowanej przez obserwatora względem częstotliwości własnej źródła $f_0$, wywołanej ruchem źródła lub obserwatora. W przypadku fal mechanicznych (np.\ akustycznych) kluczową rolę odgrywa \textbf{wyróżniony układ odniesienia} -- ośrodek materialny, względem którego fala rozchodzi się ze stałą prędkością $v$. Z tego powodu skutki ruchu źródła i ruchu obserwatora względem ośrodka są fizycznie asymetryczne.
+
+Rozważmy ruch źródła z prędkością $v_z$ i obserwatora z prędkością $v_o$ wzdłuż łączącej ich prostej (oba mniejsze niż $v$). Jeśli źródło porusza się w stronę obserwatora, to w czasie jednego okresu $T_0 = 1/f_0$ przebywa drogę $v_z T_0$, ,,ściskając'' kolejne czoła falowe do długości:
+\begin{equation*}
+  \lambda' = (v \mp v_z)T_0 = \frac{v \mp v_z}{f_0},
+\end{equation*}
+gdzie znak górny odpowiada zbliżaniu się źródła do obserwatora, a dolny oddalaniu. Obserwator poruszający się względem ośrodka przecina czoła fal z prędkością względną $v_{\text{wzgl}} = v \pm v_o$ (górny znak -- zbliżanie do źródła). Częstotliwość odbierana wynosi zatem:
+\begin{equation*}
+  f = \frac{v_{\text{wzgl}}}{\lambda'} = f_0\,\frac{v \pm v_o}{v \mp v_z}.
+\end{equation*}
+Gdy prędkość nie leży na linii łączącej źródło z obserwatorem, w powyższym wzorze występują rzuty prędkości na kierunek wektora falowego: $v_o \cos\theta_o$ oraz $v_z \cos\theta_z$. W granicy małych prędkości ($v_o, v_z \ll v$) rozwinięcie w szereg Taylora prowadzi do symetrycznego przybliżenia $\Delta f / f_0 \approx \pm (v_o + v_z)/v$, zależnego już tylko od prędkości względnej.
+
+\subsection*{Relatywistyczne zjawisko Dopplera dla fal elektromagnetycznych}
+Fale elektromagnetyczne rozchodzą się w próżni bez ośrodka materialnego (brak eteru), a zgodnie ze szczególną teorią względności prędkość światła $c$ jest jednakowa we wszystkich układach inercjalnych. Efekt Dopplera zależy zatem \textbf{wyłącznie od prędkości względnej} $\vc{v}$ ($\beta = v/c$) źródła i obserwatora, a jego opis musi uwzględniać relatywistyczną dylatację czasu o czynnik Lorentza $\gamma = (1 - \beta^2)^{-1/2}$.
+
+Jeśli źródło oddala się od obserwatora wzdłuż linii widzenia z prędkością $v$, czas między emisją dwóch kolejnych maksimów fali w układzie obserwatora jest wydłużony do $\Delta t = \gamma T_0$. W tym czasie źródło oddala się o $v\Delta t$, więc kolejny grzbiet fali dociera do obserwatora z dodatkowym opóźnieniem $v\Delta t / c$. Całkowity okres odbierany wynosi $T = \gamma T_0 (1 + \beta)$, co daje \textbf{podłużny relatywistyczny efekt Dopplera}:
+\begin{equation*}
+  f = \frac{f_0}{\gamma(1 + \beta)} = f_0\sqrt{\frac{1 - \beta}{1 + \beta}} \quad (\text{oddalanie}), \qquad
+  f = f_0\sqrt{\frac{1 + \beta}{1 - \beta}} \quad (\text{zbliżanie}).
+\end{equation*}
+W przypadku ogólnym transformacja Lorentza czterowektora falowego $k^\mu = (\omega/c, \vc{k})$ prowadzi do zależności (gdzie $\theta$ oznacza kąt między kierunkiem propagacji fali a prędkością źródła w układzie obserwatora):
+\begin{equation*}
+  f = \frac{f_0}{\gamma(1 - \beta\cos\theta)}.
+\end{equation*}
+Wyjątkową cechą teorii względności jest \textbf{poprzeczny efekt Dopplera} dla $\theta = \pi/2$ (ruch prostopadły do linii widzenia), dla którego $f = f_0/\gamma = f_0\sqrt{1 - \beta^2} < f_0$. Jest to czysto relatywistyczny skutek dylatacji czasu, niewystępujący w klasycznej akustyce. Efekt Dopplera dla światła ma ogromne znaczenie w astrofizyce (wyznaczanie prędkości radialnych gwiazd i galaktyk, przesunięcie ku czerwieni $z = (\lambda - \lambda_0)/\lambda_0$), fizyce atomowej (dopplerowskie poszerzenie linii widmowych i chłodzenie laserowe) oraz w radarach i ultrasonografii dopplerowskiej.
+
+\subsection*{Fala uderzeniowa i stożek Macha}
+Gdy prędkość źródła fali mechanicznej przekracza prędkość rozchodzenia się fal w ośrodku ($v_z > v$, czyli liczba Macha $\mathrm{Ma} = v_z/v > 1$), kolejne kuliste czoła falowe nie nadążają za źródłem i pozostają za nim. Konstruktywna interferencja tych czół tworzy wspólną obwiednię o kształcie stożka z wierzchołkiem w aktualnym położeniu źródła -- tzw.\ \textbf{stożek Macha}. W czasie $t$ źródło przebywa drogę $v_z t$, a czoło fali wyemitowanej wcześniej osiąga promień $vt$, skąd kąt połówkowy stożka Macha $\alpha$ spełnia relację:
+\begin{equation*}
+  \sin\alpha = \frac{vt}{v_z t} = \frac{v}{v_z} = \frac{1}{\mathrm{Ma}}.
+\end{equation*}
+Powierzchnia stożka Macha stanowi czoło \textbf{fali uderzeniowej} (ang.\ \textit{shock wave}) -- cienkiej warstwy o grubości rzędu średniej drogi swobodnej cząsteczek, w której następuje gwałtowny, niemal nieciągły skok ciśnienia, gęstości i temperatury ośrodka (przejście czoła fali nad obserwatorem słyszane jest jako grom dźwiękowy). Ze względu na duże amplitudy ciśnienia fala uderzeniowa jest zjawiskiem nieliniowym i rozchodzi się szybciej niż liniowa prędkość dźwięku $v$, ulegając przy tym dyssypacji energii.
+
+Elektrodynamicznym odpowiednikiem stożka Macha jest \textbf{promieniowanie Czerenkowa}: gdy cząstka naładowana porusza się w ośrodku dielektrycznym o współczynniku załamania $n$ z prędkością większą niż prędkość fazowa światła w tym ośrodku ($c/n < v < c$), emituje stożek promieniowania elektromagnetycznego pod charakterystycznym kątem $\theta_{\text{C}}$ względem toru ruchu, spełniającym warunek $\cos\theta_{\text{C}} = c/(nv)$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Fale mechaniczne (ośrodek wyróżniony): $f = f_0\frac{v \pm v_o}{v \mp v_z}$ (górny znak: zbliżanie, dolny: oddalanie).
+  \item Fale EM w próżni (relatywistyczny efekt Dopplera): $f = f_0\sqrt{\frac{1-\beta}{1+\beta}}$ (oddalanie), ogólnie $f = \frac{f_0}{\gamma(1-\beta\cos\theta)}$. Dla $\theta = \pi/2$ zachodzi poprzeczny efekt Dopplera $f = f_0\sqrt{1-\beta^2}$.
+  \item Fala uderzeniowa ($\mathrm{Ma} = v_z/v > 1$): stożek Macha o kącie połówkowym $\sin\alpha = 1/\mathrm{Ma}$; skok ciśnienia i gęstości. Analogia w dielektrykach: promieniowanie Czerenkowa ($\cos\theta_{\text{C}} = c/(nv)$).
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 24
+% ----------------------------------------------------------------------------
+\topic{Przegląd widma fal elektromagnetycznych; najważniejsze cechy poszczególnych rodzajów promieniowania.}
+
+\subsection*{Jedność fizyczna i podstawowe parametry widma}
+Wszystkie fale elektromagnetyczne mają wspólną naturę fizyczną: są poprzecznymi falami sprzężonych pól elektrycznego $\vc{E}$ i magnetycznego $\vc{B}$, opisanymi równaniami Maxwella. W próżni rozchodzą się one z uniwersalną prędkością $c = (\varepsilon_0\mu_0)^{-1/2} \approx 2{,}998 \times 10^8\,\mathrm{m/s}$, a ich długość fali $\lambda$ i częstotliwość $f$ wiąże relacja dyspersyjna oraz relacje Plancka--Einsteina i de Broglie'a dla kwantów promieniowania (fotonów):
+\begin{equation*}
+  c = \lambda f, \qquad E = hf = \frac{hc}{\lambda}, \qquad p = \frac{E}{c} = \frac{h}{\lambda},
+\end{equation*}
+gdzie $hc \approx 1240\,\mathrm{eV\cdot nm}$. Widmo elektromagnetyczne jest ciągłe i rozciąga się na ponad dwadzieścia rzędów wielkości częstotliwości. Podział na poszczególne zakresy ma charakter umowny i wynika przede wszystkim z odmiennych mechanizmów emisji, sposobów oddziaływania z materią oraz stosowanych metod detekcji -- dla małych częstotliwości dominuje opis falowy (klasyczna elektrodynamika), natomiast dla dużych energii fotonów coraz wyraźniej ujawnia się natura korpuskularna.
+
+\subsection*{Zestawienie zakresów widma elektromagnetycznego}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\small
+\begin{tabularx}{\textwidth}{@{}lcccX@{}}
+  \toprule
+  \textbf{Zakres} & \textbf{Długość fali $\lambda$} & \textbf{Częstotliwość $f$} & \textbf{Energia fotonu $E$} & \textbf{Główne źródła / mechanizm} \\
+  \midrule
+  Fale radiowe & $> 0{,}1\,\mathrm{m}$ & $< 3\,\mathrm{GHz}$ & $< 10^{-5}\,\mathrm{eV}$ & Drgania elektronów w obwodach LC i antenach, emisja synchrotronowa \\
+  Mikrofale & $1\,\mathrm{mm} \text{--} 0{,}1\,\mathrm{m}$ & $3 \text{--} 300\,\mathrm{GHz}$ & $10^{-5} \text{--} 10^{-3}\,\mathrm{eV}$ & Magnetrony, klistrony, przejścia rotacyjne cząsteczek, CMB \\
+  Podczerwień (IR) & $750\,\mathrm{nm} \text{--} 1\,\mathrm{mm}$ & $0{,}3 \text{--} 400\,\mathrm{THz}$ & $10^{-3} \text{--} 1{,}65\,\mathrm{eV}$ & Promieniowanie cieplne ciał, przejścia oscylacyjne i rotacyjne \\
+  Światło widzialne & $380 \text{--} 750\,\mathrm{nm}$ & $400 \text{--} 790\,\mathrm{THz}$ & $1{,}65 \text{--} 3{,}26\,\mathrm{eV}$ & Przejścia elektronów walencyjnych, rozgrzane ciała (Słońce) \\
+  Ultrafiolet (UV) & $10 \text{--} 380\,\mathrm{nm}$ & $0{,}79 \text{--} 30\,\mathrm{PHz}$ & $3{,}26 \text{--} 124\,\mathrm{eV}$ & Przejścia elektronów zewnętrznych, wyładowania w gazach, gorące gwiazdy \\
+  Rentgenowskie (X) & $10\,\mathrm{pm} \text{--} 10\,\mathrm{nm}$ & $30\,\mathrm{PHz} \text{--} 30\,\mathrm{EHz}$ & $0{,}12 \text{--} 120\,\mathrm{keV}$ & Promieniowanie hamowania, przejścia na powłoki wewnętrzne (K, L) \\
+  Gamma ($\gamma$) & $< 10\,\mathrm{pm}$ & $> 30\,\mathrm{EHz}$ & $> 120\,\mathrm{keV}$ & Przejścia jądrowe, anihilacja $e^+e^-$, rozpady cząstek, astrofizyka \\
+  \bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection*{Charakterystyka poszczególnych rodzajów promieniowania}
+\begin{itemize}
+  \item \textbf{Fale radiowe} (długie, średnie, krótkie, ultrakrótkie): wytwarzane przez przyspieszany ruch ładunków w antenach. Łatwo ulegają dyfrakcji na przeszkodach terenowych, a fale krótkie odbijają się od jonosfery, umożliwiając łączność na duże odległości. W radioastronomii kluczowa jest m.in.\ linia wodoru neutralnego o długości $21\,\mathrm{cm}$ (przejście nadsubtelne).
+  \item \textbf{Mikrofale}: w niewielkim stopniu ulegają dyfrakcji na obiektach codziennych, co pozwala formować wąskie wiązki (radary, łączność satelitarna, telekomunikacja). Pobudzają przejścia rotacyjne polarnych cząsteczek (np.\ rezonansowe grzanie dielektryczne wody w kuchenkach mikrofalowych przy $2{,}45\,\mathrm{GHz}$). W tym zakresie leży kosmiczne mikrofalowe promieniowanie tła (CMB) o temperaturze $2{,}725\,\mathrm{K}$.
+  \item \textbf{Podczerwień (IR)}: stanowi dominującą część promieniowania cieplnego ciał w temperaturach pokojowych (zgodnie z prawem przesunięć Wiena $\lambda_{\max} T \approx 2{,}898 \times 10^{-3}\,\mathrm{m\cdot K}$). Wzbudza drgania oscylacyjne więzów molekularnych, stąd jest podstawą spektroskopii IR, termowizji, transmisji światłowodowej (okna $1{,}3\,\mu\mathrm{m}$ i $1{,}55\,\mu\mathrm{m}$) oraz efektu cieplarnianego ($\mathrm{CO}_2$, $\mathrm{H}_2\mathrm{O}$).
+  \item \textbf{Światło widzialne (VIS)}: wąskie pasmo od fioletu ($\sim 380\,\mathrm{nm}$) do czerwieni ($\sim 750\,\mathrm{nm}$), na które wrażliwe jest oko ludzkie; pokrywa się ono z maksimum widma promieniowania Słońca ($T \approx 5800\,\mathrm{K}$) oraz z oknem przepuszczalności ziemskiej atmosfery. Energia fotonów wystarcza do wzbudzania elektronów walencyjnych i inicjowania reakcji fotochemicznych (fotosynteza, widzenie).
+  \item \textbf{Ultrafiolet (UV)}: dzieli się na UV-A, UV-B, UV-C oraz próżniowy UV. Powoduje fluorescencję, zewnętrzny efekt fotoelektryczny w metalach i fotodysocjację wiązań chemicznych (niszczenie DNA -- sterylizacja; produkcja witaminy D). Krótkofalowe UV (UV-C i większość UV-B) jest skutecznie pochłaniane przez stratosferyczną warstwę ozonową ($\mathrm{O}_3$).
+  \item \textbf{Promieniowanie rentgenowskie (X)}: promieniowanie jonizujące o dużej przenikliwości, powstające w lampach rentgenowskich jako ciągłe promieniowanie hamowania (\textit{Bremsstrahlung}) oraz dyskretne promieniowanie charakterystyczne (przejścia elektronów na głębokie powłoki K, L). Ponieważ $\lambda$ jest porównywalna ze stałą sieci krystalicznej ($10^{-10}\,\mathrm{m}$), ulega dyfrakcji na kryształach (rentgenografia strukturalna, prawo Bragga $2d\sin\theta = m\lambda$). Stosowane w diagnostyce medycznej (absorpcja fotoelektryczna silnie rośnie z liczbą atomową, $\propto Z^4$).
+  \item \textbf{Promieniowanie gamma ($\gamma$)}: najbardziej energetyczna i przenikliwa część widma. Warto podkreślić, że zakresy energetyczne twardego promieniowania X i miękkiego $\gamma$ częściowo się pokrywają -- kryterium rozróżnienia jest wtedy \textbf{pochodzenie}: promieniowanie X pochodzi z procesów elektronowych (atomowych i hamowania), natomiast $\gamma$ z procesów jądrowych (deekscytacja jąder), anihilacji par elektron--pozyton ($511\,\mathrm{keV}$) i procesów fizyki wysokich energii. Z materią oddziałuje przez efekt fotoelektryczny, rozpraszanie Comptona oraz kreację par $e^+e^-$ (dla $E_\gamma > 2m_e c^2 = 1{,}022\,\mathrm{MeV}$).
+\end{itemize}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Wszystkie fale EM w próżni spełniają $c = \lambda f$, $E = hf = hc/\lambda$, $p = h/\lambda$.
+  \item Kolejność ze wzrostem energii fotonu: radiowe $\to$ mikrofale $\to$ IR $\to$ widzialne ($380\text{--}750\,\mathrm{nm}$) $\to$ UV $\to$ rentgenowskie (X) $\to$ gamma ($\gamma$).
+  \item Promieniowanie jonizujące obejmuje daleki UV, X i $\gamma$; różnica między X a $\gamma$ w obszarze nakładania się energii wynika z mechanizmu emisji (powłoki elektronowe vs procesy jądrowe/subatomowe).
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 25
+% ----------------------------------------------------------------------------
+\topic{Dyfrakcja wiązki świetlnej; zasada Huygensa--Fresnela, dyfrakcja Fraunhofera na szczelinie, siatka dyfrakcyjna.}
+
+\subsection*{Zjawisko dyfrakcji i zasada Huygensa--Fresnela}
+Dyfrakcja polega na odstępstwie biegu fali od praw optyki geometrycznej (ugięciu fali i powstaniu charakterystycznego rozkładu natężenia), gdy na jej drodze znajdują się przeszkody lub przesłony ograniczające czoło falowe, szczególnie o rozmiarach porównywalnych z długością fali $\lambda$. Ilościowy opis zjawiska opiera się na \textbf{zasadzie Huygensa--Fresnela}: każdy punkt powierzchni falowej $\Sigma$ stanowi źródło elementarnej kulistej fali wtórnej o amplitudzie proporcjonalnej do pola w tym punkcie, a wypadkowe pole w punkcie obserwacji $P$ jest wynikiem spójnej interferencji wszystkich fal wtórnych. Matematyczne uściślenie w postaci całki dyfrakcyjnej Fresnela--Kirchhoffa ma postać:
+\begin{equation*}
+  E(P) = \frac{1}{\ii\lambda} \iint_{\Sigma} E(Q)\,\frac{\ee^{\ii k r}}{r}\,K(\chi)\dd S, \qquad K(\chi) = \frac{1 + \cos\chi}{2},
+\end{equation*}
+gdzie $r = \abs{\vc{r}_P - \vc{r}_Q}$, natomiast czynnik kierunkowości $K(\chi)$ (zależny od kąta $\chi$ między normalną do czoła falowego a wektorem do punktu $P$) eliminuje niefizyczną falę wsteczną ($\chi = \pi \implies K = 0$).
+
+W zależności od liczby Fresnela $F = a^2/(\lambda L)$ (gdzie $a$ to rozmiar szczeliny, a $L$ odległość do ekranu) rozróżniamy: \textbf{dyfrakcję Fresnela} (pole bliskie, $F \gtrsim 1$, fale kuliste, obraz zależy od odległości $L$) oraz \textbf{dyfrakcję Fraunhofera} (pole dalekie, $F \ll 1$, wiązki padająca i ugięta są równoległe -- fale płaskie; eksperymentalnie realizuje się ją za pomocą soczewki skupiającej obraz w płaszczyźnie ogniskowej).
+
+\subsection*{Dyfrakcja Fraunhofera na pojedynczej szczelinie}
+Rozważmy falę płaską o długości $\lambda$ padającą prostopadle na nieskończenie długą szczelinę o szerokości $a$ ($x \in [-a/2, a/2]$). Elementarne fale wtórne z odcinka $\dd x$ biegnące pod kątem ugięcia $\theta$ wykazują względem środka szczeliny różnicę dróg $\Delta r(x) = x\sin\theta$, czyli przesunięcie fazowe $\delta(x) = kx\sin\theta$. Całkując po szerokości szczeliny, otrzymujemy amplitudę wypadkową:
+\begin{equation*}
+  E(\theta) = \frac{E_0}{a}\int_{-a/2}^{a/2} \ee^{\ii k x \sin\theta}\dd x = E_0\,\frac{\ee^{\ii\beta} - \ee^{-\ii\beta}}{2\ii\beta} = E_0\,\frac{\sin\beta}{\beta}, \qquad \beta = \frac{ka\sin\theta}{2} = \frac{\pi a\sin\theta}{\lambda}.
+\end{equation*}
+Rozkład natężenia światła na ekranie ($I \propto \abs{E}^2$) wyraża się wzorem:
+\begin{equation*}
+  I(\theta) = I_0\left(\frac{\sin\beta}{\beta}\right)^2.
+\end{equation*}
+Główne cechy tego obrazu dyfrakcyjnego:
+\begin{itemize}
+  \item \textbf{maksimum centralne ($\theta = 0$, $\beta = 0$):} $I(0) = I_0$; szerokość kątowa między pierwszymi minimami wynosi $\Delta\theta_0 \approx 2\lambda/a$ (im węższa szczelina, tym szerszy obraz dyfrakcyjny);
+  \item \textbf{minima dyfrakcyjne ($I = 0$):} $\sin\beta = 0$ przy $\beta \neq 0$, czyli $\beta = m\pi$, co daje warunek:
+  \begin{equation*}
+    a\sin\theta = m\lambda, \qquad m = \pm 1, \pm 2, \pm 3, \dots
+  \end{equation*}
+  \item \textbf{maksima wtórne:} leżą w pobliżu $\beta \approx (m + \tfrac{1}{2})\pi$, a ich natężenie szybko maleje -- pierwsze maksimum boczne ($\beta \approx 1{,}43\pi$) osiąga zaledwie ok.\ $4{,}7\%$ wartości $I_0$.
+\end{itemize}
+Analogiczne obliczenie dla otworu kołowego o średnicy $D$ prowadzi do dysku Airy'ego, dla którego pierwsze minimum leży pod kątem $\sin\theta_{\min} = 1{,}22\,\lambda/D$ (podstawa kryterium Rayleigha dla zdolności rozdzielczej przyrządów optycznych).
+
+\subsection*{Siatka dyfrakcyjna}
+Siatka dyfrakcyjna składa się z $N$ równoległych, jednakowych szczelin o szerokości $a$, rozmieszczonych okresowo ze stałą siatki $d$ ($d > a$). Różnica faz między falami z sąsiednich szczelin pod kątem $\theta$ wynosi $2\gamma = kd\sin\theta = 2\pi d\sin\theta/\lambda$. Wypadkowa amplituda jest iloczynem amplitudy z jednej szczeliny oraz sumy szeregu geometrycznego z $N$ szczelin:
+\begin{equation*}
+  E(\theta) = E_0\,\frac{\sin\beta}{\beta}\sum_{j=0}^{N-1}\ee^{\ii 2j\gamma} = E_0\,\frac{\sin\beta}{\beta}\,\ee^{\ii(N-1)\gamma}\,\frac{\sin(N\gamma)}{\sin\gamma}.
+\end{equation*}
+Stąd rozkład natężenia światła ugiętego na siatce dyfrakcyjnej ma postać:
+\begin{equation*}
+  I(\theta) = I_0\left(\frac{\sin\beta}{\beta}\right)^2\left(\frac{\sin(N\gamma)}{\sin\gamma}\right)^2, \qquad \beta = \frac{\pi a\sin\theta}{\lambda}, \quad \gamma = \frac{\pi d\sin\theta}{\lambda}.
+\end{equation*}
+Czynnik dyfrakcyjny $(\sin\beta/\beta)^2$ stanowi obwiednię modulującą czynnik interferencyjny $(\sin(N\gamma)/\sin\gamma)^2$. Maksima główne występują, gdy $\sin\gamma = 0$ (wówczas $\lim_{\gamma\to m\pi} (\sin N\gamma/\sin\gamma)^2 = N^2$), co daje \textbf{równanie siatki dyfrakcyjnej}:
+\begin{equation*}
+  d\sin\theta = m\lambda, \qquad m = 0, \pm 1, \pm 2, \dots, \qquad \abs{m} \le \frac{d}{\lambda}.
+\end{equation*}
+Pomiędzy każdą parą sąsiednich maksimów głównych występuje $N - 1$ minimów (dla $N\gamma = p\pi$, $p \neq mN$) oraz $N - 2$ bardzo słabych maksimów pobocznych. Wraz ze wzrostem $N$ maksima główne stają się coraz ostrzejsze (ich szerokość kątowa maleje jak $1/N$, a wysokość rośnie jak $N^2$). Jeśli dla pewnego rzędu $m$ zachodzi jednocześnie warunek minimum dyfrakcyjnego pojedynczej szczeliny ($d/a = m/m'$), dane maksimum główne zanika (tzw.\ \textbf{brakujące rzędy}).
+
+Kluczowymi parametrami siatki w spektroskopii są \textbf{dyspersja kątowa} $D$ oraz \textbf{chromatyczna zdolność rozdzielcza} $R$ (wyznaczona z kryterium Rayleigha, gdy maksimum rzędu $m$ dla $\lambda + \Delta\lambda$ pokrywa się z pierwszym sąsiednim minimum dla $\lambda$, tj.\ $\Delta(N\gamma) = \pi$):
+\begin{equation*}
+  D = \dv{\theta}{\lambda} = \frac{m}{d\cos\theta}, \qquad R = \frac{\lambda}{\Delta\lambda} = mN.
+\end{equation*}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Zasada Huygensa--Fresnela: każdy punkt czoła falowego emituje spójne fale wtórne, które interferują w punkcie obserwacji.
+  \item Dyfrakcja Fraunhofera na szczelinie ($a$): $I(\theta) = I_0(\sin\beta/\beta)^2$, $\beta = \frac{\pi a\sin\theta}{\lambda}$; minima: $a\sin\theta = m\lambda$ ($m \neq 0$).
+  \item Siatka dyfrakcyjna ($N$ szczelin, okres $d$): $I(\theta) = I_0\left(\frac{\sin\beta}{\beta}\right)^2\left(\frac{\sin N\gamma}{\sin\gamma}\right)^2$; równanie siatki: $d\sin\theta = m\lambda$.
+  \item Dyspersja kątowa $D = \frac{m}{d\cos\theta}$ oraz zdolność rozdzielcza siatki $R = \frac{\lambda}{\Delta\lambda} = mN$.
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 26
+% ----------------------------------------------------------------------------
+\topic{Optyka geometryczna jako graniczny przypadek optyki falowej. Podstawowe przyrządy optyczne: lupa, luneta, mikroskop.}
+
+\subsection*{Optyka geometryczna jako granica krótkofalowa (przybliżenie eikonału)}
+Rozchodzenie się monochromatycznej fali elektromagnetycznej o częstości $\omega$ w niejednorodnym, izotropowym ośrodku o współczynniku załamania $n(\vc{r})$ opisuje (w przybliżeniu skalarnym) równanie Helmholtza:
+\begin{equation*}
+  \lapl \psi(\vc{r}) + k_0^2 n^2(\vc{r})\,\psi(\vc{r}) = 0, \qquad k_0 = \frac{\omega}{c} = \frac{2\pi}{\lambda_0}.
+\end{equation*}
+Poszukajmy rozwiązania w postaci fali quasi-płaskiej o wolno zmieniającej się amplitudzie $A(\vc{r})$ i fazie $k_0 S(\vc{r})$, gdzie funkcja skalarna $S(\vc{r})$ nosi nazwę \textbf{eikonału} (drogi optycznej):
+\begin{equation*}
+  \psi(\vc{r}) = A(\vc{r})\,\ee^{\ii k_0 S(\vc{r})}.
+\end{equation*}
+Po podstawieniu do równania Helmholtza oraz rozdzieleniu części rzeczywistej i urojonej otrzymujemy układ dwóch ścisłych równań:
+\begin{equation*}
+  (\grad S)^2 - n^2(\vc{r}) = \frac{1}{k_0^2}\frac{\lapl A}{A}, \qquad \div\bigl(A^2 \grad S\bigr) = 0.
+\end{equation*}
+Drugie równanie wyraża zachowanie strumienia energii w wiązce. W \textbf{granicy krótkofalowej} $\lambda_0 \to 0$ ($k_0 \to \infty$), gdy właściwości ośrodka, amplituda fali i rozmiary przeszkód zmieniają się w skalach znacznie większych niż długość fali ($\abs{\lapl A}/A \ll k_0^2 n^2$), prawą stronę pierwszego równania można zaniedbać, uzyskując fundamentalne \textbf{równanie eikonału}:
+\begin{equation*}
+  (\grad S)^2 = n^2(\vc{r}).
+\end{equation*}
+Powierzchnie $S(\vc{r}) = \const$ odpowiadają czołom falowym, a \textbf{promienie świetlne} definiuje się jako krzywe ortogonalne do czół falowych (styczne do $\grad S$), spełniające równanie promienia $\dv{}{s}\!\left(n\dv{\vc{r}}{s}\right) = \grad n$. Równanie eikonału jest ściśle równoważne \textbf{zasadzie Fermata}: światło między punktami $A$ i $B$ wybiera tor, dla którego droga optyczna przyjmuje wartość stacjonarną:
+\begin{equation*}
+  \delta \int_A^B n(\vc{r})\dd s = 0.
+\end{equation*}
+Z zasady Fermata wynikają wszystkie prawa optyki geometrycznej: prostoliniowość biegu promieni w ośrodku jednorodnym, prawo odbicia oraz prawo załamania Snelliusa. Optyka geometryczna załamuje się w pobliżu ognisk, kaustyk oraz przeszkód o rozmiarach porównywalnych z $\lambda_0$, gdzie dominuje dyfrakcja.
+
+\subsection*{Podstawowe przyrządy optyczne}
+Przyrządy optyczne służą do zwiększenia kąta widzenia obserwowanego obiektu. Ich skuteczność mierzy \textbf{powiększenie kątowe (wizualne)} $\Gamma = \tan\alpha'/\tan\alpha \approx \alpha'/\alpha$, gdzie $\alpha'$ jest kątem widzenia obrazu przez przyrząd, a $\alpha$ -- kątem widzenia przedmiotu gołym okiem (dla obiektów bliskich z odległości dobrego widzenia $d_0 \approx 25\,\mathrm{cm}$). W opisie cienkich soczewek stosujemy równanie $\frac{1}{x} + \frac{1}{y} = \frac{1}{f}$.
+
+\textbf{Lupa} to pojedyncza soczewka skupiająca (lub skorygowany układ soczewek) o krótkiej ogniskowej $f < d_0$. Przedmiot o wysokości $h$ umieszcza się w odległości $x \le f$, uzyskując obraz pozorny, prosty i powiększony. Gdy przedmiot znajduje się dokładnie w ognisku ($x = f$), obraz powstaje w nieskończoności i oko obserwuje go bez wysiłku akomodacyjnego ($\alpha' = h/f$, podczas gdy $\alpha = h/d_0$). Gdy obraz powstaje w odległości dobrego widzenia ($y = -d_0$), powiększenie jest nieco większe:
+\begin{equation*}
+  \Gamma_{\infty} = \frac{d_0}{f} \quad (\text{oko nieakomodowane}), \qquad \Gamma_{\max} = \frac{d_0}{f} + 1 \quad (\text{maksymalna akomodacja}).
+\end{equation*}
+
+\textbf{Luneta (teleskop refrakcyjny)} służy do obserwacji bardzo odległych obiektów. W lunecie astronomicznej Keplera układ tworzą dwie soczewki skupiające: obiektyw o dużej ogniskowej $f_1$ i okular o krótkiej ogniskowej $f_2$, ustawione w układzie afokalnym (teleskopowym) w odległości $L = f_1 + f_2$. Równoległa wiązka od odległego obiektu (pod kątem $\alpha$) tworzy w płaszczyźnie ogniskowej obiektywu rzeczywisty, odwrócony obraz pośredni o wysokości $h' = f_1\tan\alpha$, który leży jednocześnie w ognisku przednim okularu. Okular kieruje do oka równoległą wiązkę pod kątem $\alpha' = -h'/f_2$, skąd powiększenie kątowe wynosi:
+\begin{equation*}
+  \Gamma_{\text{lun}} = -\frac{f_1}{f_2}.
+\end{equation*}
+Znak minus oznacza obraz odwrócony (w lunecie Galileusza stosuje się okular rozpraszający $f_2 < 0$, $L = f_1 - \abs{f_2}$, co daje obraz prosty o powiększeniu $\Gamma = f_1/\abs{f_2}$, lecz mniejsze pole widzenia). Graniczną kątową zdolność rozdzielczą lunety wyznacza dyfrakcja na średnicy obiektywu $D$: $\theta_{\min} = 1{,}22\lambda/D$.
+
+\textbf{Mikroskop optyczny} służy do obserwacji bardzo małych, bliskich obiektów. Składa się z obiektywu o bardzo krótkiej ogniskowej $f_1$ oraz okularu o ogniskowej $f_2$, rozdzielonych tak, że odległość między tylnym ogniskiem obiektywu a przednim ogniskiem okularu wynosi $\Delta$ (optyczna długość tubusu). Przedmiot umieszczony tuż za ogniskiem obiektywu ($x_1 \gtrsim f_1$) daje rzeczywisty, powiększony i odwrócony obraz pośredni o powiększeniu liniowym $p_1 = -y_1/x_1 \approx -\Delta/f_1$. Obraz ten jest oglądany przez okular działający jak lupa ($\Gamma_2 = d_0/f_2$ dla oka nieakomodowanego), zatem całkowite powiększenie kątowe mikroskopu wynosi:
+\begin{equation*}
+  \Gamma_{\text{mik}} = p_1 \cdot \Gamma_2 = -\frac{\Delta}{f_1}\,\frac{d_0}{f_2}.
+\end{equation*}
+Podobnie jak w lunecie, użyteczne powiększenie mikroskopu ogranicza falowa natura światła. Zgodnie z kryterium Abbego minimalna rozróżnialna odległość $d_{\min}$ między dwoma punktami przedmiotu zależy od długości fali $\lambda$ i apertury numerycznej obiektywu $\mathrm{NA} = n\sin u$ (gdzie $u$ to połowa kąta aperturowego, a $n$ współczynnik załamania ośrodka immersyjnego):
+\begin{equation*}
+  d_{\min} = \frac{\lambda}{2n\sin u} = \frac{\lambda}{2\,\mathrm{NA}}.
+\end{equation*}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Optyka geometryczna to granica $\lambda_0 \to 0$ równania Helmholtza: równanie eikonału $(\grad S)^2 = n^2(\vc{r})$ i równoważna mu zasada Fermata $\delta \int n\dd s = 0$.
+  \item Lupa: $\Gamma_\infty = d_0/f$ (lub $\Gamma_{\max} = d_0/f + 1$), gdzie $d_0 \approx 25\,\mathrm{cm}$.
+  \item Luneta Keplera ($L = f_1 + f_2$): $\Gamma = -f_1/f_2$; granica rozdzielczości $\theta_{\min} = 1{,}22\lambda/D$.
+  \item Mikroskop: $\Gamma = -\frac{\Delta}{f_1}\frac{d_0}{f_2}$; granica rozdzielczości Abbego $d_{\min} = \frac{\lambda}{2n\sin u}$.
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 27
+% ----------------------------------------------------------------------------
+\topic{Oddziaływanie światła z ośrodkiem; prawa odbicia i załamania, całkowite wewnętrzne odbicie, dyspersja normalna i anomalna.}
+
+\subsection*{Oddziaływanie światła z ośrodkiem oraz prawa odbicia i załamania}
+Kiedy fala elektromagnetyczna wnika do ośrodka dielektrycznego, jej zmienne pole elektryczne wprawia elektrony związane w atomach i cząsteczkach w drgania wymuszone. Oscylujące dipole elektryczne emitują wtórne fale elektromagnetyczne o tej samej częstotliwości. Zgodnie z twierdzeniem o wygaszaniu Ewalda--Oseena interferencja fali pierwotnej i fal wtórnych prowadzi do powstania fali wypadkowej rozchodzącej się w ośrodku z efektywną prędkością fazową $v = c/n$, gdzie bezwzględny współczynnik załamania $n = \sqrt{\varepsilon_r \mu_r}$ (dla większości ośrodków optycznych $\mu_r \approx 1$, więc $n \approx \sqrt{\varepsilon_r}$).
+
+Na płaskiej granicy rozdziału dwóch ośrodków o współczynnikach załamania $n_1$ i $n_2$ równania Maxwella wymagają ciągłości składowych stycznych pól $\vc{E}$ i $\vc{H}$ w każdym punkcie powierzchni granicznej ($z = 0$) i w każdej chwili $t$. Wymusza to identyczność częstości fal padającej, odbitej i załamanej ($\omega_i = \omega_r = \omega_t = \omega$) oraz równość składowych stycznych wektorów falowych:
+\begin{equation*}
+  k_{i,\parallel} = k_{r,\parallel} = k_{t,\parallel} \implies
+  k_1\sin\theta_i = k_1\sin\theta_r = k_2\sin\theta_t.
+\end{equation*}
+Ponieważ $k_1 = n_1\omega/c$ oraz $k_2 = n_2\omega/c$, wynikają stąd bezpośrednio:
+\begin{enumerate}
+  \item współpłaszczyznowość promienia padającego, odbitego, załamanego i normalnej do granicy,
+  \item \textbf{prawo odbicia:} $\theta_r = \theta_i$,
+  \item \textbf{prawo załamania (Snelliusa):}
+  \begin{equation*}
+    n_1\sin\theta_1 = n_2\sin\theta_2.
+  \end{equation*}
+\end{enumerate}
+Stosunek amplitud (i natężeń) fali odbitej oraz załamanej do fali padającej określają równania Fresnela, zależne od polaryzacji ($s$ lub $p$) i kąta padania; w ośrodku bezstratnym współczynniki odbicia $R$ i transmisji $T$ spełniają $R + T = 1$.
+
+\subsection*{Całkowite wewnętrzne odbicie}
+Jeśli światło przechodzi z ośrodka optycznie gęstszego do rzadszego ($n_1 > n_2$), to $\theta_2 > \theta_1$. Gdy kąt padania osiąga \textbf{kąt graniczny} $\theta_{\text{gr}}$, promień załamany biegnie wzdłuż granicy ośrodków ($\theta_2 = \pi/2$):
+\begin{equation*}
+  \sin\theta_{\text{gr}} = \frac{n_2}{n_1}.
+\end{equation*}
+Dla kątów padania $\theta_1 > \theta_{\text{gr}}$ równanie Snelliusa daje $\sin\theta_2 = (n_1/n_2)\sin\theta_1 > 1$, wobec czego $\cos\theta_2 = \ii\sqrt{(n_1/n_2)^2\sin^2\theta_1 - 1}$ jest liczbą czysto urojoną. Równania Fresnela dają wówczas współczynnik odbicia równy jedności ($R = \abs{r}^2 = 1$ dla obu polaryzacji) -- zachodzi \textbf{całkowite wewnętrzne odbicie} (CWO), w którym cały strumień energii powraca do ośrodka pierwszego (z przesunięciem fazowym zależnym od polaryzacji).
+
+Warto jednak podkreślić, że pole w ośrodku rzadszym nie znika natychmiast na granicy: wnika ono na głębokość rzędu długości fali jako \textbf{fala zanikająca (ewanescentna)}, biegnąca wzdłuż powierzchni i tłumiona wykładniczo w głąb ośrodka ($z > 0$):
+\begin{equation*}
+  \vc{E}_t(x,z,t) = \vc{E}_{0t}\,\ee^{-\kappa z}\,\ee^{\ii(k_1 x \sin\theta_1 - \omega t)}, \qquad
+  \kappa = \frac{\omega}{c}\sqrt{n_1^2\sin^2\theta_1 - n_2^2}.
+\end{equation*}
+Fala ewanescentna nie przenosi średnio energii w głąb ośrodka drugiego, lecz zbliżenie trzeciego ośrodka o dużym współczynniku załamania na odległość $\lesssim \lambda$ powoduje tzw.\ zaburzone całkowite wewnętrzne odbicie (optyczny odpowiednik tunelowania kwantowego). CWO jest podstawą działania światłowodów, pryzmatów odbiciowych w lornetkach oraz spektroskopii osłabionego całkowitego odbicia (ATR).
+
+\subsection*{Dyspersja normalna i anomalna}
+Dyspersją nazywamy zależność współczynnika załamania $n$ (a tym samym prędkości fazowej) od częstotliwości $\omega$ lub długości fali $\lambda$. Zjawisko to wyjaśnia klasyczny \textbf{model oscylatora Lorentza}: elektron związany o masie $m$, częstości własnej $\omega_0$ i stałej tłumienia $\gamma$ podlega równaniu ruchu $m\ddot{\vc{r}} + m\gamma\dot{\vc{r}} + m\omega_0^2\vc{r} = -e\vc{E}_0\ee^{-\ii\omega t}$. Rozwiązanie stacjonarne daje moment dipolowy $\vc{p} = -e\vc{r}$, a po zsumowaniu po wszystkich $N$ atomach w jednostce objętości (z uwzględnieniem wielu rezonansów o siłach oscylatora $f_j$) otrzymujemy zespolony współczynnik załamania $\tilde{n}(\omega) = n(\omega) + \ii\kappa(\omega)$:
+\begin{equation*}
+  \tilde{n}^2(\omega) = 1 + \frac{Ne^2}{\varepsilon_0 m}\sum_j \frac{f_j}{\omega_{0j}^2 - \omega^2 - \ii\gamma_j\omega}.
+\end{equation*}
+Część urojona $\kappa(\omega)$ opisuje absorpcję (współczynnik pochłaniania $\alpha = 2\omega\kappa/c$), a część rzeczywista $n(\omega)$ -- refrakcję (obie wiążą przyczynowe relacje Kramersa--Kroniga). Wyróżniamy dwa reżimy dyspersji:
+\begin{itemize}
+  \item \textbf{dyspersja normalna} ($\dv{n}{\omega} > 0$, czyli $\dv{n}{\lambda} < 0$): występuje z dala od pasm absorpcji (np.\ w przezroczystym szkle dla światła widzialnego, gdzie rezonanse elektronowe leżą w UV). Współczynnik załamania rośnie ze wzrostem częstotliwości (światło fioletowe załamuje się silniej niż czerwone, co prowadzi do rozszczepienia światła białego w pryzmacie); dobrze opisuje ją wzór Cauchy'ego $n(\lambda) \approx A + B/\lambda^2$ lub wzór Sellmeiera;
+  \item \textbf{dyspersja anomalna} ($\dv{n}{\omega} < 0$, czyli $\dv{n}{\lambda} > 0$): zachodzi w wąskim otoczeniu częstości rezonansowej $\abs{\omega - \omega_0} \lesssim \gamma/2$, gdzie współczynnik załamania gwałtownie spada ze wzrostem $\omega$ (przy jednoczesnym silnym maksimum absorpcji $\kappa(\omega)$). Choć w tym obszarze prędkość fazowa $c/n$ lub formalna prędkość grupowa $v_{\text{g}} = c/\bigl(n + \omega\dv{n}{\omega}\bigr)$ może przekroczyć $c$ lub stać się ujemna, prędkość czoła sygnału (informacji) nigdy nie przekracza $c$.
+\end{itemize}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Prawa odbicia i załamania wynikają z ciągłości składowych stycznych pól: $\theta_r = \theta_i$ oraz $n_1\sin\theta_1 = n_2\sin\theta_2$.
+  \item Całkowite wewnętrzne odbicie ($n_1 > n_2$): zachodzi dla $\theta_1 > \theta_{\text{gr}}$, gdzie $\sin\theta_{\text{gr}} = n_2/n_1$; w ośrodku rzadszym istnieje fala ewanescentna zanikająca jak $\ee^{-\kappa z}$.
+  \item Dyspersja w modelu Lorentza: $\tilde{n}^2(\omega) = 1 + \frac{Ne^2}{\varepsilon_0 m}\sum_j \frac{f_j}{\omega_{0j}^2 - \omega^2 - \ii\gamma_j\omega}$.
+  \item Dyspersja normalna: $\dv{n}{\omega} > 0$ ($\dv{n}{\lambda} < 0$) poza pasmami absorpcji; dyspersja anomalna: $\dv{n}{\omega} < 0$ w pobliżu linii absorpcji ($\omega \approx \omega_0$).
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 28
+% ----------------------------------------------------------------------------
+\topic{Polaryzacja fal elektromagnetycznych: prawo Malusa, kąt Brewstera, dwójłomność kryształów, dwójłomność wymuszona, aktywność optyczna ciał.}
+
+\subsection*{Polaryzacja fal elektromagnetycznych i prawo Malusa}
+Fale elektromagnetyczne w próżni są poprzeczne: wektory $\vc{E}$ i $\vc{B}$ są wzajemnie prostopadłe oraz prostopadłe do kierunku propagacji $\vc{k}$. \textbf{Polaryzacja} opisuje ewolucję kierunku wektora pola elektrycznego $\vc{E}(t)$ (tzw.\ wektora świetlnego) w płaszczyźnie prostopadłej do $\vc{k}$. Rozkładając $\vc{E}$ na dwie składowe ortogonalne $E_x = E_{0x}\cos(kz-\omega t)$ i $E_y = E_{0y}\cos(kz-\omega t + \delta)$, wyróżniamy:
+\begin{itemize}
+  \item \textbf{polaryzację liniową} ($\delta = m\pi$): wektor $\vc{E}$ drga wzdłuż stałego kierunku,
+  \item \textbf{polaryzację kołową} ($E_{0x} = E_{0y}$ oraz $\delta = \pm\pi/2$): koniec wektora $\vc{E}$ zatacza okrąg (polaryzacja prawo- lub lewoskrętna),
+  \item \textbf{polaryzację eliptyczną} (przypadek ogólny): koniec wektora $\vc{E}$ zakreśla elipsę.
+\end{itemize}
+Światło naturalne (niespolaryzowane) stanowi niekoherentną superpozycję fal o szybko i losowo zmieniających się kierunkach polaryzacji.
+
+Gdy światło spolaryzowane liniowo o natężeniu $I_0$ pada na idealny polaryzator (analizator), którego oś transmisji tworzy kąt $\theta$ z kierunkiem drgań wektora $\vc{E}_0$, przechodzi wyłącznie składowa $E = E_0\cos\theta$. Ponieważ natężenie jest proporcjonalne do kwadratu amplitudy, otrzymujemy \textbf{prawo Malusa}:
+\begin{equation*}
+  I(\theta) = I_0\cos^2\theta.
+\end{equation*}
+Dla światła niespolaryzowanego padającego na idealny polaryzator średnia wartość wynosi $\avg{\cos^2\theta} = 1/2$, więc natężenie spada o połowę ($I = I_0/2$).
+
+\subsection*{Polaryzacja przez odbicie -- kąt Brewstera}
+Przy odbiciu światła od granicy dielektryków o współczynnikach $n_1$ i $n_2$ współczynniki odbicia Fresnela różnią się dla polaryzacji $s$ (prostopadłej do płaszczyzny padania) i $p$ (równoległej do niej). Przy szczególnym kącie padania -- \textbf{kącie Brewstera} $\theta_{\text{B}}$ -- promień odbity jest prostopadły do promienia załamanego ($\theta_{\text{B}} + \theta_2 = \pi/2$). Ponieważ dipole wzbudzone przez składową $p$ drgają wzdłuż kierunku promienia odbitego, a dipol nie promieniuje wzdłuż osi swoich drgań, składowa $p$ nie ulega odbiciu ($R_p = 0$) i fala odbita jest całkowicie spolaryzowana liniowo (polaryzacja $s$). Z prawa Snelliusa $n_1\sin\theta_{\text{B}} = n_2\sin(\pi/2 - \theta_{\text{B}}) = n_2\cos\theta_{\text{B}}$ wynika:
+\begin{equation*}
+  \tan\theta_{\text{B}} = \frac{n_2}{n_1}.
+\end{equation*}
+
+\subsection*{Dwójłomność naturalna kryształów i dwójłomność wymuszona}
+W kryształach optycznie anizotropowych (np.\ kalcyt $\mathrm{CaCO}_3$, kwarc) przenikalność elektryczna jest tensorem, przez co prędkość światła zależy od kierunku propagacji i polaryzacji. W krysztale jednoosiowym wyróżniona jest \textbf{oś optyczna}; wiązka padająca rozdziela się na dwie ortogonalnie spolaryzowane wiązki:
+\begin{itemize}
+  \item \textbf{promień zwyczajny ($o$)}: spolaryzowany prostopadle do płaszczyzny głównej (zawierającej oś optyczną i promień), spełnia prawo Snelliusa, ma stały współczynnik załamania $n_o$ (kulista powierzchnia falowa),
+  \item \textbf{promień nadzwyczajny ($e$)}: spolaryzowany w płaszczyźnie głównej, jego współczynnik załamania $n_e(\vartheta)$ zależy od kąta $\vartheta$ względem osi optycznej (elipsoidalna powierzchnia falowa) i w ogólności nie spełnia klasycznego prawa Snelliusa.
+\end{itemize}
+Wyróżnia się kryształy dodatnie ($n_e > n_o$, np.\ kwarc) i ujemne ($n_e < n_o$, np.\ kalcyt). Płytki wycięte równolegle do osi optycznej wprowadzają różnicę faz $\Delta\varphi = \frac{2\pi}{\lambda}\abs{n_e - n_o}d$ między składowymi $o$ i $e$: \textbf{ćwierćfalówka} ($\Delta\varphi = \pi/2$, $d = \lambda/(4\abs{n_e-n_o})$) zamienia polaryzację liniową pod kątem $45^\circ$ w kołową, natomiast \textbf{półfalówka} ($\Delta\varphi = \pi$) obraca płaszczyznę polaryzacji liniowej.
+
+\textbf{Dwójłomność wymuszona (sztuczna)} pojawia się w ośrodkach izotropowych pod wpływem zewnętrznych pól lub naprężeń:
+\begin{itemize}
+  \item \textbf{efekt Kerra} (kwadratowy efekt elektrooptyczny w cieczach polarnych, np.\ nitrobenzenie, i ciałach centrosymetrycznych): $\Delta n = n_\parallel - n_\perp = \lambda K E^2$ ($K$ -- stała Kerra; wykorzystanie w szybkich migawkach elektrooptycznych),
+  \item \textbf{efekt Pockelsa} (liniowy efekt elektrooptyczny wyłącznie w kryształach niecentrosymetrycznych, np.\ KDP, $\mathrm{LiNbO}_3$): $\Delta n \propto E$ (modulatory laserowe),
+  \item \textbf{efekt Cottona--Moutona} (kwadratowy efekt magnetooptyczny w polu magnetycznym $\vc{B} \perp \vc{k}$): $\Delta n = \lambda C B^2$,
+  \item \textbf{elastooptyka (fotoelastyczność)}: dwójłomność wywołana naprężeniami mechanicznymi $\Delta n = C_\sigma(\sigma_1 - \sigma_2)$, stosowana do wizualizacji naprężeń w materiałach.
+\end{itemize}
+
+\subsection*{Aktywność optyczna ciał}
+Aktywność optyczna to zdolność ośrodków chiralnych -- pozbawionych płaszczyzny i środka symetrii (np.\ kryształy kwarcu, roztwory sacharozy, glukozy, aminokwasów) -- do skręcania płaszczyzny polaryzacji przechodzącego przez nie światła liniowo spolaryzowanego. Zgodnie z wyjaśnieniem Fresnela istotą zjawiska jest \textbf{dwójłomność kołowa}: światło spolaryzowane liniowo można rozłożyć na dwie fale spolaryzowane kołowo (prawoskrętną $R$ i lewoskrętną $L$), które w ośrodku chiralnym mają różne współczynniki załamania ($n_R \neq n_L$). Po przebyciu drogi $l$ powstaje między nimi różnica faz $\Delta\varphi = \frac{2\pi}{\lambda}(n_L - n_R)l$, co powoduje obrót płaszczyzny polaryzacji o kąt:
+\begin{equation*}
+  \alpha = \frac{\Delta\varphi}{2} = \frac{\pi}{\lambda}(n_L - n_R)\,l.
+\end{equation*}
+Empirycznie opisuje to \textbf{prawo Biota}: dla ciał stałych $\alpha = [\alpha] l$, a dla roztworów substancji czynnych optycznie o stężeniu masowym $c$:
+\begin{equation*}
+  \alpha = [\alpha]_{\lambda}^{T}\, c\, l,
+\end{equation*}
+gdzie $[\alpha]_{\lambda}^{T}$ to skręcalność właściwa (zależna od długości fali -- dyspersja skręcalności optycznej -- oraz temperatury). Na zjawisku tym opiera się polarymetria (sacharymetria). Pokrewnym efektem wymuszonym w podłużnym polu magnetycznym ($\vc{B} \parallel \vc{k}$) jest \textbf{efekt Faradaya}: $\alpha = V B l$ ($V$ -- stała Verdeta); w przeciwieństwie do naturalnej aktywności optycznej kierunek skręcenia zależy od zwrotu $\vc{B}$, a nie od zwrotu $\vc{k}$ (jest to efekt nieodwracalny, co wykorzystuje się w izolatorach optycznych).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Prawo Malusa: $I(\theta) = I_0\cos^2\theta$; kąt Brewstera: $\tan\theta_{\text{B}} = n_2/n_1$ (odbicie daje wyłącznie polaryzację $s$).
+  \item Dwójłomność naturalna: rozdział na promień zwyczajny ($o$) i nadzwyczajny ($e$); płytki fazowe $\Delta\varphi = \frac{2\pi}{\lambda}\abs{n_e-n_o}d$.
+  \item Dwójłomność wymuszona: efekt Kerra ($\Delta n = \lambda K E^2$), Pockelsa ($\Delta n \propto E$), Cottona--Moutona ($\Delta n = \lambda C B^2$) i elastooptyka.
+  \item Aktywność optyczna (dwójłomność kołowa): $\alpha = \frac{\pi}{\lambda}(n_L - n_R)l$; prawo Biota $\alpha = [\alpha]_\lambda^T c l$; efekt Faradaya $\alpha = VBl$.
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 29
+% ----------------------------------------------------------------------------
+\topic{Naturalna szerokość linii widmowej -- czas życia stanów wzbudzonych. Stany metatrwałe.}
+
+\subsection*{Czas życia stanów wzbudzonych i naturalna szerokość linii}
+Zgodnie z mechaniką kwantową jedynie stan podstawowy izolowanego atomu jest ściśle stacjonarny (ma nieskończony czas życia). Każdy stan wzbudzony o energii $E_2$ ulega spontanicznej emisji fotonu (wywołanej oddziaływaniem z fluktuacjami próżni kwantowej pola elektromagnetycznego), przechodząc do stanu niższego $E_1$. Jeśli prawdopodobieństwo przejścia spontanicznego w jednostce czasu wynosi $A_{21}$ (współczynnik Einsteina emisji spontanicznej), a sumaryczne prawdopodobieństwo rozpadu do wszystkich niższych stanów to $\gamma = \sum_{k < 2} A_{2k}$, to liczba atomów $N(t)$ pozostających w stanie wzbudzonym maleje wykładniczo:
+\begin{equation*}
+  \dv{N}{t} = -\gamma N(t) \implies N(t) = N_0\,\ee^{-\gamma t} = N_0\,\ee^{-t/\tau}, \qquad \tau = \frac{1}{\gamma}.
+\end{equation*}
+Wielkość $\tau$ jest \textbf{średnim czasem życia} stanu wzbudzonego. Dla dozwolonych przejść dipolowych elektrycznych (E1) w zakresie optycznym wynosi on typowo $\tau \sim 10^{-8}\,\mathrm{s}$.
+
+Ze skończonym czasem życia stanu wzbudzonego wiąże się fundamentalna \textbf{naturalna szerokość linii widmowej}. Z kwantowomechanicznej relacji nieoznaczoności czas--energia wynika, że energia poziomu wzbudzonego nie może być ściśle określona, lecz ulega rozmyciu o wielkość $\Delta E$:
+\begin{equation*}
+  \Delta E \cdot \tau \approx \hbar \implies \Delta\omega_{\text{nat}} = \frac{\Delta E}{\hbar} = \frac{1}{\tau} = \gamma, \qquad \Delta f_{\text{nat}} = \frac{1}{2\pi\tau}.
+\end{equation*}
+Dokładny kształt linii widmowej (tzw.\ \textbf{profil Lorentza}) można wyprowadzić zarówno w elektrodynamice kwantowej (teoria Weisskopfa--Wignera), jak i w modelu klasycznego oscylatora tłumionego. Ponieważ natężenie promieniowania zanika jak $I(t) \propto \abs{E(t)}^2 \propto \ee^{-\gamma t}$, pole elektryczne emitowanego ciągu falowego dla $t \ge 0$ ma postać $E(t) = E_0\,\ee^{-\gamma t/2}\ee^{-\ii\omega_0 t}$. Jego transformata Fouriera wynosi:
+\begin{equation*}
+  \tilde{E}(\omega) = \int_0^{\infty} E_0\,\ee^{-\gamma t/2}\,\ee^{\ii(\omega - \omega_0)t}\dd t = \frac{E_0}{\gamma/2 - \ii(\omega - \omega_0)}.
+\end{equation*}
+Widmowa gęstość natężenia $I(\omega) \propto \abs{\tilde{E}(\omega)}^2$ przyjmuje więc postać rozkładu Lorentza (Breita--Wignera):
+\begin{equation*}
+  I(\omega) = I(\omega_0)\,\frac{(\gamma/2)^2}{(\omega - \omega_0)^2 + (\gamma/2)^2}.
+\end{equation*}
+Pełna szerokość połówkowa linii (FWHM, czyli odstęp częstości, przy których $I = \frac{1}{2}I(\omega_0)$) jest dokładnie równa $\Delta\omega_{\text{nat}} = \gamma = 1/\tau$. Jeśli przejście zachodzi między dwoma stanami wzbudzonymi o czasach życia $\tau_1$ i $\tau_2$, szerokości obu poziomów sumują się: $\Delta\omega_{\text{nat}} = \tau_1^{-1} + \tau_2^{-1}$. W skali długości fali mamy $\Delta\lambda_{\text{nat}} = \frac{\lambda_0^2}{2\pi c}\Delta\omega_{\text{nat}} = \frac{\lambda_0^2}{2\pi c\tau}$, co dla $\lambda_0 = 500\,\mathrm{nm}$ i $\tau = 10^{-8}\,\mathrm{s}$ daje zaledwie $\Delta\lambda_{\text{nat}} \approx 1{,}3 \times 10^{-5}\,\mathrm{nm}$.
+
+W typowych gazach naturalna szerokość linii jest maskowana przez silniejsze mechanizmy poszerzania: \textbf{poszerzenie zderzeniowe (ciśnieniowe)}, skracające spójny czas emisji (poszerzenie jednorodne o profilu Lorentza), oraz \textbf{poszerzenie dopplerowskie}, wywołane ruchem termicznym atomów (poszerzenie niejednorodne o profilu Gaussa; splot obu efektów daje profil Voigta).
+
+\subsection*{Stany metatrwałe}
+\textbf{Stanem metatrwałym} nazywamy wzbudzony stan kwantowy atomu, cząsteczki lub jądra atomowego o czasie życia znacznie dłuższym niż typowe czasy życia stanów wzbudzonych -- od $\tau \sim 10^{-3}\,\mathrm{s}$ do kilku sekund (a w układach jądrowych, tzw.\ izomerach jądrowych, nawet lat). Przyczyną tak długiego czasu życia jest fakt, że wszystkie przejścia z tego poziomu do stanów o niższej energii są \textbf{wzbronione w przybliżeniu dipolowym elektrycznym (E1)} przez kwantowe reguły wyboru (m.in.\ $\Delta l = \pm 1$, $\Delta S = 0$, zmiana parzystości funkcji falowej).
+
+Rozpad stanu metatrwałego może zachodzić jedynie w znacznie mniej prawdopodobnych procesach wyższych rzędów: przejściach dipolowych magnetycznych (M1), kwadrupolowych elektrycznych (E2), słabo dozwolonych przejściach interkombinacyjnych (wskutek sprzężenia spin--orbita łamiącego $\Delta S = 0$) lub w emisji dwufotonowej (klasyczny przykład: stan $2s$ atomu wodoru, dla którego przejście E1 do $1s$ jest wzbronione przez $\Delta l = 0$, a czas życia wynosi $\tau \approx 0{,}12\,\mathrm{s}$).
+
+Stany metatrwałe mają fundamentalne znaczenie w fizyce i technice:
+\begin{itemize}
+  \item \textbf{Lasery:} długi czas życia stanu metatrwałego umożliwia akumulację wzbudzonych atomów i wytworzenie \textbf{inwersji obsadzeń} ($N_2 > N_1$), koniecznej, aby emisja wymuszona przeważyła nad absorpcją (np.\ poziom metatrwały jonów $\mathrm{Cr}^{3+}$ w laserze rubinowym o $\tau \approx 3\,\mathrm{ms}$ lub stany $2^1\mathrm{S}$ i $2^3\mathrm{S}$ helu przekazujące zderzeniowo energię atomom neonu w laserze He--Ne).
+  \item \textbf{Fosforescencja:} w cząsteczkach organicznych i luminoforach przejście ze stanu trypletowego $T_1$ do podstawowego stanu singletowego $S_0$ jest wzbronione spinowo ($\Delta S \neq 0$), co skutkuje długotrwałym świeceniem po wyłączeniu źródła wzbudzenia.
+  \item \textbf{Astrofizyka i zegary optyczne:} w skrajnie rozrzedzonych mgławicach gazowych czas między zderzeniami przekracza czas życia stanów metatrwałych, dzięki czemu obserwuje się silne tzw.\ linie wzbronione (np.\ zielona linia dwukrotnie zjonizowanego tlenu $[\mathrm{O\,III}]$ $500{,}7\,\mathrm{nm}$). Ultrawąskie linie przejść z poziomów metatrwałych ($\Delta f \lesssim 1\,\mathrm{Hz}$) wykorzystuje się w najdokładniejszych współczesnych atomowych zegarach optycznych (np.\ na atomach strontu lub iterbu).
+\end{itemize}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Zanik obsadzenia stanu wzbudzonego: $N(t) = N_0\ee^{-t/\tau}$, gdzie $\tau = 1/\gamma$ to średni czas życia (dla przejść E1: $\tau \sim 10^{-8}\,\mathrm{s}$).
+  \item Naturalna szerokość linii (z $\Delta E\cdot\tau \approx \hbar$): profil Lorentza $I(\omega) = I_0\frac{(\gamma/2)^2}{(\omega-\omega_0)^2 + (\gamma/2)^2}$, FWHM $\Delta\omega_{\text{nat}} = 1/\tau$ (dla przejścia między dwoma stanami wzbudzonymi $\tau_1^{-1}+\tau_2^{-1}$).
+  \item Stany metatrwałe ($\tau \sim 10^{-3}\text{--}10^1\,\mathrm{s}$): przejścia E1 do niższych stanów są wzbronione przez reguły wyboru; stanowią podstawę inwersji obsadzeń w laserach, fosforescencji i zegarów optycznych.
+\end{itemize}
+\end{keybox}
+
+
+% ----------------------------------------------------------------------------
+% Zagadnienie 30
+% ----------------------------------------------------------------------------
+\topic{Doświadczenie Rutherforda -- wpływ rezultatów tego doświadczenia na model budowy atomu.}
+
+\subsection*{Stan wiedzy przed doświadczeniem i układ eksperymentalny}
+Na początku XX wieku powszechnie akceptowany był \textbf{model atomu J.\ J.\ Thomsona} (1904, tzw.\ model ,,ciasta z rodzynkami''), w którym ładunek dodatni $+Ze$ był rozłożony jednorodnie w całej kuli atomowej o promieniu $R_{\text{a}} \approx 10^{-10}\,\mathrm{m}$, a wewnątrz niej tkwiły lekkie ujemne elektrony. Z prawa Gaussa maksymalne natężenie pola elektrycznego w takim atomie jest stosunkowo niewielkie; w konsekwencji szybka i ciężka cząstka $\alpha$ ($^4\mathrm{He}^{2+}$, $m_\alpha \approx 7300\,m_e$, energia kinetyczna $E_k \approx 5\text{--}7{,}7\,\mathrm{MeV}$) przechodząc przez cienką folię metalową powinna ulegać w pojedynczym zderzeniu odchyleniu nieprzekraczającemu ułamka stopnia ($\lesssim 0{,}01^\circ$). Nawet wielokrotne rozpraszanie statystyczne w kilkuset warstwach atomowych dawałoby rozkład kątowy o średnim odchyleniu rzędu $1^\circ$, a prawdopodobieństwo rozproszenia wstecznego ($\theta > 90^\circ$) byłoby zaniedbywalnie małe ($\sim 10^{-3500}$).
+
+W serii słynnych eksperymentów przeprowadzonych w latach 1909--1913 pod kierunkiem Ernesta Rutherforda przez Hansa Geigera i Ernesta Marsdena skolimowaną wiązkę cząstek $\alpha$ ze źródła promieniotwórczego skierowano w próżni na ultracienką folię złotą (o grubości $d \approx 0{,}4\text{--}1\,\mu\mathrm{m}$). Liczbę cząstek rozproszonych pod różnymi kątami $\theta$ zliczano za pomocą obracanego mikroskopu z ekranem scyntylacyjnym pokrytym siarczkiem cynku ($\mathrm{ZnS}$). Wyniki okazały się przełomowe: choć znakomita większość cząstek $\alpha$ przechodziła przez folię niemal bez odchylenia, około $1$ na $8000$ cząstek ulegała rozproszeniu o kąt $\theta > 90^\circ$, a niektóre zawracały niemal dokładnie wstecz ($\theta \approx 180^\circ$).
+
+\subsection*{Teoria rozpraszania kulombowskiego i wzór Rutherforda}
+W 1911 roku Rutherford wyjaśnił obserwacje, przyjmując, że cały ładunek dodatni $+Ze$ oraz niemal cała masa atomu ($M \gg m_\alpha$) są skupione w niezwykle małym, centralnym \textbf{jądrze atomowym}, które oddziałuje z cząstką $\alpha$ (ładunek $+ze$, $z = 2$) odpychającą siłą Coulomba $F(r) = \frac{1}{4\pi\varepsilon_0}\frac{zZe^2}{r^2}$. Tor cząstki w centralnym polu $1/r^2$ jest hiperbolą o ognisku w jądrze.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95, >=Stealth, font=\small]
+  % Oś zderzenia
+  \draw[dashed, MutedGray] (-3.6,0) -- (3.2,0);
+  % Jądro
+  \fill[PrimaryBlue] (0,0) circle (0.11);
+  \node[PrimaryBlue, below] at (0,-0.15) {Jądro $+Ze$};
+  % Parametr zderzenia b
+  \draw[dashed, AccentBlue] (-3.5,1.15) -- (0.8,1.15);
+  \draw[<->, AccentBlue, thick] (-2.6,0) -- (-2.6,1.15);
+  \node[AccentBlue, left] at (-2.6,0.58) {$b$};
+  % Tor hiperboliczny cząstki alfa (przybliżenie krzywą gładką zgodną z asymptotami)
+  \draw[very thick, red!75!black, ->] (-3.5,1.15) .. controls (-0.8,1.15) and (-0.25,1.1) .. (0.35,1.45) .. controls (1.0,1.82) and (1.8,2.28) .. (2.6,2.75);
+  \node[red!75!black, above] at (-2.1,1.2) {cząstka $\alpha$ ($+ze, E_k$)};
+  % Asymptota wychodząca i kąt rozproszenia theta
+  \draw[dashed, MutedGray] (-0.35,1.15) -- (2.7,2.85);
+  \draw[->, PrimaryBlue, thick] (0.55,1.15) arc (0:29:0.9);
+  \node[PrimaryBlue] at (0.88,1.42) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+Z zasad zachowania energii $E_k$ i momentu pędu $L = b\sqrt{2m_\alpha E_k}$ wynika ścisła zależność między parametrem zderzenia $b$ a kątem rozproszenia $\theta$:
+\begin{equation*}
+  b = \frac{zZe^2}{8\pi\varepsilon_0 E_k}\cot\!\left(\frac{\theta}{2}\right) = \frac{d_{\min}}{2}\cot\!\left(\frac{\theta}{2}\right), \qquad d_{\min} = \frac{zZe^2}{4\pi\varepsilon_0 E_k},
+\end{equation*}
+gdzie $d_{\min}$ to odległość najmniejszego zbliżenia w zderzeniu czołowym ($b = 0$, $\theta = \pi$), wyznaczona z warunku $E_k = \frac{1}{4\pi\varepsilon_0}\frac{zZe^2}{d_{\min}}$. Dla cząstek $\alpha$ o energii $E_k \approx 7{,}7\,\mathrm{MeV}$ padających na złoto ($Z = 79$) otrzymujemy $d_{\min} \approx 3 \times 10^{-14}\,\mathrm{m}$. Brak odstępstw od oddziaływania kulombowskiego aż do tej odległości pozwolił oszacować promień jądra jako $R_{\text{j}} \lesssim 10^{-14}\,\mathrm{m}$ -- co najmniej cztery rzędy wielkości mniej niż promień całego atomu!
+
+Ponieważ cząstki wpadające w pierścień o polu $2\pi b\,\abs{\dd b}$ rozpraszają się w kąt bryłowy $\dd\Omega = 2\pi\sin\theta\dd\theta$, różniczkowy przekrój czynny opisuje \textbf{wzór Rutherforda}:
+\begin{equation*}
+  \dv{\sigma}{\Omega} = \frac{b}{\sin\theta}\abs{\dv{b}{\theta}} = \left(\frac{zZe^2}{16\pi\varepsilon_0 E_k}\right)^2 \frac{1}{\sin^4(\theta/2)}.
+\end{equation*}
+W 1913 roku Geiger i Marsden potwierdzili wszystkie przewidywania tego wzoru: zależność kątową $\propto \sin^{-4}(\theta/2)$, odwrotną proporcjonalność do kwadratu energii $\propto E_k^{-2}$ oraz proporcjonalność do $Z^2$ i grubości folii $d$ (rozpraszanie jednokrotne). Dopiero przy odpowiednio wysokich energiach, gdy $d_{\min} \lesssim R_{\text{j}}$, pojawiają się odstępstwa od wzoru Rutherforda, ujawniające działanie krótkozasięgowych sił jądrowych i pozwalające bezpośrednio wyznaczyć rozmiar jądra ($R_{\text{j}} \approx r_0 A^{1/3}$, $r_0 \approx 1{,}2\,\mathrm{fm}$).
+
+\subsection*{Wpływ na model budowy atomu}
+Wyniki doświadczenia Rutherforda zrewolucjonizowały fizykę atomową:
+\begin{enumerate}
+  \item \textbf{Obalenie modelu Thomsona i narodziny modelu jądrowego (planetarnego):} atom jest niemal całkowicie ,,pusty'' -- skupia ponad $99{,}9\%$ masy i cały ładunek dodatni w punktowym jądrze o promieniu $R_{\text{j}} \sim 10^{-15}\text{--}10^{-14}\,\mathrm{m}$, wokół którego w obszarze o promieniu $R_{\text{a}} \sim 10^{-10}\,\mathrm{m}$ poruszają się elektrony.
+  \item \textbf{Kryzys fizyki klasycznej:} w modelu planetarnym elektron krążący po orbicie podlega przyspieszeniu dośrodkowemu, więc zgodnie z elektrodynamiką klasyczną (wzór Larmora $P = \frac{e^2 a^2}{6\pi\varepsilon_0 c^3}$) powinien nieustannie wypromieniowywać energię o widmie ciągłym i w czasie rzędu $\sim 10^{-11}\,\mathrm{s}$ spaść po spirali na jądro. Atom klasyczny byłby zatem całkowicie niestabilny, w jaskrawej sprzeczności z trwałością materii i dyskretnymi widmami liniowymi atomów.
+  \item \textbf{Impuls do powstania fizyki kwantowej atomu:} rozwiązanie tego paradoksu zaproponował Niels Bohr (1913), postulując istnienie stacjonarnych orbit bez promieniowania (z kwantowaniem momentu pędu $L = n\hbar$) oraz kwantową emisję/absorpcję fotonów przy przeskokach między poziomami ($hf = E_n - E_m$). Ostateczne i pełne wyjaśnienie stabilności oraz struktury atomu przyniosła mechanika kwantowa (równanie Schrödingera i Diraca, zasada nieoznaczoności Heisenberga).
+\end{enumerate}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Parametr zderzenia i odległość minimalna: $b = \frac{d_{\min}}{2}\cot(\theta/2)$, $d_{\min} = \frac{zZe^2}{4\pi\varepsilon_0 E_k}$ (daje oszacowanie $R_{\text{j}} \lesssim 10^{-14}\,\mathrm{m} \ll R_{\text{a}} \sim 10^{-10}\,\mathrm{m}$).
+  \item Wzór Rutherforda na różniczkowy przekrój czynny: $\dv{\sigma}{\Omega} = \left(\frac{zZe^2}{16\pi\varepsilon_0 E_k}\right)^2 \frac{1}{\sin^4(\theta/2)}$.
+  \item Konsekwencje: obalenie modelu Thomsona, odkrycie jądra atomowego, ujawnienie klasycznej niestabilności modelu planetarnego oraz bezpośredni impuls do stworzenia modelu Bohra i mechaniki kwantowej.
+\end{itemize}
+\end{keybox}

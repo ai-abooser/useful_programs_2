@@ -1,0 +1,653 @@
+% ============================================================================
+% Fizyka teoretyczna -- zagadnienia 1--9
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 1
+% ----------------------------------------------------------------------------
+\topic{Funkcja Lagrange'a i równania Lagrange'a na przykładzie oscylatora harmonicznego. Rozwiązania równania Lagrange'a.}
+
+\subsection*{Formalizm Lagrange'a i zasada najmniejszego działania}
+W mechanice analitycznej stan konfiguracji układu mechanicznego o $s$ stopniach swobody w chwili $t$ opisuje się za pomocą zbioru niezależnych \emph{współrzędnych uogólnionych} $q = (q_1, q_2, \dots, q_s)$ oraz stowarzyszonych z nimi \emph{prędkości uogólnionych} $\dot{q} = (\dot{q}_1, \dot{q}_2, \dots, \dot{q}_s)$, gdzie kropka oznacza pochodną po czasie ($\dot{q}_i \equiv \dv{q_i}{t}$). Podstawową funkcją determinującą dynamikę układu jest \emph{funkcja Lagrange'a} (lagranżjan) $L(q, \dot{q}, t)$. Dla układów zachowawczych, w których siły zewnętrzne i wewnętrzne pochodzą od potencjału $V(q, t)$ (niezależnego od prędkości), funkcja Lagrange'a wyraża się różnicą energii kinetycznej $T$ i energii potencjalnej $V$:
+\begin{equation*}
+  L(q, \dot{q}, t) = T(q, \dot{q}, t) - V(q, t).
+\end{equation*}
+Lagranżjan nie jest określony jednoznacznie: dodanie zupełnej pochodnej czasowej dowolnej gładkiej funkcji położeń i czasu, $L'(q, \dot{q}, t) = L(q, \dot{q}, t) + \dv{}{t}f(q, t)$, nie zmienia równań ruchu (jest to tzw. transformacja cechowania lagranżjanu).
+
+Równania ruchu wynikają z wariacyjnej \emph{zasady najmniejszego działania} (zasady Hamiltona). Spośród wszystkich możliwych trajektorii $q(t)$ łączących ustalone konfiguracje początkową $q(t_1) = q^{(1)}$ i końcową $q(t_2) = q^{(2)}$, układ realizuje tę, dla której funkcjonał działania
+\begin{equation*}
+  S[q] = \int_{t_1}^{t_2} L(q(t), \dot{q}(t), t) \dd t
+\end{equation*}
+przyjmuje wartość stacjonarną, czyli jego pierwsza wariacja znika: $\delta S = 0$. Rozważając jednoczesną wariację trajektorii $q_i(t) \to q_i(t) + \delta q_i(t)$ przy ustalonych końcach $\delta q_i(t_1) = \delta q_i(t_2) = 0$ oraz korzystając z przemienności wariacji i różniczkowania ($\delta \dot{q}_i = \dv{}{t}\delta q_i$), obliczamy:
+\begin{align*}
+  \delta S
+  &= \int_{t_1}^{t_2} \sum_{i=1}^{s} \left( \pdv{L}{q_i}\delta q_i + \pdv{L}{\dot{q}_i}\delta\dot{q}_i \right) \dd t \\
+  &= \left[ \sum_{i=1}^{s} \pdv{L}{\dot{q}_i}\delta q_i \right]_{t_1}^{t_2}
+     + \int_{t_1}^{t_2} \sum_{i=1}^{s} \left[ \pdv{L}{q_i} - \dv{}{t}\left(\pdv{L}{\dot{q}_i}\right) \right] \delta q_i \dd t = 0.
+\end{align*}
+Człon brzegowy znika dzięki warunkom $\delta q_i(t_1) = \delta q_i(t_2) = 0$. Ponieważ wariacje $\delta q_i(t)$ na przedziale $(t_1, t_2)$ są dowolne i wzajemnie niezależne, na mocy podstawowego lematu rachunku wariacyjnego otrzymujemy układ $s$ równań różniczkowych zwyczajnych drugiego rzędu -- \emph{równania Eulera--Lagrange'a}:
+\begin{equation*}
+  \dv{}{t}\left(\pdv{L}{\dot{q}_i}\right) - \pdv{L}{q_i} = 0, \qquad i = 1, 2, \dots, s.
+\end{equation*}
+Równania te zachowują identyczną postać w dowolnym układzie współrzędnych uogólnionych (są kowariantne względem transformacji punktowych $q \to Q(q,t)$).
+
+\subsection*{Oscylator harmoniczny -- lagranżjan i równanie ruchu}
+Rozważmy jednowymiarowy oscylator harmoniczny: punkt materialny o masie $m$, poruszający się wzdłuż osi $x$ pod wpływem siły sprężystej $F(x) = -kx$ (gdzie $k > 0$ jest stałą sprężystości). Układ ma jeden stopień swobody ($s = 1$), a naturalną współrzędną uogólnioną jest wychylenie z położenia równowagi $q_1 = x$. Energia kinetyczna i potencjalna wynoszą odpowiednio
+\begin{equation*}
+  T = \frac{1}{2}m\dot{x}^2, \qquad V(x) = -\int_{0}^{x} (-k\xi)\dd\xi = \frac{1}{2}kx^2,
+\end{equation*}
+skąd funkcja Lagrange'a ma postać
+\begin{equation*}
+  L(x, \dot{x}) = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2.
+\end{equation*}
+Obliczamy pochodne cząstkowe lagranżjanu:
+\begin{equation*}
+  \pdv{L}{\dot{x}} = m\dot{x}, \qquad \dv{}{t}\left(\pdv{L}{\dot{x}}\right) = m\ddot{x}, \qquad \pdv{L}{x} = -kx.
+\end{equation*}
+Podstawiając je do równania Eulera--Lagrange'a, otrzymujemy liniowe równanie różniczkowe drugiego rzędu o stałych współczynnikach:
+\begin{equation*}
+  m\ddot{x} + kx = 0 \quad \Longleftrightarrow \quad \ddot{x} + \omega_0^2 x = 0, \qquad \text{gdzie } \omega_0 = \sqrt{\frac{k}{m}}.
+\end{equation*}
+Wielkość $\omega_0$ nazywamy \emph{częstością kołową drgań własnych} oscylatora.
+
+\subsection*{Rozwiązania równania Lagrange'a i analiza fizyczna}
+Poszukując rozwiązania w postaci wykładniczej $x(t) = \ee^{rt}$, otrzymujemy równanie charakterystyczne $r^2 + \omega_0^2 = 0$, którego pierwiastkami są liczby czysto urojone $r_{1,2} = \pm \ii \omega_0$. Rozwiązanie ogólne jest kombinacją liniową rozwiązań bazowych:
+\begin{equation*}
+  x(t) = \alpha \ee^{\ii\omega_0 t} + \beta \ee^{-\ii\omega_0 t}.
+\end{equation*}
+Wymagając, aby $x(t) \in \mathbb{R}$ (czyli $\beta = \alpha^*$), po zastosowaniu wzoru Eulera $\ee^{\pm\ii\omega_0 t} = \cos(\omega_0 t) \pm \ii\sin(\omega_0 t)$ dostajemy równoważne postaci rzeczywiste:
+\begin{equation*}
+  x(t) = C_1 \cos(\omega_0 t) + C_2 \sin(\omega_0 t) = A \cos(\omega_0 t + \varphi_0),
+\end{equation*}
+gdzie $C_1, C_2 \in \mathbb{R}$ (odpowiednio amplituda $A \ge 0$ i faza początkowa $\varphi_0 \in [0, 2\pi)$) wyznacza się z warunków początkowych $x(0) = x_0$, $\dot{x}(0) = v_0$:
+\begin{equation*}
+  C_1 = x_0, \qquad C_2 = \frac{v_0}{\omega_0}, \qquad A = \sqrt{x_0^2 + \frac{v_0^2}{\omega_0^2}}, \qquad \tan\varphi_0 = -\frac{v_0}{\omega_0 x_0} \quad (\text{z doborem ćwiartki z } C_1, C_2).
+\end{equation*}
+Ruch jest ściśle okresowy o okresie $T_0 = \frac{2\pi}{\omega_0} = 2\pi\sqrt{\frac{m}{k}}$, niezależnym od amplitudy $A$ (własność \emph{izochronizmu}). Ponieważ lagranżjan nie zależy jawnie od czasu ($\pdv{L}{t} = 0$), zachowana jest całka energii:
+\begin{equation*}
+  E = \dot{x}\pdv{L}{\dot{x}} - L = \frac{1}{2}m\dot{x}^2 + \frac{1}{2}kx^2 = \frac{1}{2}kA^2 = \frac{1}{2}m\omega_0^2 A^2 = \const.
+\end{equation*}
+W trakcie drgań następuje cykliczna zamiana energii kinetycznej w potencjalną i odwrotnie, przy czym średnie czasowe za okres są sobie równe: $\avg{T} = \avg{V} = \frac{1}{2}E$ (twierdzenie o wiriale dla potencjału kwadratowego).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Zasada Hamiltona $\delta \int_{t_1}^{t_2} L(q,\dot{q},t)\dd t = 0$ prowadzi do równań Eulera--Lagrange'a: $\dv{}{t}\!\left(\pdv{L}{\dot{q}_i}\right) - \pdv{L}{q_i} = 0$.
+  \item Oscylator harmoniczny 1D: $L = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2 \implies \ddot{x} + \omega_0^2 x = 0$, $\omega_0 = \sqrt{k/m}$.
+  \item Rozwiązanie ogólne: $x(t) = x_0\cos(\omega_0 t) + \frac{v_0}{\omega_0}\sin(\omega_0 t) = A\cos(\omega_0 t + \varphi_0)$.
+  \item Drgania są izochroniczne ($T_0 = 2\pi\sqrt{m/k}$ nie zależy od $A$), a całkowita energia $E = \frac{1}{2}kA^2$ jest stała w czasie.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 2
+% ----------------------------------------------------------------------------
+\topic{Stopnie swobody, uogólnione położenia i prędkości na przykładzie swobodnego ruchu punktu materialnego po powierzchni kuli -- równania Lagrange'a.}
+
+\subsection*{Więzy, stopnie swobody, położenia i prędkości uogólnione}
+Położenie układu złożonego z $N$ punktów materialnych w przestrzeni trójwymiarowej określone jest przez $3N$ współrzędnych kartezjańskich wektorów wodzących $\vc{r}_1, \dots, \vc{r}_N$. W wielu zagadnieniach ruch podlega ograniczeniom geometrycznym lub kinematycznym zwanym \emph{więzami}. Jeśli więzy można zapisać w postaci $m$ niezależnych równań algebraicznych wiążących współrzędne i ewentualnie czas,
+\begin{equation*}
+  f_\alpha(\vc{r}_1, \dots, \vc{r}_N, t) = 0, \qquad \alpha = 1, 2, \dots, m,
+\end{equation*}
+nazywamy je \emph{więzami holonomicznymi} (ponadto \emph{skleronomicznymi}, gdy nie zależą jawnie od czasu, oraz \emph{reonomicznymi}, gdy czas występuje jawnie). Liczba \emph{stopni swobody} układu $s$ to minimalna liczba niezależnych parametrów niezbędnych do jednoznacznego wyznaczenia konfiguracji układu w ustalonej chwili:
+\begin{equation*}
+  s = 3N - m.
+\end{equation*}
+Wspomniane niezależne parametry $q_1, q_2, \dots, q_s$ nazywamy \emph{uogólnionymi położeniami} (współrzędnymi uogólnionymi). Nie muszą one mieć wymiaru długości -- mogą być kątami, powierzchniami czy kombinacjami współrzędnych. Pozwalają one sparametryzować rozmaitość konfiguracyjną układu: $\vc{r}_a = \vc{r}_a(q_1, \dots, q_s, t)$ dla $a = 1, \dots, N$, dzięki czemu równania więzów są spełnione tożsamościowo.
+
+Pochodne czasowe uogólnionych położeń, $\dot{q}_i = \dv{q_i}{t}$, nazywamy \emph{uogólnionymi prędkościami}. Prędkość kartezjańska $a$-tego punktu materialnego wyraża się przez uogólnione położenia i prędkości wzorem
+\begin{equation*}
+  \vc{v}_a = \dv{\vc{r}_a}{t} = \sum_{i=1}^{s} \pdv{\vc{r}_a}{q_i}\dot{q}_i + \pdv{\vc{r}_a}{t}.
+\end{equation*}
+Zasadniczą zaletą formalizmu Lagrange'a dla układów z więzami idealnymi (dla których praca wirtualna sił reakcji więzów znika) jest całkowite wyeliminowanie nieznanych sił reakcji z równań ruchu.
+
+\subsection*{Swobodny punkt materialny na powierzchni kuli}
+Rozważmy punkt materialny o masie $m$, który może poruszać się bez tarcia i bez działania sił zewnętrznych ($V = 0$) po powierzchni nieruchomej kuli o promieniu $R$. Układ składa się z $N = 1$ punktu i podlega $m_{\text{więz}} = 1$ więzowi holonomicznemu, skleronomicznemu:
+\begin{equation*}
+  x^2 + y^2 + z^2 - R^2 = 0.
+\end{equation*}
+Liczba stopni swobody wynosi zatem $s = 3\cdot 1 - 1 = 2$. Jako uogólnione położenia wybieramy kąty sferyczne: kąt biegunowy $q_1 = \theta \in (0, \pi)$ oraz kąt azymutalny $q_2 = \varphi \in [0, 2\pi)$. Odpowiadające im uogólnione prędkości to prędkości kątowe $\dot{\theta}$ i $\dot{\varphi}$. Związek ze współrzędnymi kartezjańskimi ma postać
+\begin{equation*}
+  x = R\sin\theta\cos\varphi, \qquad y = R\sin\theta\sin\varphi, \qquad z = R\cos\theta.
+\end{equation*}
+Różniczkując po czasie przy stałym promieniu $R$, otrzymujemy składowe prędkości:
+\begin{align*}
+  \dot{x} &= R\cos\theta\cos\varphi\,\dot{\theta} - R\sin\theta\sin\varphi\,\dot{\varphi}, \\
+  \dot{y} &= R\cos\theta\sin\varphi\,\dot{\theta} + R\sin\theta\cos\varphi\,\dot{\varphi}, \\
+  \dot{z} &= -R\sin\theta\,\dot{\theta}.
+\end{align*}
+Obliczając kwadrat prędkości $v^2 = \dot{x}^2 + \dot{y}^2 + \dot{z}^2$, wszystkie wyrazy mieszane $\dot{\theta}\dot{\varphi}$ redukują się i otrzymujemy metrykę sfery $S^2$:
+\begin{equation*}
+  v^2 = R^2\left(\dot{\theta}^2 + \sin^2\theta\,\dot{\varphi}^2\right).
+\end{equation*}
+Ponieważ ruch jest swobodny ($V = 0$), funkcja Lagrange'a jest równa wyłącznie energii kinetycznej:
+\begin{equation*}
+  L(\theta, \dot{\theta}, \dot{\varphi}) = T = \frac{1}{2}mR^2\left(\dot{\theta}^2 + \sin^2\theta\,\dot{\varphi}^2\right).
+\end{equation*}
+
+\subsection*{Równania Lagrange'a i interpretacja geometryczna ruchu}
+Wyznaczamy pochodne cząstkowe lagranżjanu dla obu współrzędnych uogólnionych:
+\begin{align*}
+  \pdv{L}{\dot{\theta}} &= mR^2\dot{\theta}, & \pdv{L}{\theta} &= mR^2\sin\theta\cos\theta\,\dot{\varphi}^2, \\
+  \pdv{L}{\dot{\varphi}} &= mR^2\sin^2\theta\,\dot{\varphi}, & \pdv{L}{\varphi} &= 0.
+\end{align*}
+Układ dwóch równań Eulera--Lagrange'a przyjmuje zatem postać:
+\begin{align*}
+  \ddot{\theta} - \sin\theta\cos\theta\,\dot{\varphi}^2 &= 0, \\
+  \dv{}{t}\left(mR^2\sin^2\theta\,\dot{\varphi}\right) &= 0.
+\end{align*}
+Współrzędna $\varphi$ nie występuje jawnie w lagranżjanie -- jest \emph{współrzędną cykliczną}. Z drugiego równania wynika bezpośrednio zasada zachowania składowej $z$ momentu pędu:
+\begin{equation*}
+  p_\varphi = mR^2\sin^2\theta\,\dot{\varphi} = L_z = \const.
+\end{equation*}
+Ponieważ lagranżjan nie zależy też jawnie od czasu, zachowana jest energia kinetyczna $E = T = \frac{1}{2}mR^2(\dot{\theta}^2 + \sin^2\theta\,\dot{\varphi}^2) = \frac{1}{2}mv_0^2 = \const$, co oznacza stałość wartości prędkości liniowej $v_0$.
+
+Można wyznaczyć równanie toru analitycznie. Podstawiając $\dot{\theta} = \dv{\theta}{\varphi}\dot{\varphi}$ do całki energii i wykorzystując $\dot{\varphi} = \frac{L_z}{mR^2\sin^2\theta}$ (dla $L_z \neq 0$; przypadek $L_z = 0$ daje południk $\varphi = \const$), dostajemy po wprowadzeniu zmiennej $u = \cot\theta$ ($\dd u = -\frac{\dd\theta}{\sin^2\theta}$):
+\begin{equation*}
+  \left(\dv{u}{\varphi}\right)^2 + u^2 = \frac{2mR^2 E}{L_z^2} - 1 \equiv C^2 \ge 0.
+\end{equation*}
+Rozwiązaniem tego równania jest $u(\varphi) = C\cos(\varphi - \varphi_0)$, czyli
+\begin{equation*}
+  \cot\theta = C\cos(\varphi - \varphi_0) \quad \Longleftrightarrow \quad z = C\left(x\cos\varphi_0 + y\sin\varphi_0\right).
+\end{equation*}
+Jest to równanie płaszczyzny przechodzącej przez środek kuli $(0,0,0)$. Jej przecięcie z powierzchnią kuli wyznacza \emph{okrąg wielki} (linię geodezyjną na sferze), po którym punkt materialny porusza się ruchem jednostajnym z prędkością kątową $\Omega = v_0/R$. Wniosek ten wynika także z izotropowości sfery: oś $z$ można zawsze wybrać prostopadle do płaszczyzny wyznaczonej przez $\vc{r}_0$ i $\vc{v}_0$, sprowadzając ruch do równika $\theta = \frac{\pi}{2}$, $\dot{\varphi} = \Omega = \const$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Dla $N$ punktów i $m$ niezależnych więzów holonomicznych liczba stopni swobody wynosi $s = 3N - m$. Dla punktu na kuli: $s = 3 - 1 = 2$, położenia uogólnione $(\theta, \varphi)$, prędkości uogólnione $(\dot{\theta}, \dot{\varphi})$.
+  \item Lagranżjan swobodnego ruchu na sferze: $L = \frac{1}{2}mR^2(\dot{\theta}^2 + \sin^2\theta\,\dot{\varphi}^2)$.
+  \item Równania Lagrange'a: $\ddot{\theta} - \sin\theta\cos\theta\,\dot{\varphi}^2 = 0$ oraz $p_\varphi = mR^2\sin^2\theta\,\dot{\varphi} = \const$ (cykliczność $\varphi$).
+  \item Torami ruchu są linie geodezyjne na sferze -- okręgi wielkie, pokonywane ze stałą prędkością $v_0 = \sqrt{2E/m}$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 3
+% ----------------------------------------------------------------------------
+\topic{Funkcja Hamiltona i równania Hamiltona na przykładzie oscylatora harmonicznego. Rozwiązania równań Hamiltona.}
+
+\subsection*{Transformacja Legendre'a i równania kanoniczne Hamiltona}
+Formalizm Lagrange'a opisuje układ w $2s$-wymiarowej przestrzeni położeń i prędkości uogólnionych $(q, \dot{q})$ za pomocą $s$ równań różniczkowych drugiego rzędu. Formalizm Hamiltona przenosi opis do $2s$-wymiarowej \emph{przestrzeni fazowej} rozpiętej przez współrzędne uogólnione $q = (q_1, \dots, q_s)$ i sprzężone z nimi \emph{pędy uogólnione (kanoniczne)}:
+\begin{equation*}
+  p_i \equiv \pdv{L(q, \dot{q}, t)}{\dot{q}_i}, \qquad i = 1, 2, \dots, s.
+\end{equation*}
+Zakładamy, że lagranżjan jest niezdegenerowany, tzn. hesjan $\det\!\left(\frac{\partial^2 L}{\partial\dot{q}_i\partial\dot{q}_j}\right) \neq 0$, co na mocy twierdzenia o funkcji uwikłanej pozwala odwrócić powyższe relacje i wyrazić prędkości jako funkcje $\dot{q}_i = \dot{q}_i(q, p, t)$.
+
+\emph{Funkcję Hamiltona} (hamiltonian) definiujemy jako transformację Legendre'a funkcji Lagrange'a względem prędkości uogólnionych:
+\begin{equation*}
+  H(q, p, t) = \sum_{i=1}^{s} p_i \dot{q}_i - L\big(q, \dot{q}(q,p,t), t\big).
+\end{equation*}
+Aby wyprowadzić równania ruchu, obliczamy różniczkę zupełną $H$ dwoma sposobami. Z definicji transformacji Legendre'a:
+\begin{align*}
+  \dd H &= \sum_{i=1}^{s} \left( \dot{q}_i\dd p_i + p_i\dd\dot{q}_i - \pdv{L}{q_i}\dd q_i - \pdv{L}{\dot{q}_i}\dd\dot{q}_i \right) - \pdv{L}{t}\dd t \\
+        &= \sum_{i=1}^{s} \left( \dot{q}_i\dd p_i - \dot{p}_i\dd q_i \right) - \pdv{L}{t}\dd t,
+\end{align*}
+gdzie w drugim przejściu wykorzystaliśmy definicję pędu $p_i = \pdv{L}{\dot{q}_i}$ (kasującą wyrazy z $\dd\dot{q}_i$) oraz równania Eulera--Lagrange'a $\dot{p}_i = \pdv{L}{q_i}$. Porównując to wyrażenie z różniczką funkcji zmiennych $(q, p, t)$,
+\begin{equation*}
+  \dd H = \sum_{i=1}^{s} \left( \pdv{H}{q_i}\dd q_i + \pdv{H}{p_i}\dd p_i \right) + \pdv{H}{t}\dd t,
+\end{equation*}
+otrzymujemy układ $2s$ równań różniczkowych pierwszego rzędu -- \emph{kanoniczne równania Hamiltona} (oraz relację dla pochodnej po czasie):
+\begin{equation*}
+  \dot{q}_i = \pdv{H}{p_i}, \qquad \dot{p}_i = -\pdv{H}{q_i}, \qquad \pdv{H}{t} = -\pdv{L}{t}.
+\end{equation*}
+Dla dowolnej gładkiej funkcji $f(q, p, t)$ w przestrzeni fazowej jej pochodna czasowa wzdłuż trajektorii wyraża się poprzez \emph{nawias Poissona}:
+\begin{equation*}
+  \dv{f}{t} = \{f, H\} + \pdv{f}{t}, \qquad \{f, g\} \equiv \sum_{i=1}^{s}\left(\pdv{f}{q_i}\pdv{g}{p_i} - \pdv{f}{p_i}\pdv{g}{q_i}\right).
+\end{equation*}
+W szczególności $\dv{H}{t} = \{H, H\} + \pdv{H}{t} = \pdv{H}{t}$. Jeżeli $H$ nie zależy jawnie od czasu, to jest całką pierwszą ruchu; gdy dodatkowo więzy są skleronomiczne, a potencjał nie zależy od prędkości, zachodzi $H = T + V = E$.
+
+\subsection*{Hamiltonian i równania Hamiltona oscylatora harmonicznego}
+Dla jednowymiarowego oscylatora harmonicznego o masie $m$ i stałej sprężystości $k = m\omega_0^2$ funkcja Lagrange'a ma postać $L(x, \dot{x}) = \frac{1}{2}m\dot{x}^2 - \frac{1}{2}kx^2$. Pęd uogólniony wynosi
+\begin{equation*}
+  p = \pdv{L}{\dot{x}} = m\dot{x} \quad \Longrightarrow \quad \dot{x} = \frac{p}{m}.
+\end{equation*}
+Wykonując transformację Legendre'a, dostajemy funkcję Hamiltona:
+\begin{equation*}
+  H(x, p) = p\dot{x} - L = p\left(\frac{p}{m}\right) - \left(\frac{p^2}{2m} - \frac{1}{2}kx^2\right) = \frac{p^2}{2m} + \frac{1}{2}kx^2 = \frac{p^2}{2m} + \frac{1}{2}m\omega_0^2 x^2.
+\end{equation*}
+Równania kanoniczne Hamiltona przyjmują postać sprzężonego układu liniowego pierwszego rzędu:
+\begin{equation*}
+  \dot{x} = \pdv{H}{p} = \frac{p}{m}, \qquad \dot{p} = -\pdv{H}{x} = -kx = -m\omega_0^2 x.
+\end{equation*}
+
+\subsection*{Rozwiązanie równań Hamiltona i portret fazowy}
+Układ ten można rozwiązać elegancko przez wprowadzenie zespolonej zmiennej fazowej $a(t) = \sqrt{\frac{m\omega_0}{2}}\,x(t) + \ii\frac{p(t)}{\sqrt{2m\omega_0}}$ (klasycznego odpowiednika operatora anihilacji). Różniczkując $a(t)$ po czasie i podstawiając równania Hamiltona, uzyskujemy rozprzężone równanie:
+\begin{equation*}
+  \dot{a} = \sqrt{\frac{m\omega_0}{2}}\,\frac{p}{m} + \ii\frac{-m\omega_0^2 x}{\sqrt{2m\omega_0}} = -\ii\omega_0\left(\sqrt{\frac{m\omega_0}{2}}\,x + \ii\frac{p}{\sqrt{2m\omega_0}}\right) = -\ii\omega_0 a.
+\end{equation*}
+Jego rozwiązaniem jest $a(t) = a(0)\ee^{-\ii\omega_0 t}$. Rozdzielając część rzeczywistą i urojoną, otrzymujemy jawne rozwiązania równań Hamiltona dla warunków początkowych $x(0) = x_0$, $p(0) = p_0$:
+\begin{align*}
+  x(t) &= x_0 \cos(\omega_0 t) + \frac{p_0}{m\omega_0}\sin(\omega_0 t), \\
+  p(t) &= -m\omega_0 x_0 \sin(\omega_0 t) + p_0 \cos(\omega_0 t),
+\end{align*}
+co w zapisie macierzowym stanowi transformację symplektyczną:
+\begin{equation*}
+  \begin{pmatrix} x(t) \\ p(t) \end{pmatrix}
+  = \begin{pmatrix} \cos(\omega_0 t) & \frac{1}{m\omega_0}\sin(\omega_0 t) \\ -m\omega_0\sin(\omega_0 t) & \cos(\omega_0 t) \end{pmatrix}
+  \begin{pmatrix} x_0 \\ p_0 \end{pmatrix}.
+\end{equation*}
+Ponieważ $\pdv{H}{t} = 0$, energia $E = H(x, p)$ jest zachowana. W płaszczyźnie fazowej $(x, p)$ trajektorie fazowe leżą na warstwicach hamiltonianu, tworząc rodzinę współśrodkowych elips:
+\begin{equation*}
+  \frac{x^2}{2E/k} + \frac{p^2}{2mE} = 1,
+\end{equation*}
+o półosiach $a_x = \sqrt{2E/k}$ i $a_p = \sqrt{2mE}$, wokół stabilnego punktu równowagi $(0,0)$ typu centrum. Punkt fazowy obiega elipsę zgodnie z ruchem wskazówek zegara (dla $p > 0$ zachodzi $\dot{x} > 0$) z okresem $T_0 = 2\pi/\omega_0$. Pole powierzchni ograniczonej trajektorią (zmienna działania) wynosi $I = \oint p\dd x = \pi a_x a_p = \frac{2\pi E}{\omega_0}$, a wyznacznik macierzy ewolucji jest równy $1$, co ilustruje twierdzenie Liouville'a o zachowaniu objętości fazowej.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Hamiltonian: $H(q, p, t) = \sum_i p_i\dot{q}_i - L$, gdzie $p_i = \pdv{L}{\dot{q}_i}$.
+  \item Równania Hamiltona: $\dot{q}_i = \pdv{H}{p_i}$, $\dot{p}_i = -\pdv{H}{q_i}$ (układ $2s$ równań 1. rzędu w przestrzeni fazowej).
+  \item Oscylator harmoniczny: $H = \frac{p^2}{2m} + \frac{1}{2}m\omega_0^2 x^2$, $\dot{x} = \frac{p}{m}$, $\dot{p} = -m\omega_0^2 x$.
+  \item Rozwiązanie: $x(t) = x_0\cos(\omega_0 t) + \frac{p_0}{m\omega_0}\sin(\omega_0 t)$, $p(t) = p_0\cos(\omega_0 t) - m\omega_0 x_0\sin(\omega_0 t)$; trajektorie fazowe to elipsy o polu $2\pi E/\omega_0$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 4
+% ----------------------------------------------------------------------------
+\topic{Położenia i pędy uogólnione na przykładzie wahadła matematycznego -- równania Hamiltona; przybliżenie małych drgań.}
+
+\subsection*{Opis układu, położenie i pęd uogólniony wahadła matematycznego}
+Wahadło matematyczne to wyidealizowany model układu złożonego z punktu materialnego o masie $m$, zawieszonego na nieważkiej, nierozciągliwej nici (lub sztywnym pręcie) o długości $l$ w jednorodnym polu grawitacyjnym o przyspieszeniu $\vc{g}$, wykonującego ruch płaski w płaszczyźnie pionowej $xy$. Na punkt materialny nałożone są dwa więzy holonomiczne i skleronomiczne: $z = 0$ oraz $x^2 + y^2 = l^2$, zatem układ posiada $s = 3 - 2 = 1$ stopień swobody.
+
+Jako naturalne \emph{położenie uogólnione} wybieramy kąt wychylenia $\theta$ od dolnego pionu. Przyjmując początek układu współrzędnych w punkcie zawieszenia oraz oś $y$ skierowaną w górę, położenie masy parametryzujemy wzorami:
+\begin{equation*}
+  x = l\sin\theta, \qquad y = -l\cos\theta.
+\end{equation*}
+Różniczkując po czasie, dostajemy $\dot{x} = l\cos\theta\,\dot{\theta}$ oraz $\dot{y} = l\sin\theta\,\dot{\theta}$, skąd energia kinetyczna wynosi
+\begin{equation*}
+  T = \frac{1}{2}m(\dot{x}^2 + \dot{y}^2) = \frac{1}{2}ml^2\dot{\theta}^2.
+\end{equation*}
+Energia potencjalna w polu grawitacyjnym (wyzerowana w najniższym położeniu $\theta = 0$) ma postać
+\begin{equation*}
+  V(\theta) = mgl(1 - \cos\theta).
+\end{equation*}
+Funkcja Lagrange'a wahadła matematycznego jest więc równa
+\begin{equation*}
+  L(\theta, \dot{\theta}) = T - V = \frac{1}{2}ml^2\dot{\theta}^2 - mgl(1 - \cos\theta).
+\end{equation*}
+Stowarzyszony ze współrzędną $\theta$ \emph{pęd uogólniony} obliczamy z definicji:
+\begin{equation*}
+  p_\theta = \pdv{L}{\dot{\theta}} = ml^2\dot{\theta}.
+\end{equation*}
+Przykład ten wyraźnie pokazuje, że pęd uogólniony nie musi być pędem liniowym: gdy współrzędną uogólnioną jest kąt $\theta$, wielkość $p_\theta$ ma sens fizyczny \emph{momentu pędu} względem punktu zawieszenia (ponieważ $I = ml^2$ jest momentem bezwładności punktu względem osi obrotu) i ma wymiar $\mathrm{kg\cdot m^2\cdot s^{-1} = J\cdot s}$.
+
+\subsection*{Funkcja Hamiltona, równania Hamiltona i portret fazowy}
+Wyznaczając z definicji pędu prędkość kątową $\dot{\theta} = \frac{p_\theta}{ml^2}$ i stosując transformację Legendre'a, otrzymujemy funkcję Hamiltona:
+\begin{equation*}
+  H(\theta, p_\theta) = p_\theta\dot{\theta} - L = \frac{p_\theta^2}{ml^2} - \frac{p_\theta^2}{2ml^2} + mgl(1 - \cos\theta) = \frac{p_\theta^2}{2ml^2} + mgl(1 - \cos\theta).
+\end{equation*}
+Ponieważ więzy są skleronomiczne, a potencjał nie zależy od prędkości ani od czasu, hamiltonian jest równy całkowitej energii mechanicznej układu $E = T + V$ i jest zachowany ($\dv{H}{t} = 0$).
+
+Dokładne \emph{równania kanoniczne Hamiltona} mają postać układu nieliniowego:
+\begin{equation*}
+  \dot{\theta} = \pdv{H}{p_\theta} = \frac{p_\theta}{ml^2}, \qquad \dot{p}_\theta = -\pdv{H}{\theta} = -mgl\sin\theta.
+\end{equation*}
+Drugie z nich wyraża zasadę dynamiki ruchu obrotowego: pochodna momentu pędu równa jest momentowi siły grawitacji $\tau = -mgl\sin\theta$. Eliminując $p_\theta$, odzyskujemy równanie drugiego rzędu $\ddot{\theta} + \frac{g}{l}\sin\theta = 0$.
+
+Analiza przestrzeni fazowej $(\theta, p_\theta)$ ujawnia punkty równowagi (gdzie $\dot{\theta} = 0$ i $\dot{p}_\theta = 0$): punkty $(\theta = 2k\pi, \, p_\theta = 0)$ odpowiadają trwałemu położeniu równowagi (centra), natomiast $(\theta = (2k+1)\pi, \, p_\theta = 0)$ -- położeniom nietrwałym w górnym punkcie (punkty siodłowe). Ze względu na wartość stałej energii $E = H$ wyróżniamy trzy jakościowo odmienne typy ruchu:
+\begin{itemize}
+  \item $0 < E < 2mgl$ -- okresowe drgania (libracje) wokół $\theta = 0$, którym odpowiadają zamknięte krzywe w przestrzeni fazowej;
+  \item $E = 2mgl$ -- ruch graniczny wzdłuż \emph{separatrisy} $p_\theta = \pm 2ml\sqrt{gl}\cos(\theta/2)$, polegający na asymptotycznym zbliżaniu się wahadła do górnego punktu równowagi $\theta = \pm\pi$ w nieskończonym czasie;
+  \item $E > 2mgl$ -- nieograniczone obroty (rotacje) w jednym kierunku (pręt sztywny), gdzie $p_\theta$ nie zmienia znaku.
+\end{itemize}
+
+\subsection*{Przybliżenie małych drgań}
+Gdy maksymalne wychylenie spełnia warunek $\abs{\theta} \ll 1$ (wyrażone w radianach), rozwijamy funkcje trygonometryczne w szereg Taylora wokół punktu równowagi $\theta = 0$:
+\begin{equation*}
+  \cos\theta = 1 - \frac{\theta^2}{2} + \frac{\theta^4}{24} - \dots, \qquad \sin\theta = \theta - \frac{\theta^3}{6} + \dots
+\end{equation*}
+Odrzucając wyrazy rzędu $\mathcal{O}(\theta^4)$ w potencjale (czyli $\mathcal{O}(\theta^3)$ w równaniu ruchu), sprowadzamy hamiltonian do postaci kwadratowej (identycznej formalnie z oscylatorem harmonicznym):
+\begin{equation*}
+  H_0(\theta, p_\theta) = \frac{p_\theta^2}{2ml^2} + \frac{1}{2}mgl\theta^2.
+\end{equation*}
+Zlinearyzowane równania Hamiltona przyjmują postać:
+\begin{equation*}
+  \dot{\theta} = \frac{p_\theta}{ml^2}, \qquad \dot{p}_\theta = -mgl\theta,
+\end{equation*}
+co po zróżniczkowaniu pierwszego i podstawieniu drugiego daje równanie drgań harmonicznych $\ddot{\theta} + \omega_0^2 \theta = 0$ z częstością własną $\omega_0 = \sqrt{\frac{g}{l}}$. Rozwiązaniem ogólnym dla małych drgań jest:
+\begin{equation*}
+  \theta(t) = \theta_{\max}\cos(\omega_0 t + \varphi_0), \qquad p_\theta(t) = -ml^2\omega_0\theta_{\max}\sin(\omega_0 t + \varphi_0).
+\end{equation*}
+Okres małych drgań wynosi $T_0 = \frac{2\pi}{\omega_0} = 2\pi\sqrt{\frac{l}{g}}$ i nie zależy ani od masy $m$, ani od amplitudy $\theta_{\max}$. Dla większych amplitud nieliniowość członu $-\frac{1}{6}\theta^3$ znosi ścisły izochronizm i wydłuża okres drgań: $T(\theta_{\max}) = T_0\!\left(1 + \frac{1}{16}\theta_{\max}^2 + \mathcal{O}(\theta_{\max}^4)\right)$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Współrzędna uogólniona: kąt $\theta$; pęd uogólniony (moment pędu): $p_\theta = ml^2\dot{\theta}$.
+  \item Dokładny hamiltonian i równania Hamiltona: $H = \frac{p_\theta^2}{2ml^2} + mgl(1-\cos\theta)$, $\dot{\theta} = \frac{p_\theta}{ml^2}$, $\dot{p}_\theta = -mgl\sin\theta$.
+  \item Przybliżenie małych drgań ($\abs{\theta} \ll 1$): $H_0 = \frac{p_\theta^2}{2ml^2} + \frac{1}{2}mgl\theta^2 \implies \ddot{\theta} + \frac{g}{l}\theta = 0$.
+  \item Częstość i okres małych drgań: $\omega_0 = \sqrt{g/l}$, $T_0 = 2\pi\sqrt{l/g}$ (niezależne od $m$ i $\theta_{\max}$).
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 5
+% ----------------------------------------------------------------------------
+\topic{Pojęcie ładunku próbnego i siła Lorentza -- ruch ładunku próbnego w stałym polu elektrycznym i magnetycznym.}
+
+\subsection*{Pojęcie ładunku próbnego i siła Lorentza}
+\emph{Ładunek próbny} $q$ to wyidealizowany, punktowy ładunek elektryczny służący do operacyjnego badania pola elektromagnetycznego w danym punkcie przestrzeni $\vc{r}$ i chwili $t$. Wymaga się, aby jego wartość bezwzględna była dostatecznie mała ($\abs{q} \to 0$) oraz aby jego rozmiary przestrzenne były zaniedbywalne. Gwarantuje to, że: (1) ładunek próbny nie zaburza rozkładu ładunków i prądów będących źródłem badanego pola (własne pole ładunku próbnego nie wywołuje indukcji ani przemieszczenia źródeł), oraz (2) mierzy lokalne wartości pól w punkcie $\vc{r}$.
+
+Na ładunek próbny $q$ poruszający się z prędkością $\vc{v}$ w polu elektrycznym o natężeniu $\vc{E}(\vc{r},t)$ i magnetycznym o indukcji $\vc{B}(\vc{r},t)$ działa \emph{siła Lorentza} (w układzie SI):
+\begin{equation*}
+  \vc{F} = q\left(\vc{E} + \vc{v}\times\vc{B}\right).
+\end{equation*}
+W mechanice nierelatywistycznej ($v \ll c$) równanie ruchu ma postać $m\dv{\vc{v}}{t} = q(\vc{E} + \vc{v}\times\vc{B})$, natomiast w ujęciu relatywistycznym równanie $\dv{\vc{p}}{t} = q(\vc{E} + \vc{v}\times\vc{B})$ z $\vc{p} = \gamma m\vc{v}$ pozostaje ściśle słuszne. Istotną własnością składowej magnetycznej $\vc{F}_B = q\vc{v}\times\vc{B}$ jest jej stała prostopadłość do wektora prędkości: $\vc{F}_B\cdot\vc{v} = 0$. Oznacza to, że pole magnetyczne nie wykonuje pracy nad ładunkiem i nie zmienia jego energii kinetycznej, a jedynie zakrzywia tor ruchu:
+\begin{equation*}
+  \dv{T}{t} = \vc{F}\cdot\vc{v} = q\vc{E}\cdot\vc{v}.
+\end{equation*}
+
+\subsection*{Ruch w stałym i jednorodnym polu elektrycznym ($\vc{E} = \const, \; \vc{B} = \vc{0}$)}
+Gdy obecne jest wyłącznie jednorodne, stałe pole elektryczne, równanie ruchu $m\ddot{\vc{r}} = q\vc{E}$ opisuje ruch ze stałym przyspieszeniem $\vc{a} = \frac{q}{m}\vc{E}$. Po dwukrotnym całkowaniu dla warunków początkowych $\vc{r}(0) = \vc{r}_0$, $\vc{v}(0) = \vc{v}_0$ dostajemy:
+\begin{equation*}
+  \vc{v}(t) = \vc{v}_0 + \frac{q\vc{E}}{m}t, \qquad \vc{r}(t) = \vc{r}_0 + \vc{v}_0 t + \frac{q\vc{E}}{2m}t^2.
+\end{equation*}
+Tor cząstki jest w ogólności parabolą leżącą w płaszczyźnie wyznaczonej przez wektory $\vc{v}_0$ i $\vc{E}$ (a w szczególnym przypadku $\vc{v}_0 \parallel \vc{E}$ lub $\vc{v}_0 = \vc{0}$ -- prostą).
+
+\subsection*{Ruch w stałym i jednorodnym polu magnetycznym ($\vc{E} = \vc{0}, \; \vc{B} = B\uv{e}_z$)}
+Przyjmując bez straty ogólności $\vc{B} = (0, 0, B)$ z $B > 0$, równanie $m\dv{\vc{v}}{t} = q\vc{v}\times\vc{B}$ rozpisuje się na składowe:
+\begin{equation*}
+  \dot{v}_x = \Omega v_y, \qquad \dot{v}_y = -\Omega v_x, \qquad \dot{v}_z = 0, \qquad \text{gdzie } \Omega = \frac{qB}{m}.
+\end{equation*}
+Moduł $\omega_c = \abs{\Omega} = \frac{\abs{q}B}{m}$ nosi nazwę \emph{częstości cyklotronowej} (Larmora) i nie zależy od prędkości cząstki. Składowa wzdłuż pola pozostaje stała: $v_z(t) = v_{0z}$, $z(t) = z_0 + v_{0z}t$. W płaszczyźnie prostopadłej do $\vc{B}$ wprowadzamy zespoloną prędkość $u = v_x + \ii v_y$, która spełnia $\dot{u} = -\ii\Omega u$, skąd $u(t) = u_0 \ee^{-\ii\Omega t}$. Oznacza to, że wartość składowej poprzecznej $v_\perp = \sqrt{v_x^2 + v_y^2} = \const$ jest stała, a wektor $\vc{v}_\perp$ obraca się ze stałą prędkością kątową $\Omega$. Całkując po czasie, dla $v_{0x} = v_\perp, \, v_{0y} = 0$ otrzymujemy:
+\begin{equation*}
+  x(t) = x_c + \frac{v_\perp}{\Omega}\sin(\Omega t), \qquad y(t) = y_c + \frac{v_\perp}{\Omega}\cos(\Omega t), \qquad z(t) = z_0 + v_{0z} t.
+\end{equation*}
+Torem cząstki jest \emph{linia śrubowa} (helisa) nawinięta na walec o osi równoległej do $\vc{B}$, promieniu cyklotronowym (Larmora) $R_L = \frac{mv_\perp}{\abs{q}B}$ oraz skoku $h = \abs{v_{0z}}T_c = \frac{2\pi m \abs{v_{0z}}}{\abs{q}B}$. Gdy $v_{0z} = 0$, cząstka wykonuje ruch jednostajny po okręgu.
+
+\subsection*{Jednoczesne stałe pola $\vc{E}$ i $\vc{B}$ -- dryf $\vc{E}\times\vc{B}$ i ruch cykloidalny}
+W przypadku jednoczesnej obecności stałych, jednorodnych pól $\vc{E}$ i $\vc{B}$ rozkładamy pole elektryczne na składową równoległą i prostopadłą do $\vc{B}$: $\vc{E} = \vc{E}_\parallel + \vc{E}_\perp$. Ruch wzdłuż linii pola magnetycznego jest niezależny od $\vc{B}$ i jest jednostajnie przyspieszony: $z(t) = z_0 + v_{0z}t + \frac{q E_\parallel}{2m}t^2$.
+
+Aby przeanalizować ruch w płaszczyźnie prostopadłej do $\vc{B}$, podstawiamy $\vc{v}(t) = \vc{v}_d + \vc{u}(t)$, gdzie stała \emph{prędkość dryfu} zdefiniowana jest jako
+\begin{equation*}
+  \vc{v}_d = \frac{\vc{E}\times\vc{B}}{B^2}.
+\end{equation*}
+Korzystając ze wzoru na podwójny iloczyn wektorowy, sprawdzamy, że $\vc{v}_d \times \vc{B} = \frac{(\vc{E}\times\vc{B})\times\vc{B}}{B^2} = \frac{(\vc{E}\cdot\vc{B})\vc{B} - B^2\vc{E}}{B^2} = -\vc{E}_\perp$. Składowa poprzeczna równania Lorentza przyjmuje więc postać:
+\begin{equation*}
+  m\dv{\vc{u}_\perp}{t} = q\left(\vc{E}_\perp + \vc{v}_d\times\vc{B} + \vc{u}_\perp\times\vc{B}\right) = q\,\vc{u}_\perp\times\vc{B}.
+\end{equation*}
+W układzie odniesienia poruszającym się z prędkością dryfu $\vc{v}_d$ (przy warunku nierelatywistycznym $v_d = E_\perp/B \ll c$) poprzeczne pole elektryczne ulega skasowaniu i cząstka porusza się po okręgu z częstością cyklotronową $\omega_c$. Co istotne, prędkość dryfu $\vc{v}_d$ nie zależy ani od znaku i wartości ładunku $q$, ani od masy $m$ cząstki.
+
+Rozważmy konkretny przykład pól skrzyżowanych $\vc{E} = E\uv{e}_y$ i $\vc{B} = B\uv{e}_z$ ($E, B > 0$) dla ładunku $q > 0$ startującego ze spoczynku w początku układu: $\vc{r}(0) = \vc{0}$, $\vc{v}(0) = \vc{0}$. Wówczas $\vc{v}_d = \frac{E}{B}\uv{e}_x$, a warunki początkowe dla $\vc{u}$ to $u_x(0) = -E/B$, $u_y(0) = 0$. Rozwiązując równanie ruchu cyklotronowego dla $\vc{u}(t)$ i całkując $\vc{v}(t) = \vc{v}_d + \vc{u}(t)$, otrzymujemy równania parametryczne \emph{cykloidy}:
+\begin{align*}
+  v_x(t) &= \frac{E}{B}\big(1 - \cos(\omega_c t)\big), & v_y(t) &= \frac{E}{B}\sin(\omega_c t), \\
+  x(t)   &= \frac{E}{B\omega_c}\big(\omega_c t - \sin(\omega_c t)\big), & y(t) &= \frac{E}{B\omega_c}\big(1 - \cos(\omega_c t)\big).
+\end{align*}
+Cząstka przemieszcza się średnio w kierunku prostopadłym zarówno do $\vc{E}$, jak i do $\vc{B}$ (wzdłuż osi $x$) z prędkością $v_d = E/B$, osiągając maksymalne wychylenie $y_{\max} = \frac{2mE}{qB^2}$. Dla niezerowej prędkości początkowej $\vc{v}_\perp(0) \neq \vc{0}$ torem w płaszczyźnie $xy$ jest ogólna \emph{trochoida}.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Siła Lorentza: $\vc{F} = q(\vc{E} + \vc{v}\times\vc{B})$; składowa magnetyczna nie wykonuje pracy ($\vc{F}_B\cdot\vc{v} = 0$).
+  \item Czyste stałe pole $\vc{E}$: ruch jednostajnie przyspieszony po paraboli z $\vc{a} = q\vc{E}/m$.
+  \item Czyste stałe pole $\vc{B}$: linia śrubowa o częstości cyklotronowej $\omega_c = \frac{\abs{q}B}{m}$ i promieniu Larmora $R_L = \frac{mv_\perp}{\abs{q}B}$.
+  \item Pola skrzyżowane $\vc{E} \perp \vc{B}$ ($E/B \ll c$): złożenie ruchu cyklotronowego i dryfu z prędkością $\vc{v}_d = \frac{\vc{E}\times\vc{B}}{B^2}$ (niezależną od $q$ i $m$), dające cykloidę lub trochoidę.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 6
+% ----------------------------------------------------------------------------
+\topic{Prawo Gaussa dla pola elektrycznego i magnetycznego (postać całkowa i różniczkowa). Prawo Coulomba jako konsekwencja prawa Gaussa.}
+
+\subsection*{Prawo Gaussa dla pola elektrycznego}
+Prawo Gaussa wiąże strumień pola elektrycznego przez dowolną zamkniętą powierzchnię zorientowaną $\Sigma = \partial V$ (brzeg obszaru $V$, z wektorem normalnym $\dd\vc{S} = \uv{n}\dd S$ skierowanym na zewnątrz) z całkowitym ładunkiem elektrycznym $Q_{\text{wew}}$ zawartym wewnątrz tej powierzchni. W próżni (układ SI) \emph{postać całkowa} prawa Gaussa ma formę:
+\begin{equation*}
+  \Phi_E \equiv \oint_{\partial V} \vc{E}\cdot\dd\vc{S} = \frac{Q_{\text{wew}}}{\varepsilon_0} = \frac{1}{\varepsilon_0}\iiint_{V} \rho(\vc{r}, t)\dd V,
+\end{equation*}
+gdzie $\varepsilon_0$ oznacza przenikalność elektryczną próżni, a $\rho(\vc{r}, t)$ jest objętościową gęstością ładunku. Prawo to obowiązuje zarówno w elektrostatyce, jak i w ogólnej elektrodynamice dla pól zmiennych w czasie.
+
+Aby przejść do \emph{postaci różniczkowej}, stosujemy twierdzenie Gaussa--Ostrogradskiego (twierdzenie o dywergencji), które dla gładkiego pola wektorowego $\vc{E}$ zamienia całkę po powierzchni zamkniętej na całkę objętościową:
+\begin{equation*}
+  \oint_{\partial V} \vc{E}\cdot\dd\vc{S} = \iiint_{V} (\div\vc{E})\dd V.
+\end{equation*}
+Podstawiając tę tożsamość do postaci całkowej prawa Gaussa i przenosząc oba człony na jedną stronę, otrzymujemy:
+\begin{equation*}
+  \iiint_{V} \left(\div\vc{E} - \frac{\rho}{\varepsilon_0}\right)\dd V = 0.
+\end{equation*}
+Ponieważ obszar całkowania $V$ może być wybrany całkowicie dowolnie (w szczególności może być dowolnie małym otoczeniem każdego punktu $\vc{r}$), dla ciągłej funkcji podcałkowej musi znikać sama funkcja podcałkowa. Prowadzi to do \emph{postaci różniczkowej} pierwszego równania Maxwella:
+\begin{equation*}
+  \div\vc{E} = \frac{\rho}{\varepsilon_0}.
+\end{equation*}
+Oznacza to, że pole elektryczne jest polem \emph{źródłowym}, a jego źródłami (dla $\rho > 0$) i ujściami (dla $\rho < 0$) są ładunki elektryczne. W ośrodkach materialnych, wprowadzając wektor indukcji elektrycznej $\vc{D} = \varepsilon_0\vc{E} + \vc{P}$, prawo to przyjmuje postać $\div\vc{D} = \rho_{\text{sw}}$ (gdzie $\rho_{\text{sw}}$ oznacza gęstość ładunków swobodnych).
+
+\subsection*{Prawo Gaussa dla pola magnetycznego}
+Analogiczna zasada dla indukcji magnetycznej $\vc{B}$ wyraża doświadczalny fakt, że w przyrodzie nie zaobserwowano izolowanych ładunków magnetycznych (monopoli magnetycznych). Strumień indukcji magnetycznej przez dowolną powierzchnię zamkniętą $\partial V$ jest zawsze równy zeru -- jest to \emph{postać całkowa} prawa Gaussa dla magnetyzmu:
+\begin{equation*}
+  \Phi_B \equiv \oint_{\partial V} \vc{B}\cdot\dd\vc{S} = 0.
+\end{equation*}
+Stosując ponownie twierdzenie Gaussa--Ostrogradskiego, otrzymujemy $\iiint_V (\div\vc{B})\dd V = 0$ dla każdej objętości $V$, skąd natychmiast wynika \emph{postać różniczkowa}:
+\begin{equation*}
+  \div\vc{B} = 0.
+\end{equation*}
+Pole magnetyczne jest więc polem \emph{bezźródłowym} (solenoidalnym): linie pola $\vc{B}$ nie mają początków ani końców (są krzywymi zamkniętymi lub biegną do nieskończoności). Matematyczną konsekwencją warunku $\div\vc{B} = 0$ w obszarze jednospójnym jest istnienie potencjału wektorowego $\vc{A}$ takiego, że $\vc{B} = \rot\vc{A}$.
+
+\subsection*{Prawo Coulomba jako konsekwencja prawa Gaussa}
+Rozważmy nieruchomy ładunek punktowy $q$ umieszczony w początku układu współrzędnych w jednorodnej i izotropowej próżni. Z symetrii sferycznej układu (niezmienniczości względem dowolnych obrotów wokół ładunku oraz odbić względem płaszczyzn przechodzących przez $q$) wynikają dwa fakty dotyczące elektrostatycznego pola $\vc{E}(\vc{r})$:
+\begin{enumerate}
+  \item Wektor natężenia pola musi być skierowany ściśle radialnie, wzdłuż wersora $\uv{r} = \vc{r}/r$, ponieważ jakakolwiek niezerowa składowa styczna wyróżniałaby kierunek na sferze, łamiąc symetrię obrotową.
+  \item Wartość składowej radialnej może zależeć wyłącznie od odległości $r = \norm{\vc{r}}$ od ładunku: $\vc{E}(\vc{r}) = E_r(r)\uv{r}$.
+\end{enumerate}
+Jako powierzchnię Gaussa wybieramy sferę $S_r$ o promieniu $r$ i środku w ładunku $q$. Element wektorowy tej powierzchni wynosi $\dd\vc{S} = \uv{r}\dd S$, a zatem $\vc{E}\cdot\dd\vc{S} = E_r(r)\dd S$. Ponieważ $E_r(r)$ jest stałe na całej sferze $S_r$, obliczamy strumień:
+\begin{equation*}
+  \oint_{S_r} \vc{E}\cdot\dd\vc{S} = E_r(r)\oint_{S_r}\dd S = 4\pi r^2 E_r(r).
+\end{equation*}
+Całkowity ładunek wewnątrz sfery wynosi $Q_{\text{wew}} = q$. Z prawa Gaussa otrzymujemy:
+\begin{equation*}
+  4\pi r^2 E_r(r) = \frac{q}{\varepsilon_0} \quad \Longrightarrow \quad \vc{E}(\vc{r}) = \frac{q}{4\pi\varepsilon_0 r^2}\uv{r}.
+\end{equation*}
+Umieszczając w punkcie $\vc{r}$ nieruchomy ładunek próbny $q_0$, z definicji siły elektrycznej $\vc{F} = q_0\vc{E}(\vc{r})$ odzyskujemy \emph{prawo Coulomba}:
+\begin{equation*}
+  \vc{F} = \frac{1}{4\pi\varepsilon_0}\frac{q q_0}{r^2}\uv{r}.
+\end{equation*}
+Warto podkreślić uwagę metodologiczną: w przestrzeni trójwymiarowej samo równanie $\div\vc{E} = \rho/\varepsilon_0$ nie wyznacza pola jednoznacznie (z dokładnością do pola wirowego $\rot\vc{A}$). Do wyprowadzenia prawa Coulomba niezbędne jest założenie symetrii sferycznej (lub ogólniej w elektrostatyce: warunku bezwirowości $\rot\vc{E} = \vc{0}$ wraz z zanikaniem pola w nieskończoności). W sensie teorii dystrybucji gęstości ładunku punktowego $\rho(\vc{r}) = q\delta^{(3)}(\vc{r})$ odpowiada tożsamość $\div\!\left(\frac{\uv{r}}{r^2}\right) = 4\pi\delta^{(3)}(\vc{r})$. Zależność $1/r^2$ jest więc bezpośrednią konsekwencją geometrii przestrzeni trójwymiarowej, w której pole powierzchni sfery rośnie jak $4\pi r^2$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Prawo Gaussa dla pola elektrycznego: $\oint_{\partial V} \vc{E}\cdot\dd\vc{S} = \frac{Q_{\text{wew}}}{\varepsilon_0}$ (całkowe) oraz $\div\vc{E} = \frac{\rho}{\varepsilon_0}$ (różniczkowe).
+  \item Prawo Gaussa dla pola magnetycznego: $\oint_{\partial V} \vc{B}\cdot\dd\vc{S} = 0$ oraz $\div\vc{B} = 0$ (brak monopoli magnetycznych, pole bezźródłowe).
+  \item Przejście między postaciami realizuje twierdzenie Gaussa--Ostrogradskiego: $\oint_{\partial V} \vc{A}\cdot\dd\vc{S} = \iiint_V (\div\vc{A})\dd V$.
+  \item Z prawa Gaussa i symetrii sferycznej dla ładunku punktowego wynika $\vc{E} = \frac{q}{4\pi\varepsilon_0 r^2}\uv{r}$ oraz prawo Coulomba $\vc{F} = \frac{1}{4\pi\varepsilon_0}\frac{q q_0}{r^2}\uv{r}$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 7
+% ----------------------------------------------------------------------------
+\topic{Prawo Faradaya (postać całkowa i różniczkowa); wzbudzanie siły elektromotorycznej w obwodach elektrycznych.}
+
+\subsection*{Prawo indukcji Faradaya -- postać całkowa i różniczkowa}
+Zjawisko indukcji elektromagnetycznej, odkryte przez Michaela Faradaya w 1831 r., polega na powstawaniu siły elektromotorycznej (SEM) w obwodzie zamkniętym $\Gamma$ zawsze wtedy, gdy zmienia się w czasie strumień pola magnetycznego przenikający dowolną zorientowaną powierzchnię $S$ rozpiętą na tym konturze ($\Gamma = \partial S$):
+\begin{equation*}
+  \Phi_B(t) = \iint_{S} \vc{B}(\vc{r}, t)\cdot\dd\vc{S}.
+\end{equation*}
+Dzięki prawu Gaussa dla magnetyzmu ($\div\vc{B} = 0$) strumień $\Phi_B$ zależy wyłącznie od brzegu $\Gamma$, a nie od konkretnego kształtu powierzchni $S$.
+
+\emph{Siłę elektromotoryczną} $\mathcal{E}$ wzdłuż zamkniętego konturu $\Gamma$ definiujemy jako pracę wykonaną przez całkowitą siłę na jednostkę ładunku wzdłuż pełnego obiegu konturu: $\mathcal{E} = \oint_{\Gamma} \frac{\vc{F}}{q}\cdot\dd\vc{l}$. Zgodnie z \emph{prawem indukcji Faradaya}, wzbudzona SEM jest równa wziętej ze znakiem minus szybkości zmian strumienia magnetycznego:
+\begin{equation*}
+  \mathcal{E} = -\dv{\Phi_B}{t}.
+\end{equation*}
+Znak minus wyraża \emph{regułę Lenza}: prąd indukowany w zamkniętym obwodzie płynie w takim kierunku, aby wytwarzane przez niego pole magnetyczne przeciwdziałało zmianie pierwotnego strumienia magnetycznego, która ten prąd wywołała. Reguła Lenza jest bezpośrednią konsekwencją zasady zachowania energii (gdyby znak był przeciwny, dowolnie małe zaburzenie prowadziłoby do lawinowego wzrostu prądu i energii bez wykonania pracy zewnętrznej).
+
+Dla nieruchomego konturu $\Gamma = \partial S$ jedyną siłą działającą wzdłuż niego na spoczywające (w skali makroskopowej) ładunki jest siła elektryczna, więc $\mathcal{E} = \oint_{\partial S} \vc{E}\cdot\dd\vc{l}$. Ponieważ powierzchnia $S$ nie zależy od czasu, pochodną czasową możemy włączyć pod znak całki powierzchniowej, otrzymując \emph{postać całkową} prawa Faradaya (trzeciego równania Maxwella):
+\begin{equation*}
+  \oint_{\partial S} \vc{E}\cdot\dd\vc{l} = -\dv{}{t}\iint_{S} \vc{B}\cdot\dd\vc{S} = -\iint_{S} \pdv{\vc{B}}{t}\cdot\dd\vc{S}.
+\end{equation*}
+Aby uzyskać \emph{postać różniczkową}, stosujemy twierdzenie Stokesa (o cyrkulacji):
+\begin{equation*}
+  \oint_{\partial S} \vc{E}\cdot\dd\vc{l} = \iint_{S} (\rot\vc{E})\cdot\dd\vc{S},
+\end{equation*}
+gdzie orientacja $\dd\vc{S}$ i kierunku obiegu $\partial S$ są zgodne z regułą śruby prawoskrętnej. Porównując całki po dowolnej powierzchni $S$, dostajemy
+\begin{equation*}
+  \iint_{S} \left(\rot\vc{E} + \pdv{\vc{B}}{t}\right)\cdot\dd\vc{S} = 0.
+\end{equation*}
+Z dowolności wyboru powierzchni $S$ i jej orientacji wynika lokalna \emph{postać różniczkowa} prawa Faradaya:
+\begin{equation*}
+  \rot\vc{E} = -\pdv{\vc{B}}{t}.
+\end{equation*}
+Równanie to dowodzi, że zmienne w czasie pole magnetyczne wytwarza \emph{wirowe} (niezachowawcze) pole elektryczne, którego cyrkulacja po konturze zamkniętym jest niezerowa i którego nie można opisać wyłącznie skalarnym potencjałem elektrostatycznym (w elektrodynamice $\vc{E} = -\grad\varphi - \pdv{\vc{A}}{t}$).
+
+\subsection*{Mechanizmy wzbudzania SEM w obwodach elektrycznych}
+Ogólna reguła strumienia $\mathcal{E} = -\dv{\Phi_B}{t}$ obejmuje w jednym wzorze dwa odmienne pod względem mikroskopowym mechanizmy fizyczne (zjednoczone w pełni dopiero w szczególnej teorii względności poprzez transformacje pól $\vc{E}$ i $\vc{B}$):
+\begin{enumerate}
+  \item \textbf{Indukcja transformatorowa (stacjonarny obwód w zmiennym polu $\vc{B}(\vc{r},t)$):} źródłem SEM jest wirowe pole elektryczne $\vc{E}$ dane równaniem $\rot\vc{E} = -\pdv{\vc{B}}{t}$. Przykładem jest zwojnica o $N$ zwojach ($\mathcal{E} = -N\dv{\Phi_B}{t}$), transformator czy zjawisko samoindukcji w obwodzie o indukcyjności $L$ ($\Phi_B = L I \implies \mathcal{E}_s = -L\dv{I}{t}$) oraz indukcji wzajemnej ($\mathcal{E}_{21} = -M\dv{I_1}{t}$).
+  \item \textbf{Indukcja ruchowa (ruchomy lub odkształcany obwód $\Gamma(t)$ w polu magnetycznym):} nośniki ładunku w poruszającym się z prędkością $\vc{v}$ przewodniku doznają działania magnetycznej składowej siły Lorentza $\vc{F}_B = q\vc{v}\times\vc{B}$, co daje efektywne pole sił postronnych $\vc{E}_{\text{ef}} = \vc{v}\times\vc{B}$.
+\end{enumerate}
+W przypadku ogólnym, gdy jednocześnie zmienia się pole $\vc{B}(\vc{r},t)$ i przemieszcza kontur $\Gamma(t)$ z lokalną prędkością $\vc{v}$, całkowita pochodna czasowa strumienia wynosi (przy użyciu $\div\vc{B} = 0$):
+\begin{equation*}
+  \dv{\Phi_B}{t} = \iint_{S(t)} \pdv{\vc{B}}{t}\cdot\dd\vc{S} + \oint_{\Gamma(t)} (\vc{B}\times\vc{v})\cdot\dd\vc{l}.
+\end{equation*}
+Wykorzystując $\rot\vc{E} = -\pdv{\vc{B}}{t}$, twierdzenie Stokesa oraz tożsamość $-(\vc{B}\times\vc{v}) = \vc{v}\times\vc{B}$, otrzymujemy ogólny wzór na SEM wzbudzaną w ruchomym obwodzie:
+\begin{equation*}
+  \mathcal{E} = \oint_{\Gamma(t)} (\vc{E} + \vc{v}\times\vc{B})\cdot\dd\vc{l} = -\dv{\Phi_B}{t}.
+\end{equation*}
+Klasycznymi ilustracjami wzbudzania SEM są:
+\begin{itemize}
+  \item \emph{Pręt na szynach w jednorodnym polu $\vc{B}$:} przewodnik długości $l$ przesuwany ze stałą prędkością $\vc{v} \perp \vc{B}$ po równoległych szynach omiata w czasie $\dd t$ pole $\dd S = l v\dd t$, skąd $\abs{\mathcal{E}} = Blv$. W obwodzie o oporze $R$ płynie prąd $I = \frac{Blv}{R}$, na pręt działa hamująca siła elektrodynamiczna $F = I l B = \frac{B^2 l^2 v}{R}$, a moc siły zewnętrznej $P_{\text{mech}} = Fv = I^2 R$ zamienia się dokładnie w ciepło Joule'a.
+  \item \emph{Prądnica prądu przemiennego:} płaska ramka o powierzchni $S_0$ i $N$ zwojach obracająca się ze stałą prędkością kątową $\omega$ w jednorodnym polu $\vc{B}$ obejmuje strumień $\Phi_B(t) = N B S_0 \cos(\omega t)$, co wzbudza sinusoidalną SEM $\mathcal{E}(t) = N B S_0 \omega \sin(\omega t)$.
+\end{itemize}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Prawo Faradaya w postaci całkowej: $\mathcal{E} = -\dv{\Phi_B}{t}$; dla nieruchomego konturu $\oint_{\partial S}\vc{E}\cdot\dd\vc{l} = -\iint_S \pdv{\vc{B}}{t}\cdot\dd\vc{S}$.
+  \item Prawo Faradaya w postaci różniczkowej (z twierdzenia Stokesa): $\rot\vc{E} = -\pdv{\vc{B}}{t}$.
+  \item Reguła Lenza (znak minus) wyraża przeciwdziałanie przyczynie zmian strumienia i gwarantuje zachowanie energii.
+  \item Ogólna SEM uwzględnia zarówno wirowe pole $\vc{E}$ (indukcja transformatorowa), jak i siłę Lorentza $\vc{v}\times\vc{B}$ (indukcja ruchowa): $\mathcal{E} = \oint_{\Gamma(t)}(\vc{E} + \vc{v}\times\vc{B})\cdot\dd\vc{l} = -\dv{\Phi_B}{t}$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 8
+% ----------------------------------------------------------------------------
+\topic{Prawo Ampere'a--Maxwella (postać całkowa i różniczkowa); proces ładowania kondensatora płaskiego prądem o stałym natężeniu.}
+
+\subsection*{Od magnetostatycznego prawa Ampere'a do prawa Ampere'a--Maxwella}
+Dla prądów stałych w czasie (magnetostatyka) pole magnetyczne spełnia prawo Ampere'a: cyrkulacja indukcji $\vc{B}$ wzdłuż zamkniętego konturu $\Gamma = \partial S$ jest proporcjonalna do całkowitego natężenia prądu przewodzenia przenikającego powierzchnię $S$:
+\begin{equation*}
+  \oint_{\partial S} \vc{B}\cdot\dd\vc{l} = \mu_0 I_{\text{przew}} = \mu_0 \iint_{S} \vc{j}\cdot\dd\vc{S},
+\end{equation*}
+co po zastosowaniu twierdzenia Stokesa daje postać różniczkową $\rot\vc{B} = \mu_0 \vc{j}$, gdzie $\vc{j}$ oznacza gęstość prądu przewodzenia, a $\mu_0$ przenikalność magnetyczną próżni.
+
+W elektrodynamice pól zmiennych w czasie równanie $\rot\vc{B} = \mu_0\vc{j}$ prowadzi jednak do wewnętrznej sprzeczności. Obliczając dywergencję obu jego stron i korzystając z tożsamości wektorowej $\div(\rot\vc{B}) \equiv 0$, otrzymujemy $\div\vc{j} = 0$. Jest to sprzeczne z lokalną zasadą zachowania ładunku (równaniem ciągłości) $\div\vc{j} + \pdv{\rho}{t} = 0$ zawsze wtedy, gdy gęstość ładunku zmienia się w czasie ($\pdv{\rho}{t} \neq 0$).
+
+James Clerk Maxwell usunął tę sprzeczność, wykorzystując prawo Gaussa $\rho = \varepsilon_0 \div\vc{E}$. Podstawiając je do równania ciągłości i zamieniając kolejność pochodnych cząstkowych, dostajemy:
+\begin{equation*}
+  \div\vc{j} + \pdv{}{t}(\varepsilon_0\div\vc{E}) = \div\left(\vc{j} + \varepsilon_0\pdv{\vc{E}}{t}\right) = 0.
+\end{equation*}
+Wielkość $\vc{j}_D \equiv \varepsilon_0\pdv{\vc{E}}{t}$ ma wymiar gęstości prądu i nosi nazwę \emph{gęstości prądu przesunięcia} (w ośrodkach materialnych $\vc{j}_D = \pdv{\vc{D}}{t}$). Zastępując $\vc{j}$ całkowitą gęstością prądu $\vc{j} + \vc{j}_D$, otrzymujemy \emph{prawo Ampere'a--Maxwella w postaci różniczkowej} (czwarte równanie Maxwella w próżni):
+\begin{equation*}
+  \rot\vc{B} = \mu_0\vc{j} + \mu_0\varepsilon_0\pdv{\vc{E}}{t}.
+\end{equation*}
+Całkując obie strony po dowolnej nieruchomej powierzchni $S$ o brzegu $\partial S$ i stosując twierdzenie Stokesa, uzyskujemy \emph{postać całkową}:
+\begin{equation*}
+  \oint_{\partial S} \vc{B}\cdot\dd\vc{l} = \mu_0 \iint_{S} \vc{j}\cdot\dd\vc{S} + \mu_0\varepsilon_0\dv{}{t}\iint_{S} \vc{E}\cdot\dd\vc{S} = \mu_0\left(I_{\text{przew}} + I_D\right),
+\end{equation*}
+gdzie $I_D = \varepsilon_0 \dv{\Phi_E}{t}$ jest \emph{prądem przesunięcia}. Fizycznie człon Maxwella oznacza, że nie tylko prąd przewodzenia, ale także zmienne w czasie pole elektryczne stanowi źródło wirowego pola magnetycznego. W połączeniu z prawem Faradaya domyka to układ równań Maxwella i przewiduje istnienie fal elektromagnetycznych rozchodzących się w próżni z prędkością $c = (\mu_0\varepsilon_0)^{-1/2}$.
+
+\subsection*{Ładowanie kondensatora płaskiego prądem o stałym natężeniu}
+Klasyczną ilustracją konieczności wprowadzenia prądu przesunięcia jest ładowanie kondensatora płaskiego o kołowych okładkach promienia $R$ (pole powierzchni $A = \pi R^2$) odległych o $d \ll R$ (zaniedbujemy efekty brzegowe), umieszczonych w próżni i połączonych z długim, prostoliniowym przewodem wzdłuż osi symetrii $z$, którym płynie prąd o stałym natężeniu $I$.
+
+Rozważmy okrągły kontur Ampera $\Gamma$ o promieniu $r$ współosiowy z przewodem, położony tuż przed jedną z okładek. Na tym samym konturze $\Gamma$ możemy rozpiąć dwie różne powierzchnie:
+\begin{itemize}
+  \item płaską tarczę $S_1$ przeciętą przez przewód: przez $S_1$ przepływa prąd przewodzenia $I_{\text{przew}} = I$, natomiast pole elektryczne w pobliżu przewodu jest zaniedbywalnie małe ($\Phi_E \approx 0 \implies I_D = 0$);
+  \item powierzchnię ,,workowatą'' $S_2$ przechodzącą przez przestrzeń między okładkami kondensatora: nie przecina jej żaden przewodnik ($I_{\text{przew}} = 0$), ale przenika ją narastający w czasie strumień pola elektrycznego $\Phi_E(t)$.
+\end{itemize}
+Bez poprawki Maxwella prawo Ampere'a dawałoby sprzeczne wyniki dla tego samego konturu $\Gamma$: $\mu_0 I$ dla $S_1$ oraz $0$ dla $S_2$.
+
+Obliczmy prąd przesunięcia w kondensatorze. W chwili $t$ ładunek zgromadzony na okładce wynosi $Q(t) = I t$ (przy $Q(0) = 0$), więc gęstość powierzchniowa ładunku to $\sigma(t) = \frac{I t}{\pi R^2}$. Z prawa Gaussa jednorodne pole elektryczne między okładkami ma wartość
+\begin{equation*}
+  E(t) = \frac{\sigma(t)}{\varepsilon_0} = \frac{I t}{\varepsilon_0 \pi R^2} \quad \Longrightarrow \quad \pdv{E}{t} = \frac{I}{\varepsilon_0 \pi R^2} = \const.
+\end{equation*}
+Gęstość prądu przesunięcia wewnątrz kondensatora wynosi zatem $j_D = \varepsilon_0\pdv{E}{t} = \frac{I}{\pi R^2}$. Jeżeli promień konturu $r > R$, powierzchnia $S_2$ obejmuje całą okładkę, więc strumień elektryczny wynosi $\Phi_E(t) = E(t)\cdot \pi R^2 = \frac{I t}{\varepsilon_0}$, a całkowity prąd przesunięcia jest dokładnie równy prądowi w przewodzie:
+\begin{equation*}
+  I_D = \varepsilon_0 \dv{\Phi_E}{t} = I.
+\end{equation*}
+Obie powierzchnie $S_1$ i $S_2$ dają identyczną wartość cyrkulacji $\oint_\Gamma \vc{B}\cdot\dd\vc{l} = \mu_0 I$, usuwając paradoks. Co więcej, z symetrii osiowej (linie $\vc{B}$ są współśrodkowymi okręgami w płaszczyźnie równoległej do okładek) wyznaczamy indukcję pola magnetycznego wytwarzanego w przestrzeni między okładkami kondensatora:
+\begin{itemize}
+  \item wewnątrz przestrzeni między okładkami ($r \le R$): przez koło o promieniu $r$ przenika prąd przesunięcia $I_D(r) = j_D \cdot \pi r^2 = I\frac{r^2}{R^2}$, skąd
+  \begin{equation*}
+    2\pi r B(r) = \mu_0 I\frac{r^2}{R^2} \quad \Longrightarrow \quad B(r) = \frac{\mu_0 I r}{2\pi R^2};
+  \end{equation*}
+  \item na zewnątrz ($r > R$): cały strumień jest już objęty ($I_D = I$), skąd
+  \begin{equation*}
+    2\pi r B(r) = \mu_0 I \quad \Longrightarrow \quad B(r) = \frac{\mu_0 I}{2\pi r}.
+  \end{equation*}
+\end{itemize}
+Wartość $B(r)$ rośnie więc liniowo od zera na osi symetrii do maksimum $\frac{\mu_0 I}{2\pi R}$ na brzegu okładek, a następnie maleje jak $1/r$, dokładnie tak jak wokół nieskończonego prostoliniowego przewodu z prądem $I$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Prawo Ampere'a--Maxwella (różniczkowe): $\rot\vc{B} = \mu_0\vc{j} + \mu_0\varepsilon_0\pdv{\vc{E}}{t}$, gdzie $\vc{j}_D = \varepsilon_0\pdv{\vc{E}}{t}$ to gęstość prądu przesunięcia.
+  \item Postać całkowa: $\oint_{\partial S}\vc{B}\cdot\dd\vc{l} = \mu_0\left(I_{\text{przew}} + \varepsilon_0\dv{\Phi_E}{t}\right)$.
+  \item W ładowanym kondensatorze płaskim prąd przesunięcia między okładkami jest równy prądowi przewodzenia w przewodach ($I_D = I$), zapewniając ciągłość całkowitego prądu.
+  \item Indukcja magnetyczna między kołowymi okładkami promienia $R$: $B(r) = \frac{\mu_0 I r}{2\pi R^2}$ dla $r \le R$ oraz $B(r) = \frac{\mu_0 I}{2\pi r}$ dla $r > R$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 9
+% ----------------------------------------------------------------------------
+\topic{Zasada zachowania ładunku jako konsekwencja równań Maxwella.}
+
+\subsection*{Sformułowanie lokalnej i całkowej zasady zachowania ładunku}
+Zasada zachowania ładunku elektrycznego należy do fundamentalnych praw przyrody. Stwierdza ona, że całkowity ładunek elektryczny układu izolowanego pozostaje stały w czasie, a w ujęciu silniejszym -- \emph{lokalnym} -- że ładunek nie może zniknąć w jednym punkcie przestrzeni i pojawić się w innym bez fizycznego przepływu przez powierzchnię rozdzielającą te punkty.
+
+Dla dowolnej nieruchomej objętości $V$ ograniczonej zamkniętą powierzchnią $\partial V$ ładunek wewnątrz wynosi $Q_V(t) = \iiint_V \rho(\vc{r}, t)\dd V$, a natężenie prądu wypływającego na zewnątrz przez brzeg to $I_{\text{wypł}} = \oint_{\partial V} \vc{j}\cdot\dd\vc{S}$. Zasada zachowania ładunku w \emph{postaci całkowej} głosi, że szybkość zmian ładunku w obszarze $V$ jest równa ujemnemu strumieniowi prądu wypływającego przez $\partial V$:
+\begin{equation*}
+  \dv{Q_V}{t} = \dv{}{t}\iiint_{V} \rho(\vc{r},t)\dd V = -\oint_{\partial V} \vc{j}(\vc{r},t)\cdot\dd\vc{S}.
+\end{equation*}
+Stosując twierdzenie Gaussa--Ostrogradskiego do prawej strony i przenosząc oba człony pod wspólną całkę objętościową, otrzymujemy $\iiint_V \left(\pdv{\rho}{t} + \div\vc{j}\right)\dd V = 0$. Z dowolności objętości $V$ wynika lokalna postać zasady zachowania ładunku -- \emph{równanie ciągłości}:
+\begin{equation*}
+  \pdv{\rho}{t} + \div\vc{j} = 0.
+\end{equation*}
+
+\subsection*{Wyprowadzenie równania ciągłości z równań Maxwella}
+Zasada zachowania ładunku nie musi być postulowana niezależnie od elektrodynamiki Maxwella -- jest ona ścisłą, matematyczną konsekwencją dwóch niejednorodnych równań Maxwella (zawierających źródła $\rho$ i $\vc{j}$). W próżni (układ SI) równania te mają postać:
+\begin{align}
+  \div\vc{E} &= \frac{\rho}{\varepsilon_0} && \text{(prawo Gaussa)}, \tag{I} \\
+  \rot\vc{B} &= \mu_0\vc{j} + \mu_0\varepsilon_0\pdv{\vc{E}}{t} && \text{(prawo Ampere'a--Maxwella)}. \tag{II}
+\end{align}
+Aby wyprowadzić równanie ciągłości, działamy operatorem dywergencji $\div$ na obie strony równania (II):
+\begin{equation*}
+  \div(\rot\vc{B}) = \mu_0\,\div\vc{j} + \mu_0\varepsilon_0\,\div\left(\pdv{\vc{E}}{t}\right).
+\end{equation*}
+Po lewej stronie korzystamy z fundamentalnej tożsamości analizy wektorowej, według której dywergencja rotacji dowolnego dwukrotnie różniczkowalnego pola wektorowego znika tożsamościowo:
+\begin{equation*}
+  \div(\rot\vc{B}) = \sum_{i,j,k=1}^{3} \varepsilon_{ijk}\partial_i\partial_j B_k \equiv 0,
+\end{equation*}
+co wynika wprost z symetrii pochodnych cząstkowych mieszanych ($\partial_i\partial_j = \partial_j\partial_i$) oraz całkowitej antysymetrii tensora Leviego--Civity ($\varepsilon_{ijk} = -\varepsilon_{jik}$).
+
+Po prawej stronie, przy założeniu gładkości pola elektrycznego (twierdzenie Schwarza o przemienności pochodnych przestrzennych i czasowych), zamieniamy kolejność różniczkowania po czasie i przestrzeni:
+\begin{equation*}
+  \div\left(\pdv{\vc{E}}{t}\right) = \pdv{}{t}\left(\div\vc{E}\right).
+\end{equation*}
+Podstawiając w to miejsce prawo Gaussa (I), $\div\vc{E} = \frac{\rho}{\varepsilon_0}$, uzyskujemy:
+\begin{equation*}
+  0 = \mu_0\,\div\vc{j} + \mu_0\varepsilon_0\,\pdv{}{t}\left(\frac{\rho}{\varepsilon_0}\right) = \mu_0\left(\div\vc{j} + \pdv{\rho}{t}\right).
+\end{equation*}
+Ponieważ stała magnetyczna $\mu_0 \neq 0$, po podzieleniu przez $\mu_0$ otrzymujemy bezpośrednio równanie ciągłości:
+\begin{equation*}
+  \pdv{\rho}{t} + \div\vc{j} = 0.
+\end{equation*}
+Całkując tę równość po dowolnej nieruchomej objętości $V$ i stosując twierdzenie Gaussa--Ostrogradskiego, natychmiast odzyskujemy postać całkową $\dv{Q_V}{t} = -\oint_{\partial V}\vc{j}\cdot\dd\vc{S}$. Warto zauważyć, że można to wyprowadzić także bezpośrednio z postaci całkowej równań Maxwella: biorąc zamkniętą powierzchnię $\Sigma = \partial V$, jej brzeg jest zbiorem pustym ($\partial\Sigma = \emptyset$), więc cyrkulacja $\vc{B}$ wzdłuż brzegu znika, co daje $0 = \mu_0\oint_{\partial V}\vc{j}\cdot\dd\vc{S} + \mu_0\varepsilon_0\dv{}{t}\oint_{\partial V}\vc{E}\cdot\dd\vc{S} = \mu_0\left(I_{\text{wypł}} + \dv{Q_V}{t}\right)$.
+
+Analogiczny rachunek dla makroskopowych równań Maxwella w ośrodkach materialnych ($\div\vc{D} = \rho_{\text{sw}}$ oraz $\rot\vc{H} = \vc{j}_{\text{sw}} + \pdv{\vc{D}}{t}$) implikuje niezależnie zachowanie ładunku swobodnego: $\pdv{\rho_{\text{sw}}}{t} + \div\vc{j}_{\text{sw}} = 0$. Dla ładunków związanych ($\rho_{\text{zw}} = -\div\vc{P}$, $\vc{j}_{\text{zw}} = \pdv{\vc{P}}{t} + \rot\vc{M}$) równanie ciągłości $\pdv{\rho_{\text{zw}}}{t} + \div\vc{j}_{\text{zw}} = 0$ zachodzi tożsamościowo dzięki $\div(\rot\vc{M}) = 0$.
+
+\subsection*{Znaczenie fizyczne i postać relatywistyczna}
+Fakt, że równanie ciągłości wynika wprost z równań Maxwella, ma głębokie znaczenie fizyczne: stanowi ono \emph{warunek niesprzeczności} układu równań pola. Nie istnieją rozwiązania równań Maxwella dla źródeł $(\rho, \vc{j})$, które naruszałyby lokalne zachowanie ładunku -- decydującą rolę odgrywa tu człon prądu przesunięcia $\mu_0\varepsilon_0\pdv{\vc{E}}{t}$ wprowadzony przez Maxwella.
+
+W relatywistycznym sformułowaniu elektrodynamiki dwa niejednorodne równania Maxwella łączą się w jedno równanie tensorowe:
+\begin{equation*}
+  \partial_\mu F^{\mu\nu} = \mu_0 j^\nu,
+\end{equation*}
+gdzie $j^\nu = (c\rho, \vc{j})$ jest czterowektorem gęstości prądu, a $F^{\mu\nu} = -F^{\nu\mu}$ jest antysymetrycznym tensorem pola elektromagnetycznego. Działając operatorem czterodywergencji $\partial_\nu$, otrzymujemy z antysymetrii $F^{\mu\nu}$ i symetrii $\partial_\nu\partial_\mu$:
+\begin{equation*}
+  \mu_0\,\partial_\nu j^\nu = \partial_\nu\partial_\mu F^{\mu\nu} \equiv 0 \quad \Longrightarrow \quad \partial_\nu j^\nu = \pdv{\rho}{t} + \div\vc{j} = 0.
+\end{equation*}
+Równanie ciągłości ma więc postać jawnie niezmienniczą lorentzowsko. Z perspektywy teorii pola wiąże się ono z twierdzeniem Noether dla niezmienniczości cechowania grupy $\mathrm{U}(1)$ elektrodynamiki.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Równanie ciągłości (lokalna zasada zachowania ładunku): $\pdv{\rho}{t} + \div\vc{j} = 0$; postać całkowa: $\dv{Q_V}{t} = -\oint_{\partial V}\vc{j}\cdot\dd\vc{S}$.
+  \item Wyprowadzenie: dywergencja prawa Ampere'a--Maxwella $\div(\rot\vc{B}) = \mu_0\div\vc{j} + \mu_0\varepsilon_0\pdv{}{t}(\div\vc{E}) = 0$ w połączeniu z prawem Gaussa $\div\vc{E} = \rho/\varepsilon_0$ daje natychmiast $\div\vc{j} + \pdv{\rho}{t} = 0$.
+  \item Kluczowe składniki dowodu: tożsamość $\div(\rot\vc{B}) \equiv 0$, przemienność $\div$ i $\pdv{}{t}$ oraz obecność prądu przesunięcia Maxwella.
+  \item W zapisie kowariantnym zasada zachowania ładunku $\partial_\nu j^\nu = 0$ wynika z antysymetrii tensora pola $F^{\mu\nu}$ w równaniu $\partial_\mu F^{\mu\nu} = \mu_0 j^\nu$.
+\end{itemize}
+\end{keybox}

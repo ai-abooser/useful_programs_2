@@ -1,0 +1,514 @@
+% ============================================================================
+% Ekonofizyka -- zagadnienia 1--8
+% ============================================================================
+
+\topic{Zasady konstrukcji i analiza portfela papierów wartościowych.}
+
+\subsection*{Stopy zwrotu i konstrukcja portfela}
+Podstawowym obiektem analizy w teorii portfelowej jest zbiór $N$ ryzykownych papierów wartościowych (np.\ akcji), których ceny rynkowe w chwili $t$ oznaczamy przez $S_i(t)$ ($i = 1, \dots, N$). Zmianę wartości pojedynczego waloru w przedziale czasowym $\Delta t$ opisuje się za pomocą prostej (arytmetycznej) stopy zwrotu $R_i(t)$ lub logarytmicznej stopy zwrotu $r_i(t)$:
+\begin{equation*}
+  R_i(t) = \frac{S_i(t) - S_i(t - \Delta t)}{S_i(t - \Delta t)}, \qquad
+  r_i(t) = \ln\frac{S_i(t)}{S_i(t - \Delta t)} = \ln\bigl(1 + R_i(t)\bigr).
+\end{equation*}
+Dla niewielkich zmian cen zachodzi przybliżenie $r_i(t) \approx R_i(t)$. Zwroty logarytmiczne są addytywne w czasie (zwrot wielookresowy jest sumą zwrotów jednookresowych), natomiast zwroty proste są addytywne w przekroju portfela, dlatego w jednookresowej konstrukcji portfela posługujemy się zazwyczaj wektorem zwrotów prostych $\vc{R} = (R_1, \dots, R_N)^T$.
+
+Portfel papierów wartościowych powstaje przez ulokowanie początkowego kapitału $V(0) = \sum_{i=1}^N n_i S_i(0)$ w liczbie $n_i$ jednostek każdego waloru. Strukturę portfela definiuje wektor wag (udziałów kapitałowych) $\vc{w} = (w_1, \dots, w_N)^T$, gdzie
+\begin{equation*}
+  w_i = \frac{n_i S_i(0)}{V(0)}, \qquad \sum_{i=1}^N w_i = \vc{w}^T \vc{1} = 1,
+\end{equation*}
+przy czym $\vc{1} = (1, \dots, 1)^T$. Warunek $\vc{w}^T \vc{1} = 1$ wyraża ograniczenie budżetowe (pełne zainwestowanie kapitału). Waga dodatnia ($w_i > 0$) odpowiada pozycji długiej (zakupowi aktywa), natomiast ujemna ($w_i < 0$) oznacza krótką sprzedaż (pożyczenie i sprzedaż waloru z zamiarem jego późniejszego odkupienia). Jeżeli krótka sprzedaż jest zabroniona, nakłada się dodatkowe ograniczenie $w_i \ge 0$ dla wszystkich $i$.
+
+\subsection*{Analiza średnia--wariancja Markowitza}
+Klasyczna teoria portfelowa Harry'ego Markowitza (1952) opiera się na założeniu, że inwestor ocenia portfel na podstawie dwóch pierwszych momentów rozkładu jego stopy zwrotu $R_P = \sum_{i=1}^N w_i R_i = \vc{w}^T \vc{R}$: oczekiwanej stopy zwrotu (miary zysku) oraz wariancji lub odchylenia standardowego (miary ryzyka). Niech $\vc{\mu} = (\mu_1, \dots, \mu_N)^T$ oznacza wektor wartości oczekiwanych $\mu_i = E[R_i]$, a $\vc{\Sigma}$ będzie macierzą kowariancji o elementach $\Sigma_{ij} = \Cov(R_i, R_j) = \rho_{ij}\sigma_i\sigma_j$, gdzie $\sigma_i = \sqrt{\Var(R_i)}$ i $\rho_{ij}$ to współczynnik korelacji Pearsona. Wówczas oczekiwana stopa zwrotu i wariancja portfela wynoszą:
+\begin{align*}
+  \mu_P &= E[R_P] = \sum_{i=1}^N w_i \mu_i = \vc{w}^T \vc{\mu}, \\
+  \sigma_P^2 &= \Var(R_P) = \sum_{i=1}^N \sum_{j=1}^N w_i w_j \Sigma_{ij} = \vc{w}^T \vc{\Sigma} \vc{w}.
+\end{align*}
+Macierz $\vc{\Sigma}$ jest rzeczywista, symetryczna i dodatnio półokreślona ($\vc{w}^T \vc{\Sigma} \vc{w} \ge 0$); przy braku liniowo zależnych (redundantnych) aktywów jest dodatnio określona, co gwarantuje istnienie macierzy odwrotnej $\vc{\Sigma}^{-1}$.
+
+\subsection*{Mechanizm dywersyfikacji i podział ryzyka}
+Kluczową zasadą konstrukcji portfela jest dywersyfikacja, czyli redukcja ryzyka poprzez łączenie aktywów nie w pełni skorelowanych. Dla portfela dwóch aktywów ($w_1 + w_2 = 1$) wariancja przyjmuje postać:
+\begin{equation*}
+  \sigma_P^2 = w_1^2 \sigma_1^2 + w_2^2 \sigma_2^2 + 2 w_1 w_2 \rho_{12} \sigma_1 \sigma_2.
+\end{equation*}
+Gdy $\rho_{12} = 1$, ryzyko portfela jest liniową kombinacją ryzyk składowych ($\sigma_P = w_1\sigma_1 + w_2\sigma_2$ dla $w_i \ge 0$) i dywersyfikacja nie zachodzi. Dla każdego $\rho_{12} < 1$ zachodzi ścisła nierówność $\sigma_P < w_1\sigma_1 + w_2\sigma_2$, a w granicznym przypadku doskonałej ujemnej korelacji ($\rho_{12} = -1$) wybór wag $w_1 = \sigma_2/(\sigma_1 + \sigma_2)$, $w_2 = \sigma_1/(\sigma_1 + \sigma_2)$ pozwala całkowicie wyeliminować ryzyko ($\sigma_P = 0$).
+
+W celu oceny granic dywersyfikacji w dużym portfelu rozważmy portfel równomiernie ważony ($w_i = 1/N$). Rozdzielając składniki diagonalne i pozadiagonalne w wyrażeniu na $\sigma_P^2$, otrzymujemy:
+\begin{equation*}
+  \sigma_P^2 = \frac{1}{N^2}\sum_{i=1}^N \sigma_i^2 + \frac{1}{N^2}\sum_{i=1}^N \sum_{j \neq i} \Sigma_{ij}
+  = \frac{1}{N}\,\overline{\sigma^2} + \left(1 - \frac{1}{N}\right)\overline{\Cov},
+\end{equation*}
+gdzie $\overline{\sigma^2}$ to średnia wariancja pojedynczych aktywów, a $\overline{\Cov}$ to średnia kowariancja między parami różnych walorów. W granicy $N \to \infty$ pierwszy wyraz zanika jak $1/N$ -- odpowiada on za \emph{ryzyko specyficzne (niesystematyczne)}, które można wyeliminować przez dywersyfikację. Drugi wyraz dąży do $\overline{\Cov}$ i reprezentuje \emph{ryzyko systematyczne (rynkowe)}, wynikające ze wspólnych czynników makroekonomicznych, którego nie da się zredukować wyłącznie przez zwiększanie liczby spółek w portfelu.
+
+\subsection*{Zbiór osiągalny, dominacja i ograniczenia teorii}
+Wszystkie możliwe wektory wag $\vc{w}$ wyznaczają na płaszczyźnie ryzyko--zwrot $(\sigma_P, \mu_P)$ tzw.\ zbiór portfeli osiągalnych (ang.\ \emph{feasible set}). Zgodnie z zasadą dominacji Markowitza inwestor z awersją do ryzyka preferuje portfel o wyższej oczekiwanej stopie zwrotu przy danym ryzyku lub niższym ryzyku przy danej stopie zwrotu. Portfele niezdominowane tworzą \emph{granicę efektywną} (ang.\ \emph{efficient frontier}). W praktyce należy pamiętać o ograniczeniach analizy średnia--wariancja: odchylenie standardowe traktuje jednakowo odchylenia korzystne i niekorzystne (nie uwzględnia asymetrii ani grubych ogonów rozkładów zwrotów), a estymacja parametrów $\vc{\mu}$ i $\vc{\Sigma}$ z danych historycznych jest obarczona istotnym szumem statystycznym. Z tego powodu współczesna analiza portfelowa uzupełnia wariancję o miary asymetryczne i ogonowe, takie jak semiwariancja, wartość zagrożona (VaR) oraz warunkowa wartość zagrożona (CVaR).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Wektor wag portfela spełnia warunek budżetowy $\vc{w}^T \vc{1} = 1$; oczekiwany zwrot wynosi $\mu_P = \vc{w}^T \vc{\mu}$, a wariancja $\sigma_P^2 = \vc{w}^T \vc{\Sigma} \vc{w}$.
+  \item Dywersyfikacja obniża ryzyko portfela zawsze, gdy korelacje spełniają $\rho_{ij} < 1$.
+  \item Dla dużego portfela równomiernie ważonego $\sigma_P^2 = \frac{1}{N}\overline{\sigma^2} + \left(1 - \frac{1}{N}\right)\overline{\Cov}$: ryzyko specyficzne znika przy $N \to \infty$, natomiast ryzyko systematyczne (średnia kowariancja) pozostaje nieredukowalne.
+  \item Wariancja jest miarą symetryczną; przy grubych ogonach i skośności zwrotów uzupełnia się ją o VaR i CVaR.
+\end{itemize}
+\end{keybox}
+
+% ============================================================================
+
+\topic{Portfel najmniejszego ryzyka a portfel optymalny.}
+
+\subsection*{Granica minimalnej wariancji -- metoda mnożników Lagrange'a}
+Zadanie wyznaczenia portfela aktywów ryzykownych o minimalnej wariancji przy zadanej oczekiwanej stopie zwrotu $\mu_P = \mu_0$ (z dopuszczoną krótką sprzedażą) sprowadza się do problemu optymalizacji kwadratowej z ograniczeniami równościowymi:
+\begin{equation*}
+  \min_{\vc{w}} \frac{1}{2}\vc{w}^T \vc{\Sigma} \vc{w}
+  \qquad \text{przy warunkach} \qquad
+  \vc{w}^T \vc{\mu} = \mu_0, \quad \vc{w}^T \vc{1} = 1.
+\end{equation*}
+Konstruujemy funkcję Lagrange'a z dwoma mnożnikami $\lambda_1, \lambda_2$:
+\begin{equation*}
+  \mathcal{L}(\vc{w}, \lambda_1, \lambda_2) = \frac{1}{2}\vc{w}^T \vc{\Sigma} \vc{w}
+  - \lambda_1\bigl(\vc{w}^T \vc{\mu} - \mu_0\bigr)
+  - \lambda_2\bigl(\vc{w}^T \vc{1} - 1\bigr).
+\end{equation*}
+Przyrównanie gradientu względem $\vc{w}$ do zera daje $\vc{\Sigma}\vc{w} = \lambda_1\vc{\mu} + \lambda_2\vc{1}$, skąd przy dodatniej określoności macierzy kowariancji $\vc{\Sigma}$ otrzymujemy $\vc{w}^* = \lambda_1 \vc{\Sigma}^{-1}\vc{\mu} + \lambda_2 \vc{\Sigma}^{-1}\vc{1}$. Wprowadzając cztery skalarne niezmienniki:
+\begin{equation*}
+  A = \vc{1}^T \vc{\Sigma}^{-1}\vc{\mu}, \quad
+  B = \vc{\mu}^T \vc{\Sigma}^{-1}\vc{\mu}, \quad
+  C = \vc{1}^T \vc{\Sigma}^{-1}\vc{1}, \quad
+  D = BC - A^2 > 0,
+\end{equation*}
+(gdzie $D > 0$ wynika z nierówności Cauchy'ego--Schwarza dla niewspółliniowych wektorów $\vc{\mu}$ i $\vc{1}$) oraz podstawiając $\vc{w}^*$ do obu więzów, wyznaczamy mnożniki $\lambda_1 = (C\mu_0 - A)/D$ i $\lambda_2 = (B - A\mu_0)/D$. Minimalna wariancja w funkcji oczekiwanej stopy zwrotu $\mu_P$ spełnia równanie hiperboli (tzw.\ pocisku Markowitza):
+\begin{equation*}
+  \sigma_P^2 = \frac{C\mu_P^2 - 2A\mu_P + B}{D}
+  = \frac{1}{C} + \frac{C}{D}\left(\mu_P - \frac{A}{C}\right)^2.
+\end{equation*}
+
+\subsection*{Portfel globalnego minimalnego ryzyka (MVP)}
+Portfel globalnego minimalnego ryzyka (ang.\ \emph{Minimum Variance Portfolio}, MVP) minimalizuje wariancję $\frac{1}{2}\vc{w}^T\vc{\Sigma}\vc{w}$ wyłącznie przy warunku budżetowym $\vc{w}^T\vc{1} = 1$, bez narzucania wartości oczekiwanej $\mu_0$. Z warunku $\vc{\Sigma}\vc{w}_{\text{MVP}} = \lambda \vc{1}$ oraz normalizacji (lub równoważnie z warunku $\dv{\sigma_P^2}{\mu_P} = 0$ w powyższym równaniu hiperboli) otrzymujemy wprost:
+\begin{equation*}
+  \vc{w}_{\text{MVP}} = \frac{\vc{\Sigma}^{-1}\vc{1}}{\vc{1}^T \vc{\Sigma}^{-1}\vc{1}} = \frac{1}{C}\vc{\Sigma}^{-1}\vc{1},
+  \qquad \mu_{\text{MVP}} = \frac{A}{C},
+  \qquad \sigma_{\text{MVP}}^2 = \frac{1}{C}.
+\end{equation*}
+Portfel MVP stanowi wierzchołek hiperboli na płaszczyźnie $(\sigma_P, \mu_P)$ i rozdziela jej górną gałąź (granicę efektywną dla $\mu_P \ge \mu_{\text{MVP}}$) od dolnej gałęzi nieefektywnej ($\mu_P < \mu_{\text{MVP}}$). Istotną zaletą praktyczną MVP jest to, że wektor $\vc{w}_{\text{MVP}}$ nie zależy od wektora oczekiwanych zwrotów $\vc{\mu}$, który w danych finansowych jest obarczony znacznie większym błędem estymacji niż macierz kowariancji $\vc{\Sigma}$.
+
+\subsection*{Portfel optymalny (styczny), wskaźnik Sharpe'a i linia CML}
+Wprowadźmy do modelu aktywo wolne od ryzyka o pewnej stopie zwrotu $r_f < \mu_{\text{MVP}}$ i zerowej wariancji ($\sigma_f = 0$). Łącząc w proporcji $y$ dowolny portfel ryzykowny $P$ z udziałem $(1 - y)$ aktywa bezryzykownego, uzyskujemy portfel złożony o zwrocie $\mu_C = r_f + y(\mu_P - r_f)$ i odchyleniu standardowym $\sigma_C = y\sigma_P$ (dla $y \ge 0$). Zależność $\mu_C(\sigma_C)$ jest półprostą wychodzącą z punktu $(0, r_f)$ o nachyleniu równym \emph{wskaźnikowi Sharpe'a}:
+\begin{equation*}
+  S_P = \frac{\mu_P - r_f}{\sigma_P} = \frac{\vc{w}^T(\vc{\mu} - r_f\vc{1})}{\sqrt{\vc{w}^T\vc{\Sigma}\vc{w}}}.
+\end{equation*}
+Portfel aktywów ryzykownych maksymalizujący wskaźnik Sharpe'a (premię za ryzyko przypadającą na jednostkę odchylenia standardowego) nazywamy \emph{portfelem stycznym} lub \emph{optymalnym portfelem ryzykownym} $T$. Warunek zerowania gradientu $\nabla_{\vc{w}} S_P = \vc{0}$ prowadzi do proporcjonalności $\vc{w}_T \propto \vc{\Sigma}^{-1}(\vc{\mu} - r_f\vc{1})$, skąd po normalizacji $\vc{w}_T^T\vc{1} = 1$:
+\begin{equation*}
+  \vc{w}_T = \frac{\vc{\Sigma}^{-1}(\vc{\mu} - r_f\vc{1})}{\vc{1}^T \vc{\Sigma}^{-1}(\vc{\mu} - r_f\vc{1})}.
+\end{equation*}
+Półprosta łącząca punkt $(0, r_f)$ z portfelem stycznym $T = (\sigma_T, \mu_T)$ jest styczna do granicy efektywnej Markowitza i nosi nazwę \emph{linii rynku kapitałowego} (CML, ang.\ \emph{Capital Market Line}):
+\begin{equation*}
+  \mu_C = r_f + \frac{\mu_T - r_f}{\sigma_T}\,\sigma_C.
+\end{equation*}
+Zgodnie z \emph{twierdzeniem o separacji Tobina}, każdy racjonalny inwestor wybiera kombinację aktywa wolnego od ryzyka oraz tego samego portfela stycznego $T$ (w równowadze modelu CAPM utożsamianego z portfelem rynkowym). Indywidualna awersja do ryzyka $\gamma$ (np.\ w funkcji użyteczności $U = \mu_C - \frac{1}{2}\gamma\sigma_C^2$) determinuje jedynie optymalny udział części ryzykownej $y^* = (\mu_T - r_f)/(\gamma \sigma_T^2)$, gdzie $y^* > 1$ oznacza inwestycję z dźwignią (pożyczenie kapitału po stopie $r_f$). Zasadnicza różnica między oboma portfelami polega więc na kryterium: MVP minimalizuje absolutną zmienność $\sigma_P$ bez względu na stopę zwrotu, natomiast portfel optymalny $T$ maksymalizuje efektywność relacji zysku ponad stopę $r_f$ do podejmowanego ryzyka.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Wnętrze zbioru osiągalnego
+  \fill[SoftBlue]
+    plot[domain=0.3:4.1, samples=70] ({2.0*sqrt(1 + ((\x - 2.2)/1.2)*((\x - 2.2)/1.2))}, {\x})
+    -- cycle;
+
+  % Osie układu
+  \draw[->, thick, DarkText] (0,0) -- (6.2,0) node[right, font=\small] {$\sigma_P$};
+  \draw[->, thick, DarkText] (0,0) -- (0,5.0) node[above, font=\small] {$\mu_P$};
+
+  % Dolna (nieefektywna) gałąź granicy
+  \draw[AccentBlue, dashed, thick]
+    plot[domain=0.3:2.2, samples=40] ({2.0*sqrt(1 + ((\x - 2.2)/1.2)*((\x - 2.2)/1.2))}, {\x});
+
+  % Górna (efektywna) gałąź granicy Markowitza
+  \draw[PrimaryBlue, very thick]
+    plot[domain=2.2:4.1, samples=45] ({2.0*sqrt(1 + ((\x - 2.2)/1.2)*((\x - 2.2)/1.2))}, {\x});
+
+  % Przykładowe pojedyncze aktywa
+  \foreach \px/\py in {2.8/2.3, 3.1/1.9, 3.4/2.7, 3.2/1.3, 3.55/3.1} {
+    \fill[MutedGray] (\px,\py) circle (1.4pt);
+  }
+  \node[font=\scriptsize, text=MutedGray, align=center] at (3.25, 0.85) {zbiór\\osiągalny};
+
+  % Linia CML (styczna z (0, 1.0) przez T=(2.828, 3.4))
+  \draw[AccentBlue, thick] (0, 1.0) -- (4.4, 4.734)
+    node[pos=0.92, above left, font=\small\bfseries, text=AccentBlue] {CML};
+
+  % Punkt r_f
+  \fill[PrimaryBlue] (0, 1.0) circle (2.2pt);
+  \node[left, font=\small] at (0, 1.0) {$r_f$};
+
+  % Punkt MVP (2.0, 2.2)
+  \draw[MutedGray, densely dotted] (2.0, 0) -- (2.0, 2.2) -- (0, 2.2);
+  \fill[PrimaryBlue] (2.0, 2.2) circle (2.4pt);
+  \node[below, font=\scriptsize] at (2.0, 0) {$\sigma_{\text{MVP}}$};
+  \node[left, font=\scriptsize] at (0, 2.2) {$\mu_{\text{MVP}}$};
+  \node[above left, font=\small\bfseries, text=PrimaryBlue] at (1.98, 2.25) {MVP};
+
+  % Punkt T (portfel optymalny / styczny) (2.828, 3.4)
+  \draw[MutedGray, densely dotted] (2.828, 0) -- (2.828, 3.4) -- (0, 3.4);
+  \fill[AccentBlue] (2.828, 3.4) circle (2.6pt);
+  \node[below, font=\scriptsize] at (2.828, 0) {$\sigma_T$};
+  \node[left, font=\scriptsize] at (0, 3.4) {$\mu_T$};
+  \node[below right, font=\small\bfseries, text=AccentBlue, align=left] at (2.88, 3.35)
+    {Portfel optymalny $T$\\[-2pt]{\scriptsize (maks.\ $S_P$)}};
+
+  % Etykieta granicy efektywnej
+  \node[right, font=\scriptsize, text=PrimaryBlue, align=left] at (3.82, 4.05)
+    {granica efektywna\\Markowitza};
+\end{tikzpicture}
+\caption{Granica efektywna Markowitza na płaszczyźnie $(\sigma_P, \mu_P)$ z zaznaczonym portfelem najmniejszego ryzyka (MVP), aktywem wolnym od ryzyka $r_f$, portfelem optymalnym (stycznym) $T$ oraz linią rynku kapitałowego (CML).}
+\end{figure}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Portfel globalnego minimalnego ryzyka: $\vc{w}_{\text{MVP}} = \frac{\vc{\Sigma}^{-1}\vc{1}}{\vc{1}^T\vc{\Sigma}^{-1}\vc{1}}$, $\sigma_{\text{MVP}}^2 = 1/C$; nie zależy od wektora $\vc{\mu}$.
+  \item Portfel optymalny (styczny) maksymalizuje wskaźnik Sharpe'a $S_P = (\mu_P - r_f)/\sigma_P$ i ma wagi $\vc{w}_T = \frac{\vc{\Sigma}^{-1}(\vc{\mu} - r_f\vc{1})}{\vc{1}^T\vc{\Sigma}^{-1}(\vc{\mu} - r_f\vc{1})}$.
+  \item Linia rynku kapitałowego (CML): $\mu_C = r_f + \frac{\mu_T - r_f}{\sigma_T}\sigma_C$ dominuje całą granicę efektywną samych aktywów ryzykownych.
+  \item Zgodnie z twierdzeniem o separacji Tobina inwestorzy różnią się jedynie alokacją między $r_f$ a portfelem $T$.
+\end{itemize}
+\end{keybox}
+
+% ============================================================================
+
+\topic{Korelacje między notowaniami, zwrotami i taksonomia portfela papierów wartościowych.}
+
+\subsection*{Korelacja notowań a korelacja stóp zwrotu}
+W analizie współzależności między instrumentami finansowymi zasadnicze znaczenie ma wybór zmiennej: badanie korelacji bezpośrednio na szeregach cen (notowań) $S_i(t)$ prowadzi do zjawiska tzw.\ \emph{korelacji pozornej} (ang.\ \emph{spurious correlation}). Wynika to z faktu, że ceny aktywów są szeregami niestacjonarnymi (zbliżonymi do błądzenia losowego z dryfem) i dwa całkowicie niezależne szeregi cen wykazują w skończonym oknie czasowym wysokie wartości współczynnika korelacji próbkowej. Z tego powodu analizę korelacji przeprowadza się na logarytmicznych stopach zwrotu $r_i(t) = \ln[S_i(t)/S_i(t - \Delta t)]$, które są w przybliżeniu stacjonarne.
+
+Dla $N$ aktywów obserwowanych w $T$ chwilach czasu definiuje się symetryczną macierz korelacji Pearsona $\vc{C} = (\rho_{ij})_{N \times N}$:
+\begin{equation*}
+  \rho_{ij} = \frac{\avg{r_i r_j} - \avg{r_i}\avg{r_j}}{\sigma_i \sigma_j} \in [-1, 1],
+  \qquad \rho_{ii} = 1,
+\end{equation*}
+gdzie $\avg{\cdot}$ oznacza średnią czasową po $T$ obserwacjach, a $\sigma_i = \sqrt{\avg{r_i^2} - \avg{r_i}^2}$. W zapisie macierzowym $\vc{C} = \frac{1}{T}\tilde{\vc{R}}\tilde{\vc{R}}^T$, gdzie wiersze macierzy $\tilde{\vc{R}}$ stanowią zestandaryzowane szeregi zwrotów $\tilde{r}_i(t) = (r_i(t) - \avg{r_i})/\sigma_i$. Ponieważ współczynnik Pearsona mierzy wyłącznie zależności liniowe i jest wrażliwy na wartości odstające (grube ogony), analizę uzupełnia się czasem o korelację rangową Spearmana lub nieliniową informację wzajemną.
+
+\subsection*{Odległość ultrametryczna i minimalne drzewo rozpinające (MST)}
+Współczynnik korelacji $\rho_{ij}$ nie jest metryką, ponieważ nie spełnia aksjomatów odległości (w szczególności nierówności trójkąta). Rosario Mantegna (1999) zaproponował transformację korelacji w metrykę euklidesową między zestandaryzowanymi szeregami zwrotów:
+\begin{equation*}
+  d_{ij} = \sqrt{2(1 - \rho_{ij})} = \frac{1}{\sqrt{T}}\norm{\tilde{\vc{r}}_i - \tilde{\vc{r}}_j}_2 \in [0, 2].
+\end{equation*}
+Funkcja $d_{ij}$ spełnia wszystkie trzy aksjomaty metryki: $d_{ij} = 0 \iff \rho_{ij} = 1$, $d_{ij} = d_{ji}$ oraz $d_{ij} \le d_{ik} + d_{kj}$. Walory doskonale dodatnio skorelowane leżą w odległości $0$, nieskorelowane w odległości $\sqrt{2}$, a doskonale ujemnie skorelowane w odległości $2$.
+
+Macierz odległości $(d_{ij})$ odpowiada pełnemu grafowi ważonemu o $N(N-1)/2$ krawędziach, co dla dużych rynków utrudnia interpretację struktury powiązań. Aby wyodrębnić najważniejsze relacje i zbudować \emph{taksonomię portfela}, konstruuje się \emph{minimalne drzewo rozpinające} (MST, ang.\ \emph{Minimum Spanning Tree}) -- spójny, acykliczny podgraf obejmujący wszystkie $N$ wierzchołków za pomocą $N - 1$ krawędzi o minimalnej sumie wag:
+\begin{equation*}
+  L_{\text{MST}} = \min_{\mathcal{T}} \sum_{(i,j) \in \mathcal{T}} d_{ij},
+\end{equation*}
+wyznaczany algorytmem Kruskala lub Prima. Na podstawie MST definiuje się \emph{poddominującą odległość ultrametryczną} $d_{ij}^<$ jako maksymalną wagę krawędzi leżącej na jedynej ścieżce łączącej wierzchołki $i$ oraz $j$ w drzewie:
+\begin{equation*}
+  d_{ij}^< = \max_{(u,v) \in \text{ścieżka}(i,j) \subset \text{MST}} d_{uv}.
+\end{equation*}
+Spełnia ona silniejszą nierówność ultrametryczną $d_{ij}^< \le \max(d_{ik}^<, d_{kj}^<)$, co odpowiada dokładnie hierarchicznej klasteryzacji metodą pojedynczego wiązania (SLCA, ang.\ \emph{Single Linkage Cluster Analysis}). Wynikowy dendrogram oraz topologia MST ujawniają naturalną taksonomię ekonomiczną rynku: spółki grupują się w klastry odpowiadające sektorom gospodarki (np.\ finanse, energetyka, technologie), a najbardziej wpływowe firmy tworzą węzły o wysokim stopniu (centra klastrów).
+
+\subsection*{Teoria macierzy losowych (RMT) i filtrowanie szumu}
+W praktyce liczba obserwacji $T$ jest porównywalna z liczbą aktywów $N$, przez co empiryczna macierz korelacji $\vc{C}$ jest silnie zaszumiona (dla $T < N$ staje się wręcz osobliwa). Aby oddzielić prawdziwą informację ekonomiczną od szumu estymacyjnego, ekonofizyka porównuje widmo wartości własnych $\vc{C}$ z wynikiem teorii macierzy losowych (RMT, ang.\ \emph{Random Matrix Theory}) dla macierzy Wisharta zbudowanej z $N$ niezależnych szeregów gaussowskich. W granicy $N, T \to \infty$ przy ustalonym stosunku $Q = T/N \ge 1$ gęstość wartości własnych opisuje rozkład Marcenki--Pastura:
+\begin{equation*}
+  \rho_{\text{MP}}(\lambda) = \frac{Q}{2\pi}\frac{\sqrt{(\lambda_+ - \lambda)(\lambda - \lambda_-)}}{\lambda}
+  \quad \text{dla } \lambda \in [\lambda_-, \lambda_+],
+  \qquad \lambda_\pm = \left(1 \pm \frac{1}{\sqrt{Q}}\right)^2.
+\end{equation*}
+Badania empiryczne (Laloux, Bouchaud, Potters; Plerou i in.) wykazały, że zdecydowana większość (nawet powyżej $90\%$) wartości własnych empirycznej macierzy $\vc{C}$ mieści się w przedziale szumu $[\lambda_-, \lambda_+]$, natomiast ponad progiem $\lambda_+$ wyłaniają się dwie klasy modów nielosowych:
+\begin{itemize}
+  \item \emph{Mod rynkowy} ($\lambda_{\max} \gg \lambda_+$): największa wartość własna, której wektor własny ma niemal wszystkie składowe tego samego znaku -- opisuje wspólny ruch całego rynku (związany z jednoczynnikowym modelem CAPM).
+  \item \emph{Mody sektorowe} ($\lambda_+ < \lambda_k < \lambda_{\max}$): kilka kolejnych wartości własnych, których wektory własne są zlokalizowane na określonych branżach, co koresponduje z klastrami obserwowanymi w MST.
+\end{itemize}
+Zastąpienie zaszumionych wartości własnych z przedziału $[\lambda_-, \lambda_+]$ ich średnią (tzw.\ filtrowanie RMT) z zachowaniem śladu $\Tr(\vc{C}) = N$ pozwala uzyskać znacznie stabilniejszą estymację macierzy kowariancji $\vc{\Sigma}$ i wyraźnie zmniejsza błąd prognozowanego ryzyka portfeli Markowitza poza próbą.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Korelacje bada się na stacjonarnych zwrotach logarytmicznych $r_i(t)$, a nie na niestacjonarnych cenach $S_i(t)$ (ochrona przed korelacją pozorną).
+  \item Metryka Mantegny $d_{ij} = \sqrt{2(1 - \rho_{ij})}$ pozwala skonstruować MST ($N-1$ krawędzi) i przestrzeń ultrametryczną $d_{ij}^<$, odtwarzającą hierarchiczną taksonomię sektorową portfela.
+  \item Rozkład Marcenki--Pastura wyznacza granice szumu $\lambda_\pm = (1 \pm 1/\sqrt{Q})^2$ ($Q = T/N$): wartości własne $\lambda > \lambda_+$ kodują kolektywny mod rynkowy ($\lambda_{\max}$) oraz korelacje branżowe.
+\end{itemize}
+\end{keybox}
+
+% ============================================================================
+
+\topic{Krachy finansowe jako przejścia fazowe i ich opis ilościowy. Metody przewidywania i badania krachów.}
+
+\subsection*{Krachy finansowe w świetle fizyki zjawisk krytycznych}
+W klasycznej ekonomii krachy giełdowe traktuje się najczęściej jako gwałtowne reakcje rynku na nieoczekiwane, egzogeniczne szoki informacyjne. Podejście ekonofizyczne (D.\ Sornette, A.\ Johansen, O.\ Ledoit i in.) wskazuje jednak, że wielkie załamania rynkowe (m.in.\ lata 1929, 1987, 2000 czy 2008) mają charakter przede wszystkim \emph{endogeniczny}: wynikają ze stopniowego narastania kolektywnej niestabilności spowodowanej dodatnimi sprzężeniami zwrotnymi, efektem stadnym oraz imitacją zachowań inwestorów. Zjawisko to wykazuje głęboką analogię do \emph{przejść fazowych drugiego rodzaju} (zjawisk krytycznych) w fizyce statystycznej, np.\ w ferromagnetycznym modelu Isinga.
+
+W układach fizycznych zbliżających się do punktu krytycznego $t_c$ (lub temperatury krytycznej $T_c$) obserwuje się rozbieżność długości korelacji oraz podatności zgodnie z prawami potęgowymi:
+\begin{equation*}
+  \xi(t) \sim \abs{t_c - t}^{-\nu}, \qquad \chi(t) \sim \abs{t_c - t}^{-\gamma}.
+\end{equation*}
+W układzie finansowym rolę spinów pełnią decyzje inwestorów (kupno/sprzedaż), a wzrost siły naśladownictwa prowadzi do stanu krytycznego, w którym nawet drobne zaburzenie zewnętrzne wyzwala lawinową wyprzedaż (przejście fazowe między fazą wzrostowej bańki a fazą krachu). Co istotne, jeśli sieć oddziaływań między uczestnikami rynku ma strukturę hierarchiczną (dyskretna niezmienniczość skalowa, DSI, ang.\ \emph{Discrete Scale Invariance}), to wykładniki krytyczne przyjmują wartości zespolone $\alpha = m + \ii\omega$, co prowadzi do pojawienia się charakterystycznych oscylacji logarytmiczno-okresowych nakładających się na przyspieszający wzrost potęgowy.
+
+\subsection*{Model Johansena--Ledoit--Sornette'a (JLS) i równanie LPPL}
+Ilościowy opis bańki spekulacyjnej przed krachem dostarcza model racjonalnych oczekiwań Johansena--Ledoit--Sornette'a (JLS). Zakłada się, że przed chwilą krytyczną $t_c$ cena aktywa $p(t)$ rośnie, ale istnieje niezerowe prawdopodobieństwo nagłego krachu o względnej amplitudzie $\kappa \in (0, 1)$, opisywane przez stopę hazardu (intensywność krachu w jednostce czasu) $h(t)$. Warunek braku arbitrażu (martyngałowości procesu cenowego) wymaga, aby oczekiwana stopa wzrostu ceny dokładnie rekompensowała ryzyko załamania:
+\begin{equation*}
+  \dv{\ln p(t)}{t} = \kappa\,h(t).
+\end{equation*}
+W modelu hierarchicznej sieci imitacji z dyskretną niezmienniczością skalową stopa hazardu rozbiega się przy zbliżaniu do punktu krytycznego $t \to t_c^-$ w postaci prawa potęgowego modulowanego oscylacjami logarytmiczno-okresowymi:
+\begin{equation*}
+  h(t) \approx B'(t_c - t)^{m - 1} + C'(t_c - t)^{m - 1}\cos\bigl[\omega \ln(t_c - t) - \phi'\bigr].
+\end{equation*}
+Scałkowanie równania na $\ln p(t)$ daje fundamentalny wzór modelu LPPL (ang.\ \emph{Log-Periodic Power Law}):
+\begin{equation*}
+  \ln p(t) = A + B(t_c - t)^m + C(t_c - t)^m \cos\bigl[\omega \ln(t_c - t) - \phi\bigr], \qquad t < t_c.
+\end{equation*}
+Znaczenie parametrów modelu dla bańki wzrostowej:
+\begin{itemize}
+  \item $t_c$ -- czas krytyczny (najbardziej prawdopodobny moment załamania reżimu wzrostowego),
+  \item $A = \ln p(t_c) > 0$ -- logarytm ceny w punkcie krytycznym,
+  \item $B < 0$ oraz $0 < m < 1$ -- gwarantują szybszy niż wykładniczy (superwykładniczy) wzrost ceny przy zachowaniu skończonej wartości $p(t_c)$ i rozbieżnej pochodnej $\dv{\ln p}{t} \to +\infty$ dla $t \to t_c^-$,
+  \item $C$ i $\phi$ -- amplituda i faza oscylacji log-okresowych (warunek nieujemności stopy hazardu $h(t) \ge 0$ nakłada ograniczenie $|C| \le \frac{m|B|}{\sqrt{m^2 + \omega^2}}$),
+  \item $\omega$ -- częstość kątowa oscylacji w skali logarytmicznej (empirycznie $\omega \approx 6{,}36 \pm 1{,}56$).
+\end{itemize}
+Fizycznym przejawem oscylacji log-okresowych jest geometryczne zagęszczanie się kolejnych lokalnych maksimów i korekt cenowych $t_n$ przed krachem według stałego współczynnika skalowania:
+\begin{equation*}
+  \frac{t_c - t_n}{t_c - t_{n+1}} = \lambda = \exp\!\left(\frac{2\pi}{\omega}\right) \approx 2.
+\end{equation*}
+
+\subsection*{Metody przewidywania, badania krachów i ich ograniczenia}
+Diagnostyka i próby przewidywania baniek spekulacyjnych wykorzystują kilka komplementarnych metod:
+\begin{enumerate}
+  \item \emph{Kalibracja modelu LPPL:} dopasowanie parametrów metodą najmniejszych kwadratów w wielu przesuwanych oknach czasowych (często w parametryzacji Filimonova--Sornette'a, która linearyzuje parametry $A, B, C_1, C_2$ i redukuje problem nieliniowy do trzech parametrów $t_c, m, \omega$). Agregacja wyników prowadzi do wskaźnika ufności bańki (LPPL Confidence Indicator).
+  \item \emph{Dynamika pokrachowa (prawo Omoriego):} po załamaniu zmienność i częstość wtórnych wstrząsów cenowych $n(t)$ wykazują potęgowy zanik analogiczny do sejsmologicznego prawa Omoriego:
+  \begin{equation*}
+    n(t) \sim \frac{1}{(t - t_c + \tau)^p}, \qquad p \approx 1.
+  \end{equation*}
+  \item \emph{Wskaźniki sieciowe, spektralne i krytycznego spowolnienia:} przed krachem obserwuje się gwałtowny wzrost maksymalnej wartości własnej $\lambda_{\max}$ macierzy korelacji (wzrost średniej korelacji spółek), skracanie znormalizowanej długości drzewa MST oraz wzrost wariancji i autokorelacji pierwszego rzędu (tzw.\ krytyczne spowolnienie znane z teorii bifurkacji).
+\end{enumerate}
+Należy podkreślić probabilistyczny charakter predykcji: chwila $t_c$ określa maksimum gęstości prawdopodobieństwa zmiany reżimu, a nie deterministyczną datę krachu -- bańka może zakończyć się także łagodną korektą (tzw.\ ,,miękkim lądowaniem''). Ponadto estymacja parametrów LPPL jest wrażliwa na szum i podatna na przeuczenie, a powszechne stosowanie sygnałów ostrzegawczych może samo w sobie przyspieszyć lub zmodyfikować moment załamania rynku.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Krachy finansowe wykazują analogię do przejść fazowych II rodzaju z dyskretną niezmienniczością skalową (DSI): efekt stadny i dodatnie sprzężenia zwrotne prowadzą do stanu krytycznego.
+  \item Równanie LPPL (model JLS): $\ln p(t) = A + B(t_c - t)^m + C(t_c - t)^m \cos[\omega \ln(t_c - t) - \phi]$ z $B < 0$ i $m \in (0, 1)$ opisuje superwykładniczy wzrost ceny z przyspieszającymi oscylacjami log-okresowymi ($\lambda = \ee^{2\pi/\omega} \approx 2$).
+  \item Po krachu aktywność rynkowa zanika potęgowo zgodnie z prawem Omoriego $n(t) \sim (t - t_c + \tau)^{-p}$; przed krachem rośnie $\lambda_{\max}$ macierzy korelacji i kurczy się długość MST.
+\end{itemize}
+\end{keybox}
+
+% ============================================================================
+
+\topic{Statystyczne własności rozkładów zwrotów na rynkach finansowych.}
+
+\subsection*{Stylizowane fakty empiryczne}
+Rozkład logarytmicznych stóp zwrotu $r_{\Delta t}(t) = \ln[S(t + \Delta t)/S(t)]$ na rynkach akcji, indeksów, walut i surowców wykazuje zaskakująco uniwersalne cechy statystyczne, zwane \emph{stylizowanymi faktami} (ang.\ \emph{stylized facts}). Obserwuje się je niezależnie od epoki, kraju i klasy aktywów, co wskazuje na wspólne mechanizmy kolektywne w dynamice rynków. Najważniejsze z nich to:
+
+\begin{enumerate}
+  \item \emph{Grube ogony i odwrotne prawo sześcienne:} Empiryczny rozkład zwrotów zasadniczo różni się od rozkładu Gaussa -- prawdopodobieństwo zdarzeń ekstremalnych (rzędu $5\sigma$--$10\sigma$) jest o wiele rzędów wielkości większe, niż przewiduje krzywa normalna. Dla dużych wartości bezwzględnych zwrotu dystrybuanta komplementarna (ogon rozkładu) zanika potęgowo zgodnie z prawem Pareto (Gopikrishnan, Plerou, Stanley i in.):
+  \begin{equation*}
+    P\bigl(\abs{r_{\Delta t}} > x\bigr) \sim x^{-\alpha}, \qquad \alpha \approx 3,
+  \end{equation*}
+  co oznacza gęstość prawdopodobieństwa $p(x) \sim x^{-(1+\alpha)} \approx x^{-4}$ (tzw.\ \emph{odwrotne prawo sześcienne}). Wartość $\alpha \approx 3$ jest kluczowa: ponieważ $\alpha > 2$, wariancja zwrotów jest skończona, natomiast momenty rzędu $k \ge \alpha$ (w szczególności czwarty moment) są teoretycznie rozbieżne lub bardzo wolno zbieżne.
+  \item \emph{Leptokurtoza i ujemna skośność:} Rozkład zwrotów ma wyższy i węższy szczyt wokół zera oraz cięższe ogony niż rozkład normalny o tej samej wariancji, co przekłada się na dodatnią nadwyżkę kurtozy $\kappa_{\text{ex}} > 0$:
+  \begin{equation*}
+    \kappa_{\text{ex}} = \frac{E[(r - \mu)^4]}{\sigma^4} - 3 > 0, \qquad
+    \mathcal{S} = \frac{E[(r - \mu)^3]}{\sigma^3}.
+  \end{equation*}
+  Dla indeksów i akcji obserwuje się zazwyczaj asymetrię zysków i strat (ujemną skośność $\mathcal{S} < 0$): gwałtowne spadki występują częściej i mają większą skalę niż równie duże wzrosty.
+  \item \emph{Brak liniowej autokorelacji zwrotów a długa pamięć zmienności:} Funkcja autokorelacji surowych zwrotów
+  \begin{equation*}
+    C_r(\tau) = \frac{\Cov\bigl(r(t), r(t+\tau)\bigr)}{\Var\bigl(r(t)\bigr)}
+  \end{equation*}
+  zanika wykładniczo w czasie rzędu kilku minut (dla zwrotów dziennych jest statystycznie nieodróżnialna od zera), co jest zgodne ze słabą formą hipotezy rynku efektywnego (brak prostych zależności liniowych umożliwiających arbitraż). Przeciwnie, autokorelacja miar zmienności -- takich jak $|r(t)|$ lub $r^2(t)$ -- zanika bardzo wolno, potęgowo:
+  \begin{equation*}
+    C_{|r|}(\tau) = \frac{\Cov\bigl(\abs{r(t)}, \abs{r(t+\tau)}\bigr)}{\Var\bigl(\abs{r(t)}\bigr)} \sim \tau^{-\beta},
+    \qquad \beta \in [0{,}2;\, 0{,}4].
+  \end{equation*}
+  Zjawisko to odzwierciedla \emph{grupowanie zmienności} (okresy wysokiej i niskiej aktywności występują w klastrach) oraz towarzyszący mu \emph{efekt dźwigni} -- ujemną korelację między bieżącymi zwrotami a przyszłą zmiennością ($\Cov(r(t), |r(t+\tau)|^2) < 0$ dla $\tau > 0$).
+  \item \emph{Agregacyjna gaussowskość:} Ponieważ zwrot w horyzoncie $N\Delta t$ jest sumą $r_{N\Delta t} = \sum_{k=1}^N r_{\Delta t}(t_k)$, a wariancja pojedynczych zwrotów jest skończona ($\alpha \approx 3 > 2$), na mocy Centralnego Twierdzenia Granicznego wraz ze wzrostem skali czasowej $\Delta t$ (od minut przez dni do miesięcy) kształt rozkładu stopniowo zbliża się do rozkładu Gaussa. Ze względu na silne korelacje zmienności i grube ogony zbieżność ta jest jednak bardzo powolna.
+\end{enumerate}
+
+\subsection*{Modele rozkładów: procesy $\alpha$-stabilne L\'evy'ego i obcięte}
+Pierwszą systematyczną próbę odejścia od paradygmatu gaussowskiego Bacheliera podjął Beno\^{\i}t Mandelbrot (1963), proponując symetryczne rozkłady $\alpha$-stabilne L\'evy'ego. Są one niezmiennicze ze względu na sumowanie niezależnych zmiennych (uogólnione Centralne Twierdzenie Graniczne) i definiowane przez funkcję charakterystyczną:
+\begin{equation*}
+  \varphi(k) = E\bigl[\ee^{\ii k r}\bigr] = \exp\bigl(-\gamma\abs{k}^{\alpha_L}\bigr),
+  \qquad \alpha_L \in (0, 2], \quad \gamma > 0.
+\end{equation*}
+Przypadek $\alpha_L = 2$ odtwarza rozkład Gaussa, zaś $\alpha_L = 1$ odpowiada rozkładowi Cauchy'ego. Dla $\alpha_L < 2$ ogony gęstości zanikają potęgowo jak $p(x) \sim |x|^{-(1+\alpha_L)}$, co dobrze oddaje centralną część rozkładu zwrotów śróddziennych (z typowym dopasowaniem $\alpha_L \approx 1{,}4$--$1{,}7$), jednak pociąga nieskończoną wariancję ($\alpha_L < 2$). Jest to sprzeczne zarówno z empirycznym odwrotnym prawem sześciennym ($\alpha \approx 3$), jak i z obserwowaną agregacyjną gaussowskością.
+
+Sprzeczność tę rozwiązuje \emph{obcięty rozkład L\'evy'ego} (TLF, ang.\ \emph{Truncated L\'evy Flight}, Mantegna i Stanley, 1994; płynne obcięcie Koponena, 1995), w którym potęgowy ogon jest tłumiony czynnikiem wykładniczym powyżej pewnej skali odcięcia $\ell$:
+\begin{equation*}
+  p_{\text{TLF}}(x) \sim \abs{x}^{-(1+\alpha_L)}\,\exp\!\left(-\frac{\abs{x}}{\ell}\right) \qquad \text{dla dużych } \abs{x}.
+\end{equation*}
+Obcięcie zapewnia skończoność wszystkich momentów: w krótkich skalach czasowych proces zachowuje się jak lot L\'evy'ego z grubymi ogonami, natomiast powyżej charakterystycznej skali czasowej przechodzi powoli w rozkład Gaussa. W ekonofizyce i inżynierii finansowej powszechnie stosuje się także rozkład $t$-Studenta (o $\nu \approx 3$--$5$ stopniach swobody, bezpośrednio reprodukujący $\alpha = \nu$) oraz uogólnione rozkłady $q$-gaussowskie z nieekstensywnej mechaniki statystycznej Tsallisa.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Empiryczne ogony rozkładów zwrotów spełniają odwrotne prawo sześcienne $P(|r| > x) \sim x^{-\alpha}$ z $\alpha \approx 3$ (skończona wariancja, silna leptokurtoza $\kappa_{\text{ex}} > 0$, zwykle ujemna skośność).
+  \item Autokorelacja samych zwrotów $C_r(\tau)$ szybko zanika do zera, natomiast autokorelacja zmienności $C_{|r|}(\tau) \sim \tau^{-\beta}$ ($\beta \approx 0{,}2$--$0{,}4$) wykazuje długą pamięć.
+  \item Rozkłady $\alpha$-stabilne L\'evy'ego ($\varphi(k) = \ee^{-\gamma|k|^{\alpha_L}}$, $\alpha_L < 2$) mają nieskończoną wariancję; w praktyce zastępuje się je obciętym rozkładem L\'evy'ego (TLF) lub rozkładem $t$-Studenta, co godzi grube ogony z agregacyjną gaussowskością.
+\end{itemize}
+\end{keybox}
+
+% ============================================================================
+
+\topic{Modelowanie rozkładów zwrotów: modele AR, MA i ARMA. Związek z rozkładami Gaussa.}
+
+\subsection*{Stacjonarność, biały szum i operator opóźnienia}
+Klasyczna analiza finansowych szeregów czasowych zakłada modelowanie stóp zwrotu jako realizacji dyskretnego procesu stochastycznego $\{X_t\}_{t\in\mathbb{Z}}$. Podstawowym pojęciem jest \emph{słaba (kowariancyjna) stacjonarność}: proces jest słabo stacjonarny, jeśli jego wartość oczekiwana i wariancja są stałe w czasie ($E[X_t] = \mu$, $\Var(X_t) = \sigma_X^2 < \infty$), a funkcja autokowariancji $\gamma(h) = \Cov(X_t, X_{t-h})$ zależy wyłącznie od opóźnienia $h$. Znormalizowaną miarą zależności liniowej jest funkcja autokorelacji (ACF): $\rho(h) = \gamma(h)/\gamma(0)$.
+
+Podstawowym budulcem liniowych modeli szeregów czasowych jest \emph{biały szum} $\{\varepsilon_t\}$ -- proces o zerowej średniej $E[\varepsilon_t] = 0$, stałej wariancji $\Var(\varepsilon_t) = \sigma_\varepsilon^2$ oraz zerowych autokowariancjach $\Cov(\varepsilon_t, \varepsilon_s) = 0$ dla $t \neq s$. W szczególnym przypadku \emph{gaussowskiego białego szumu} $\varepsilon_t \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_\varepsilon^2)$ brak korelacji implikuje statystyczną niezależność. Zwięzły zapis modeli umożliwia operator opóźnienia (przesunięcia wstecz) $L$, działający według reguły $L X_t = X_{t-1}$ oraz $L^k X_t = X_{t-k}$.
+
+\subsection*{Modele AR($p$), MA($q$) oraz ARMA($p,q$)}
+\textbf{Model autoregresyjny AR($p$)} wyraża bieżącą wartość szeregu jako kombinację liniową $p$ jego poprzednich realizacji oraz bieżącej innowacji $\varepsilon_t$:
+\begin{equation*}
+  X_t = c + \sum_{i=1}^p \phi_i X_{t-i} + \varepsilon_t
+  \iff \Phi(L)\,X_t = c + \varepsilon_t,
+\end{equation*}
+gdzie $\Phi(z) = 1 - \phi_1 z - \dots - \phi_p z^p$ jest wielomianem charakterystycznym. Proces AR($p$) ma rozwiązanie stacjonarne (przyczynowe) wtedy i tylko wtedy, gdy wszystkie pierwiastki równania $\Phi(z) = 0$ leżą na zewnątrz okręgu jednostkowego w płaszczyźnie zespolonej ($\abs{z} > 1$). Dla najprostszego procesu AR(1) ($X_t = \phi_1 X_{t-1} + \varepsilon_t$) warunek ten sprowadza się do $\abs{\phi_1} < 1$; wówczas wariancja wynosi $\gamma(0) = \sigma_\varepsilon^2 / (1 - \phi_1^2)$, a funkcja autokorelacji zanika wykładniczo $\rho(h) = \phi_1^{\abs{h}}$. Cechą diagnostyczną modelu AR($p$) jest ostre ucięcie funkcji autokorelacji cząstkowej (PACF) dla opóźnień $h > p$, podczas gdy ACF zanika wykładniczo lub w postaci tłumionych oscylacji. Parametry $\phi_i$ można wyznaczyć z układu równań Yule'a--Walkera.
+
+\textbf{Model średniej ruchomej MA($q$)} przedstawia proces jako liniową kombinację bieżącego i $q$ poprzednich zakłóceń losowych:
+\begin{equation*}
+  X_t = \mu + \varepsilon_t + \sum_{j=1}^q \theta_j \varepsilon_{t-j}
+  = \mu + \Theta(L)\,\varepsilon_t,
+\end{equation*}
+gdzie $\Theta(z) = 1 + \theta_1 z + \dots + \theta_q z^q$. Każdy proces MA($q$) o skończonym rzędzie $q$ jest bezwarunkowo słabo stacjonarny ze średnią $\mu$ i wariancją $\gamma(0) = \sigma_\varepsilon^2(1 + \sum_{j=1}^q \theta_j^2)$. Jego funkcja ACF urywa się dokładnie po opóźnieniu $q$ ($\rho(h) = 0$ dla $\abs{h} > q$), natomiast PACF zanika wykładniczo. Model MA($q$) nazywamy \emph{odwracalnym} (istnieje jednoznaczna reprezentacja AR($\infty$)), jeśli wszystkie pierwiastki $\Theta(z) = 0$ spełniają $\abs{z} > 1$; odwracalność gwarantuje jednoznaczność identyfikacji parametrów z funkcji ACF.
+
+\textbf{Model mieszany ARMA($p,q$)} łączy strukturę autoregresyjną i średniej ruchomej:
+\begin{equation*}
+  X_t = c + \sum_{i=1}^p \phi_i X_{t-i} + \varepsilon_t + \sum_{j=1}^q \theta_j \varepsilon_{t-j}
+  \iff \Phi(L)\,X_t = c + \Theta(L)\,\varepsilon_t,
+\end{equation*}
+przy założeniu, że wielomiany $\Phi(z)$ i $\Theta(z)$ nie mają wspólnych pierwiastków. Proces jest stacjonarny, gdy pierwiastki $\Phi(z) = 0$ leżą poza okręgiem jednostkowym, i odwracalny, gdy pierwiastki $\Theta(z) = 0$ spełniają $\abs{z} > 1$. Zgodnie z \emph{twierdzeniem Wolda o dekompozycji}, każdy czysto niedeterministyczny proces stacjonarny można zapisać w postaci nieskończonej średniej ruchomej MA($\infty$):
+\begin{equation*}
+  X_t = \mu + \Phi(L)^{-1}\Theta(L)\,\varepsilon_t = \mu + \sum_{k=0}^\infty \psi_k \varepsilon_{t-k},
+  \qquad \sum_{k=0}^\infty \psi_k^2 < \infty.
+\end{equation*}
+Zarówno ACF, jak i PACF procesu ARMA($p,q$) zanikają wykładniczo lub oscylacyjnie. W przypadku szeregów niestacjonarnych (np.\ logarytmów cen) stosuje się $d$-krotne różnicowanie $(1 - L)^d X_t$, co prowadzi do modeli ARIMA($p,d,q$).
+
+\subsection*{Związek z rozkładami Gaussa i ograniczenia w ekonofizyce}
+Jeżeli proces innowacji $\{\varepsilon_t\}$ jest gaussowskim białym szumem ($\varepsilon_t \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(0, \sigma_\varepsilon^2)$), to z reprezentacji Wolda wynika, że zmienna $X_t$ jest zbieżną w sensie średniokwadratowym liniową kombinacją niezależnych zmiennych normalnych. Ponieważ rodzina rozkładów normalnych jest domknięta na przekształcenia liniowe, zarówno rozkład brzegowy $X_t$, jak i dowolny skończenie wymiarowy rozkład łączny $(X_{t_1}, \dots, X_{t_k})$ są ściśle gaussowskie:
+\begin{equation*}
+  X_t \sim \mathcal{N}\!\left(\mu,\; \sigma_\varepsilon^2 \sum_{k=0}^\infty \psi_k^2\right),
+  \qquad \Var(X_t \mid \mathcal{F}_{t-1}) = \sigma_\varepsilon^2 = \const.
+\end{equation*}
+Wynika stąd fundamentalne ograniczenie klasycznych modeli ARMA w opisie rynków finansowych. Po pierwsze, dla gaussowskich innowacji nadwyżka kurtozy wynosi dokładnie zero ($\kappa_{\text{ex}} = 0$), więc model nie potrafi odtworzyć grubych ogonów empirycznych rozkładów zwrotów. Po drugie, wariancja warunkowa $\Var(X_t \mid \mathcal{F}_{t-1}) = \sigma_\varepsilon^2$ jest stała (homoskedastyczność), przez co modele ARMA nie opisują grupowania zmienności. Co więcej, ponieważ empiryczna autokorelacja samych zwrotów dziennych jest bliska zeru, dopasowane rzędy $p$ i $q$ dla zwrotów są zazwyczaj bardzo niskie (często $p = q = 0$). Uwzględnienie nieliniowej dynamiki zmienności wymaga przejścia do procesów warunkowo heteroskedastycznych klasy ARCH/GARCH.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Model ARMA($p,q$): $\Phi(L)X_t = c + \Theta(L)\varepsilon_t$; warunek stacjonarności: pierwiastki $\Phi(z) = 0$ poza okręgiem jednostkowym ($\abs{z} > 1$); warunek odwracalności: pierwiastki $\Theta(z) = 0$ spełniają $\abs{z} > 1$.
+  \item Diagnostyka: dla AR($p$) urywa się PACF po $p$, dla MA($q$) urywa się ACF po $q$, dla ARMA($p,q$) obie funkcje zanikają wykładniczo/oscylacyjnie.
+  \item Dla gaussowskiego białego szumu $\varepsilon_t \sim \mathcal{N}(0, \sigma_\varepsilon^2)$ cały proces ARMA jest gaussowski ($\kappa_{\text{ex}} = 0$) i homoskedastyczny ($\Var(X_t \mid \mathcal{F}_{t-1}) = \sigma_\varepsilon^2$), dlatego sam nie odtwarza grubych ogonów ani grupowania zmienności.
+\end{itemize}
+\end{keybox}
+
+% ============================================================================
+
+\topic{Procesy stochastyczne ARCH i GARCH jako modele finansowych szeregów czasowych.}
+
+\subsection*{Heteroskedastyczność warunkowa i struktura procesu}
+Empiryczne finansowe szeregi czasowe cechują się zjawiskiem \emph{grupowania zmienności} (ang.\ \emph{volatility clustering}), ujętym przez Mandelbrota stwierdzeniem, że duże zmiany cen pociągają za sobą duże zmiany (dowolnego znaku), a małe zmiany -- małe zmiany. Oznacza to, że mimo braku liniowej autokorelacji zwrotów, wariancja warunkowa (względem historii rynku $\mathcal{F}_{t-1}$ dostępnej w chwili $t - 1$) zmienia się w czasie -- jest to tzw.\ \emph{warunkowa heteroskedastyczność}.
+
+Aby ją zamodelować, stopę zwrotu rozkłada się na część przewidywalną w średniej $\mu_t = E[r_t \mid \mathcal{F}_{t-1}]$ (np.\ opisaną przez model ARMA) oraz nieprzewidywalną innowację $a_t$:
+\begin{equation*}
+  r_t = \mu_t + a_t, \qquad a_t = \sigma_t z_t,
+\end{equation*}
+gdzie $\{z_t\}$ to ciąg niezależnych zmiennych losowych o jednakowym rozkładzie (i.i.d.) ze średnią $E[z_t] = 0$ i wariancją $\Var(z_t) = 1$ (najczęściej $z_t \sim \mathcal{N}(0, 1)$ lub standaryzowany rozkład $t$-Studenta), natomiast $\sigma_t^2 = \Var(a_t \mid \mathcal{F}_{t-1})$ jest wariancją warunkową zależną wyłącznie od informacji z przeszłości $\mathcal{F}_{t-1}$.
+
+\subsection*{Model ARCH($q$) Engle'a}
+Robert Engle (1982, Nagroda Nobla w 2003 r.) wprowadził model autoregresyjnej warunkowej heteroskedastyczności rzędu $q$ -- ARCH($q$) (ang.\ \emph{AutoRegressive Conditional Heteroskedasticity}), w którym bieżąca wariancja warunkowa jest liniową funkcją $q$ ostatnich kwadratów innowacji:
+\begin{equation*}
+  \sigma_t^2 = \omega + \sum_{i=1}^q \alpha_i a_{t-i}^2,
+  \qquad \omega > 0, \quad \alpha_i \ge 0 \;\; (i = 1, \dots, q).
+\end{equation*}
+Warunki nieujemności parametrów gwarantują $\sigma_t^2 > 0$. Najważniejsze własności statystyczne można prześledzić analitycznie dla modelu ARCH(1) ($\sigma_t^2 = \omega + \alpha_1 a_{t-1}^2$):
+\begin{itemize}
+  \item \emph{Zerowa średnia i brak autokorelacji:} $E[a_t] = E\bigl[\sigma_t E[z_t \mid \mathcal{F}_{t-1}]\bigr] = 0$ oraz $\Cov(a_t, a_{t-h}) = 0$ dla $h > 0$. Proces $\{a_t\}$ jest więc nieskorelowany (zgodny z brakiem autokorelacji zwrotów), lecz nie jest niezależny, ponieważ kwadraty $a_t^2$ są silnie skorelowane.
+  \item \emph{Stacjonarność i wariancja bezwarunkowa:} biorąc wartość oczekiwaną równania na $\sigma_t^2$ i wykorzystując $E[a_t^2] = E[\sigma_t^2] = \sigma^2$, otrzymujemy $\sigma^2 = \omega + \alpha_1 \sigma^2$, skąd przy warunku słabej stacjonarności $\alpha_1 < 1$:
+  \begin{equation*}
+    \sigma^2 = \Var(a_t) = \frac{\omega}{1 - \alpha_1}.
+  \end{equation*}
+  \item \emph{Grube ogony (leptokurtoza):} nawet dla ściśle gaussowskich innowacji $z_t \sim \mathcal{N}(0, 1)$ (gdzie $E[z_t^4] = 3$) rozkład bezwarunkowy $a_t$ ma ciężkie ogony! Istotnie, $E[a_t^4] = 3E[\sigma_t^4] = 3(\omega^2 + 2\omega\alpha_1\sigma^2 + \alpha_1^2 E[a_t^4])$, co przy warunku $3\alpha_1^2 < 1$ daje kurtozę bezwarunkową:
+  \begin{equation*}
+    \kappa = \frac{E[a_t^4]}{\bigl(E[a_t^2]\bigr)^2} = 3\,\frac{1 - \alpha_1^2}{1 - 3\alpha_1^2} > 3.
+  \end{equation*}
+  Dla $\alpha_1 \ge 1/\sqrt{3}$ czwarty moment staje się nieskończony; w ogólności procesy ARCH generują potęgowe ogony typu Pareto (twierdzenie Kestena).
+\end{itemize}
+
+\subsection*{Model GARCH($p,q$) Bollersleva i jego rozszerzenia}
+Empiryczna pamięć zmienności sięga tygodni i miesięcy, dlatego model ARCH($q$) wymagałby dużej liczby parametrów $q$. Tim Bollerslev (1986) uogólnił go do modelu GARCH($p,q$) (ang.\ \emph{Generalized ARCH}), dodając autoregresję samej wariancji warunkowej:
+\begin{equation*}
+  \sigma_t^2 = \omega + \sum_{i=1}^q \alpha_i a_{t-i}^2 + \sum_{j=1}^p \beta_j \sigma_{t-j}^2,
+  \qquad \omega > 0, \quad \alpha_i \ge 0, \quad \beta_j \ge 0.
+\end{equation*}
+Wprowadzając zmienną $\eta_t = a_t^2 - \sigma_t^2$ (będącą nieskorelowanym białym szumem względem $\mathcal{F}_{t-1}$), równanie GARCH($p,q$) można przepisać jako proces ARMA($\max(p,q), p$) dla kwadratów zwrotów $a_t^2$:
+\begin{equation*}
+  a_t^2 = \omega + \sum_{i=1}^{\max(p,q)} (\alpha_i + \beta_i)\,a_{t-i}^2 + \eta_t - \sum_{j=1}^p \beta_j \eta_{t-j}.
+\end{equation*}
+Warunkiem słabej stacjonarności procesu GARCH($p,q$) jest $\sum_{i=1}^q \alpha_i + \sum_{j=1}^p \beta_j < 1$, a jego bezwarunkowa wariancja wynosi:
+\begin{equation*}
+  \sigma^2 = \frac{\omega}{1 - \sum_{i=1}^q \alpha_i - \sum_{j=1}^p \beta_j}.
+\end{equation*}
+W praktyce finansowej standardem jest oszczędny model \textbf{GARCH(1,1)}: $\sigma_t^2 = \omega + \alpha_1 a_{t-1}^2 + \beta_1 \sigma_{t-1}^2$, który jest równoważny nieskończonemu procesowi ARCH($\infty$) o wykładniczo malejących wagach. Dla danych giełdowych typowe oszacowania (wyznaczane metodą największej wiarygodności, MLE/QMLE) dają $\alpha_1 \approx 0{,}05$--$0{,}15$, $\beta_1 \approx 0{,}80$--$0{,}94$ oraz sumę $\alpha_1 + \beta_1 \approx 0{,}95$--$0{,}99$, co oznacza silną persystencję zmienności. Autokorelacja kwadratów zwrotów $a_t^2$ zanika w GARCH(1,1) wykładniczo proporcjonalnie do $(\alpha_1 + \beta_1)^h$.
+
+Standardowy model GARCH zależy wyłącznie od kwadratu $a_{t-1}^2$, nie rozróżniając znaku szoku (nie opisuje efektu dźwigni), oraz generuje wykładniczy (a nie potęgowy) zanik autokorelacji zmienności. Ograniczenia te usuwają rozszerzenia: modele asymetryczne \textbf{EGARCH} (Nelsona, dla $\ln\sigma_t^2$) i \textbf{GJR-GARCH} (z wyrazem indykatorowym zwiększającym wariancję po ujemnych zwrotach $a_{t-1} < 0$), przypadek graniczny \textbf{IGARCH} ($\alpha_1 + \beta_1 = 1$) oraz ułamkowo zintegrowany \textbf{FIGARCH}, odtwarzający długą pamięć potęgową.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Model ARCH($q$): $a_t = \sigma_t z_t$, $\sigma_t^2 = \omega + \sum_{i=1}^q \alpha_i a_{t-i}^2$; dla ARCH(1) wariancja $\sigma^2 = \frac{\omega}{1-\alpha_1}$ ($\alpha_1 < 1$) oraz kurtoza $\kappa = 3\frac{1-\alpha_1^2}{1-3\alpha_1^2} > 3$ ($3\alpha_1^2 < 1$).
+  \item Model GARCH($p,q$): $\sigma_t^2 = \omega + \sum_{i=1}^q \alpha_i a_{t-i}^2 + \sum_{j=1}^p \beta_j \sigma_{t-j}^2$; warunek stacjonarności $\sum \alpha_i + \sum \beta_j < 1$, równoważny procesowi ARMA dla $a_t^2$.
+  \item Procesy ARCH/GARCH odtwarzają jednocześnie brak autokorelacji zwrotów, grupowanie zmienności oraz grube ogony (nawet przy gaussowskim szumie $z_t$); efekt dźwigni modelują EGARCH i GJR-GARCH.
+\end{itemize}
+\end{keybox}
+
+% ============================================================================
+
+\topic{Skalowanie w systemach finansowych: fraktalna i multifraktalna struktura czasowych szeregów finansowych.}
+
+\subsection*{Samopodobieństwo i wykładnik Hursta}
+Obserwacja wykresów cen w różnych horyzontach czasowych (od minut po lata) ujawnia ich statystyczne samopodobieństwo: zmiany cen wyglądają jakościowo podobnie po odpowiednim przeskalowaniu osi czasu i amplitudy. Proces stochastyczny $\{X(t)\}$ (np.\ logarytm ceny $X(t) = \ln S(t)$) nazywamy \emph{statystycznie samopodobnym} (monofraktalnym) o \emph{wykładniku Hursta} $H > 0$, jeżeli dla dowolnego czynnika skali $c > 0$ zachodzi równość rozkładów prawdopodobieństwa:
+\begin{equation*}
+  X(ct) \stackrel{d}{=} c^H X(t).
+\end{equation*}
+Dla przyrostów (logarytmicznych zwrotów w oknie $\Delta t$), $r_{\Delta t}(t) = X(t + \Delta t) - X(t)$, oznacza to jednorodną zależność potęgową wszystkich momentów rzędu $q$:
+\begin{equation*}
+  E\bigl[\abs{r_{\Delta t}}^q\bigr] \sim (\Delta t)^{qH},
+  \qquad \text{w szczególności} \qquad
+  \Var(r_{\Delta t}) \sim (\Delta t)^{2H}.
+\end{equation*}
+W modelu ułamkowego ruchu Browna (fBm, Mandelbrot i Van Ness, 1968) wartość wykładnika $H \in (0, 1)$ jednoznacznie charakteryzuje charakter korelacji czasowych oraz wymiar fraktalny wykresu szeregu $D_f = 2 - H$:
+\begin{itemize}
+  \item $H = 1/2$: klasyczny ruch Browna (dyfuzja normalna $\sigma \sim \sqrt{\Delta t}$, nieskorelowane przyrosty -- zgodność z hipotezą rynku efektywnego),
+  \item $1/2 < H < 1$: szereg \emph{persystentny} (dodatnia długozasięgowa autokorelacja przyrostów, tendencja do podtrzymywania trendu, superdyfuzja),
+  \item $0 < H < 1/2$: szereg \emph{antypersystentny} (ujemna autokorelacja przyrostów, tendencja do powrotu do średniej, subdyfuzja).
+\end{itemize}
+
+\subsection*{Metody badania monofraktalności: R/S i DFA}
+Klasyczną metodą wyznaczania $H$ jest \emph{analiza przeskalowanego rozstępu R/S} (Hurst, Mandelbrot), w której dla podszeregów długości $s$ oblicza się iloraz rozstępu skumulowanych odchyleń od średniej $R(s)$ i odchylenia standardowego $S(s)$, oczekując skalowania $E[R(s)/S(s)] \sim s^H$. Metoda R/S bywa jednak podatna na przekłamania wywołane niestacjonarnymi trendami i krótkozasięgowymi korelacjami.
+
+Znacznie odporniejszą techniką jest \emph{analiza fluktuacji bez trendu} (DFA, ang.\ \emph{Detrended Fluctuation Analysis}, Peng i in., 1994). Dla szeregu zwrotów $\{x_k\}_{k=1}^N$ o średniej $\bar{x}$:
+\begin{enumerate}
+  \item Tworzy się profil (sumę skumulowaną): $Y(i) = \sum_{k=1}^i (x_k - \bar{x})$.
+  \item Dzieli się profil na $N_s = \lfloor N/s \rfloor$ rozłącznych segmentów długości $s$ i w każdym segmencie $\nu$ dopasowuje wielomian trendu $p_\nu^{(m)}(i)$ stopnia $m$ (zazwyczaj $m = 1$ lub $2$).
+  \item Wyznacza się lokalną wariancję rezydualną $F^2(\nu, s) = \frac{1}{s}\sum_{i=1}^s \bigl[Y((\nu - 1)s + i) - p_\nu^{(m)}(i)\bigr]^2$ oraz uśrednioną funkcję fluktuacji:
+  \begin{equation*}
+    F(s) = \left[\frac{1}{N_s}\sum_{\nu=1}^{N_s} F^2(\nu, s)\right]^{1/2} \sim s^H.
+  \end{equation*}
+\end{enumerate}
+
+\subsection*{Struktura multifraktalna, MF-DFA i widmo osobliwości $f(\alpha)$}
+Rzeczywiste finansowe szeregi czasowe są bogatsze niż proste monofraktale: małe fluktuacje w spokojnych okresach i ekstremalne wahania podczas kryzysów skalują się z różnymi wykładnikami lokalnymi. Do opisu tej złożoności służy \emph{multifraktalna analiza fluktuacji bez trendu} (MF-DFA, Kantelhardt i in., 2002), uogólniająca funkcję $F(s)$ na dowolny rząd $q \in \mathbb{R}$:
+\begin{equation*}
+  F_q(s) = \left\{\frac{1}{N_s}\sum_{\nu=1}^{N_s} \bigl[F^2(\nu, s)\bigr]^{q/2}\right\}^{1/q} \sim s^{h(q)},
+\end{equation*}
+przy czym dla $q = 0$ stosuje się granicę logarytmiczną $F_0(s) = \exp\bigl(\frac{1}{2N_s}\sum_{\nu=1}^{N_s} \ln F^2(\nu, s)\bigr)$. Funkcja $h(q)$ nosi nazwę \emph{uogólnionego wykładnika Hursta}. Dla $q > 0$ w sumie dominują segmenty o dużych fluktuacjach, natomiast dla $q < 0$ -- segmenty o fluktuacjach małych. W przypadku szeregu monofraktalnego $h(q) = H = \const$ (nie zależy od $q$), zaś dla multifraktala $h(q)$ jest ściśle malejącą funkcją $q$, przy czym $h(2)$ odpowiada klasycznemu wykładnikowi Hursta z analizy DFA.
+
+Uogólniony wykładnik Hursta wiąże się z wykładnikiem skalowania R\'enyi'ego $\tau(q)$ (znanym z formalizmu funkcji podziału) zależnością:
+\begin{equation*}
+  \tau(q) = q\,h(q) - 1.
+\end{equation*}
+Liniowość $\tau(q)$ oznacza monofraktalność, natomiast zakrzywienie (wklęsłość) $\tau(q)$ jest sygnaturą multifraktalności. Stosując transformatę Legendre'a, przechodzi się do lokalnego wykładnika osobliwości (H\"oldera) $\alpha$ oraz \emph{widma osobliwości} $f(\alpha)$, określającego wymiar fraktalny (Hausdorffa) podzbioru chwil o osobliwości $\alpha$:
+\begin{equation*}
+  \alpha = \dv{\tau}{q} = h(q) + q\,\dv{h}{q},
+  \qquad f(\alpha) = q\alpha - \tau(q) = q\bigl[\alpha - h(q)\bigr] + 1.
+\end{equation*}
+Dla monofraktala widmo $f(\alpha)$ redukuje się do pojedynczego punktu $(\alpha, f) = (H, 1)$, natomiast dla szeregu multifraktalnego ma kształt wklęsłego łuku o maksimum $f(\alpha_0) = 1$. Szerokość widma $\Delta\alpha = \alpha_{\max} - \alpha_{\min}$ stanowi ilościową miarę stopnia multifraktalności (złożoności) rynku.
+
+\subsection*{Źródła multifraktalności na rynkach finansowych}
+W finansowych szeregach czasowych występują dwa główne źródła obserwowanej multifraktalności: (1) szeroki rozkład prawdopodobieństwa o grubych ogonach oraz (2) długozasięgowe nieliniowe korelacje czasowe (grupowanie zmienności o różnych skalach). Aby je rozdzielić, stosuje się analizę szeregów zastępczych (surogatów): losowe przetasowanie (ang.\ \emph{shuffling}) szeregu niszczy korelacje czasowe przy zachowaniu dokładnego rozkładu zwrotów, natomiast randomizacja faz transformaty Fouriera sprowadza rozkład do Gaussa przy zachowaniu korelacji liniowych. Badania empiryczne wskazują, że oba mechanizmy wnoszą istotny wkład w multifraktalność rynków: na dojrzałych giełdach $h(2) \approx 0{,}5$, lecz widmo $f(\alpha)$ pozostaje szerokie ($\Delta\alpha > 0$), a rynki wschodzące i okresy kryzysowe cechują się dodatkowo wyraźnymi odstępstwami $h(2)$ od $0{,}5$ oraz poszerzeniem widma osobliwości.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Samopodobieństwo monofraktalne: $X(ct) \stackrel{d}{=} c^H X(t)$, $\Var(r_{\Delta t}) \sim (\Delta t)^{2H}$; $H = 1/2$ odpowiada brakowi pamięci, $H > 1/2$ persystencji, a $H < 1/2$ antypersystencji ($D_f = 2 - H$).
+  \item Metoda MF-DFA wyznacza uogólniony wykładnik Hursta $h(q)$ z $F_q(s) \sim s^{h(q)}$: dla monofraktala $h(q) = \const$, dla multifraktala $h(q)$ maleje z $q$.
+  \item Związek z widmem osobliwości (transformata Legendre'a): $\tau(q) = qh(q) - 1$, $\alpha = \dv{\tau}{q}$, $f(\alpha) = q\alpha - \tau(q)$; szerokość $\Delta\alpha = \alpha_{\max} - \alpha_{\min}$ mierzy stopień multifraktalności.
+  \item Multifraktalność rynków wynika łącznie z grubych ogonów rozkładu zwrotów oraz długozasięgowych korelacji zmienności (rozdzielanych metodą przetasowania i surogatów fazowych).
+\end{itemize}
+\end{keybox}

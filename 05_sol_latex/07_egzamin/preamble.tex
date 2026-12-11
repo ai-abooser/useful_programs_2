@@ -1,0 +1,150 @@
+% ============================================================================
+% Preambuła projektu LaTeX: Opracowanie pytań na egzamin licencjacki z fizyki
+% Kompatybilna z Overleaf (pdfLaTeX) oraz lokalnym TeX Live / TinyTeX
+% ============================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[polish]{babel}
+\usepackage{microtype}
+
+% Układ strony
+\usepackage[a4paper, top=2.4cm, bottom=2.3cm, left=2.2cm, right=2.2cm, headheight=24pt]{geometry}
+\linespread{1.06}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{0pt}
+
+% Matematyka i symbole fizyczne
+\usepackage{amsmath, amssymb, amsthm, mathtools, bm, esint}
+
+% Tabele, listy, grafika
+\usepackage{booktabs, array, tabularx}
+\usepackage{enumitem}
+\setlist[itemize]{topsep=3pt, itemsep=2pt, parsep=0pt, leftmargin=1.5em}
+\setlist[enumerate]{topsep=3pt, itemsep=2pt, parsep=0pt, leftmargin=1.8em}
+\usepackage{float}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+
+% Kolory (paleta akademicka)
+\usepackage{xcolor}
+\definecolor{PrimaryBlue}{RGB}{22, 58, 102}
+\definecolor{AccentBlue}{RGB}{44, 102, 168}
+\definecolor{SoftBlue}{RGB}{240, 245, 252}
+\definecolor{BorderBlue}{RGB}{180, 202, 228}
+\definecolor{MutedGray}{RGB}{95, 105, 118}
+\definecolor{DarkText}{RGB}{28, 34, 42}
+
+% Ramki i podsumowania
+\usepackage[skins,breakable]{tcolorbox}
+\newtcolorbox{keybox}[1][Najważniejsze wzory i wnioski]{%
+  enhanced,
+  breakable,
+  colback=SoftBlue,
+  colframe=AccentBlue,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt,
+  right=8pt,
+  top=6pt,
+  bottom=6pt,
+  toptitle=3pt,
+  bottomtitle=3pt,
+  before skip=6pt,
+  after skip=6pt
+}
+
+% Rysunki TikZ (z obsługą babel polish)
+\usepackage{tikz}
+\usetikzlibrary{babel, arrows.meta, calc, patterns, decorations.pathmorphing, positioning}
+
+% Zapobieganie sierotom nagłówków
+\usepackage{needspace}
+
+% Nagłówki i stopki
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedGray}\nouppercase{\leftmark}}
+\fancyhead[R]{\small\color{MutedGray}Egzamin licencjacki z fizyki -- UWr}
+\fancyfoot[C]{\small\color{MutedGray}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{BorderBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{MutedGray}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% Formatowanie rozdziałów i zagadnień (sekcji)
+\usepackage{titlesec}
+\titleformat{\chapter}[display]
+  {\normalfont\Large\bfseries\color{PrimaryBlue}}
+  {\MakeUppercase{\chaptertitlename}\ \thechapter}{6pt}
+  {\Huge\bfseries\color{PrimaryBlue}}[\vspace{4pt}{\color{AccentBlue}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+
+% Numeracja zagadnień w każdej części od 1 (zgodnie z listą pytań WFA UWr)
+\renewcommand{\thesection}{\arabic{section}}
+\titleformat{\section}
+  {\needspace{12\baselineskip}\normalfont\large\bfseries\color{PrimaryBlue}}
+  {\colorbox{PrimaryBlue}{\strut\color{white}\;\thesection\;}}{0.6em}{}
+  [\vspace{2pt}{\color{BorderBlue}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries\color{AccentBlue}}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt}{2pt}
+
+% Hiperłącza i zakładki PDF
+\usepackage[
+  colorlinks=true,
+  linkcolor=PrimaryBlue,
+  urlcolor=AccentBlue,
+  citecolor=PrimaryBlue,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  pdftitle={Opracowanie zagadnień na egzamin licencjacki z fizyki},
+  pdfauthor={Opracowanie egzaminacyjne -- Fizyka I stopnia (WFA UWr)}
+]{hyperref}
+% Unikalne kotwice sekcji między rozdziałami
+\renewcommand{\theHsection}{\thechapter.\arabic{section}}
+
+% Głębokość spisu treści (rozdziały + zagadnienia)
+\setcounter{tocdepth}{1}
+
+% ============================================================================
+% Makra matematyczne i fizyczne
+% ============================================================================
+\newcommand{\vc}[1]{\bm{#1}}
+\newcommand{\uv}[1]{\hat{\bm{#1}}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\dv}[2]{\frac{\mathrm{d}#1}{\mathrm{d}#2}}
+\newcommand{\ddv}[2]{\frac{\mathrm{d}^2 #1}{\mathrm{d}#2^2}}
+\newcommand{\pdv}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\ppdv}[2]{\frac{\partial^2 #1}{\partial #2^2}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\avg}[1]{\left\langle #1 \right\rangle}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\braket}[2]{\langle #1 | #2 \rangle}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\grad}{\nabla}
+\renewcommand{\div}{\nabla\cdot}
+\newcommand{\rot}{\nabla\times}
+\newcommand{\lapl}{\nabla^2}
+\newcommand{\const}{\mathrm{const}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\Cov}{\mathrm{Cov}}
+
+% Polecenie rozpoczynające zagadnienie (zabezpiecza układ i ułatwia indeksowanie)
+\newcommand{\topic}[1]{\section{#1}}

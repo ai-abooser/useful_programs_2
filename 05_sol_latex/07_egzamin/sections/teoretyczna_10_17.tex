@@ -1,0 +1,555 @@
+% ============================================================================
+% Fizyka teoretyczna -- zagadnienia 10--17
+% Plik dołączany przez \input{sections/teoretyczna_10_17} w main.tex
+% ============================================================================
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 10
+% ----------------------------------------------------------------------------
+\topic{Płaskie fale elektromagnetyczne jako rozwiązania równań Maxwella w próżni.}
+
+\subsection*{Równania Maxwella w próżni i wyprowadzenie równania falowego}
+W próżni, w nieobecności swobodnych ładunków i prądów ($\rho = 0$, $\vc{j} = \vc{0}$), makroskopowe równania Maxwella w układzie jednostek SI przyjmują postać układu sprzężonych równań różniczkowych cząstkowych pierwszego rzędu dla natężenia pola elektrycznego $\vc{E}(\vc{r},t)$ oraz indukcji pola magnetycznego $\vc{B}(\vc{r},t)$:
+\begin{align}
+  \div\vc{E} &= 0, & \rot\vc{E} &= -\pdv{\vc{B}}{t}, \label{eq:maxw10a} \\
+  \div\vc{B} &= 0, & \rot\vc{B} &= \mu_0\varepsilon_0 \pdv{\vc{E}}{t}, \label{eq:maxw10b}
+\end{align}
+gdzie $\varepsilon_0$ i $\mu_0$ oznaczają odpowiednio przenikalność elektryczną i magnetyczną próżni. Aby rozsprzęglić ten układ, działamy operatorem rotacji na prawo indukcji Faradaya i korzystamy z tożsamości wektorowej $\rot(\rot\vc{A}) = \grad(\div\vc{A}) - \lapl\vc{A}$:
+\begin{equation}
+  \rot(\rot\vc{E}) = \grad(\div\vc{E}) - \lapl\vc{E} = -\pdv{}{t}(\rot\vc{B}) = -\mu_0\varepsilon_0 \ppdv{\vc{E}}{t}.
+\end{equation}
+Uwzględniając bezźródłowość pola w próżni ($\div\vc{E} = 0$) oraz wykonując analogiczny rachunek dla $\rot\vc{B}$ (z wykorzystaniem $\div\vc{B} = 0$), otrzymujemy jednorodne trójwymiarowe równania falowe (równania d'Alemberta):
+\begin{equation}
+  \lapl\vc{E} - \frac{1}{c^2}\ppdv{\vc{E}}{t} = \vc{0}, \qquad \lapl\vc{B} - \frac{1}{c^2}\ppdv{\vc{B}}{t} = \vc{0},
+\end{equation}
+w których prędkość propagacji zaburzenia jest jednoznacznie wyznaczona przez stałe elektromagnetyczne próżni:
+\begin{equation}
+  c = \frac{1}{\sqrt{\mu_0\varepsilon_0}} \approx 2{,}998\times 10^8\,\mathrm{m/s}.
+\end{equation}
+Niezależność wielkości $c$ od ruchu źródła i obserwatora doprowadziła Maxwella do identyfikacji światła jako fali elektromagnetycznej, a później stała się jednym z fundamentów szczególnej teorii względności.
+
+\subsection*{Rozwiązanie w postaci monochromatycznej fali płaskiej i jego własności}
+Szczególnie ważną klasę rozwiązań stanowią monochromatyczne fale płaskie, dla których powierzchniami stałej fazy są płaszczyzny prostopadłe do wektora falowego $\vc{k}$ ($\vc{k}\cdot\vc{r} = \const$). Ze względu na liniowość równań Maxwella wygodnie jest zapisać je w postaci zespolonej, pamiętając, że wielkościami fizycznymi są części rzeczywiste:
+\begin{equation}
+  \vc{E}(\vc{r},t) = \mathrm{Re}\!\left[\vc{E}_0\,\ee^{\ii(\vc{k}\cdot\vc{r} - \omega t)}\right], \qquad
+  \vc{B}(\vc{r},t) = \mathrm{Re}\!\left[\vc{B}_0\,\ee^{\ii(\vc{k}\cdot\vc{r} - \omega t)}\right],
+\end{equation}
+gdzie $\vc{E}_0, \vc{B}_0 \in \mathbb{C}^3$ są stałymi amplitudami zespolonymi, zaś $\omega > 0$ jest częstością kołową. Wstawiając powyższe wyrażenia do równania falowego (operatory $\grad \to \ii\vc{k}$ oraz $\pdv{}{t} \to -\ii\omega$), otrzymujemy związek dyspersyjny fali w próżni:
+\begin{equation}
+  \left(-k^2 + \frac{\omega^2}{c^2}\right)\vc{E}_0 = \vc{0} \implies \omega = c\abs{\vc{k}} = ck.
+\end{equation}
+Liniowa zależność $\omega(k)$ oznacza brak dyspersji w próżni: prędkość fazowa $v_{\text{f}} = \omega/k$ i prędkość grupowa $v_{\text{g}} = \dv{\omega}{k}$ są równe $c$.
+
+Równania falowe stanowią jedynie warunek konieczny; pełne rozwiązanie musi spełniać pierwotne równania Maxwella~\eqref{eq:maxw10a}--\eqref{eq:maxw10b}:
+\begin{enumerate}
+  \item \textbf{Poprzeczność fali:} z $\div\vc{E} = 0$ oraz $\div\vc{B} = 0$ wynika natychmiast
+  \begin{equation}
+    \vc{k}\cdot\vc{E}_0 = 0, \qquad \vc{k}\cdot\vc{B}_0 = 0.
+  \end{equation}
+  Oba wektory pól są w każdej chwili prostopadłe do kierunku rozchodzenia się fali $\uv{k} = \vc{k}/k$.
+  \item \textbf{Wzajemna relacja pól $\vc{E}$ i $\vc{B}$:} podstawienie fali płaskiej do prawa Faradaya daje $\ii\vc{k}\times\vc{E}_0 = \ii\omega\vc{B}_0$, skąd (korzystając z $\omega = ck$):
+  \begin{equation}
+    \vc{B}_0 = \frac{1}{\omega}\,\vc{k}\times\vc{E}_0 = \frac{1}{c}\,\uv{k}\times\vc{E}_0.
+  \end{equation}
+  Równanie Amp\`ere'a--Maxwella daje równoważny związek $\vc{E}_0 = -c\,\uv{k}\times\vc{B}_0$. Wynika stąd, że trójka wektorów $(\vc{E}, \vc{B}, \vc{k})$ tworzy prawoskrętny układ wzajemnie ortogonalny, w próżni pola $\vc{E}$ i $\vc{B}$ drgają w tej samej fazie, a stosunek ich wartości wynosi $\abs{\vc{E}}/\abs{\vc{B}} = c$.
+  \item \textbf{Polaryzacja:} ponieważ $\vc{E}_0 \perp \vc{k}$, fala płaska ma dwa niezależne stopnie swobody (dwie składowe zespolone w płaszczyźnie poprzecznej). Różnica faz między nimi determinuje stan polaryzacji (liniową, kołową lub eliptyczną). Dowolne pole promieniowania swobodnego można przedstawić jako superpozycję (całkę Fouriera) fal płaskich.
+\end{enumerate}
+
+\subsection*{Energia, pęd i wektor Poyntinga}
+Fala elektromagnetyczna transportuje energię i pęd. Gęstość energii pola wynosi
+\begin{equation}
+  u = \frac{1}{2}\left(\varepsilon_0 E^2 + \frac{1}{\mu_0}B^2\right) = \varepsilon_0 E^2,
+\end{equation}
+gdyż z relacji $B = E/c$ oraz $c^2 = (\mu_0\varepsilon_0)^{-1}$ wynika równy podział energii między pole elektryczne i magnetyczne ($u_E = u_B$). Gęstość strumienia energii opisuje wektor Poyntinga:
+\begin{equation}
+  \vc{S} = \frac{1}{\mu_0}\vc{E}\times\vc{B} = \frac{1}{\mu_0 c}E^2\uv{k} = c u\,\uv{k}.
+\end{equation}
+Dla fali liniowo spolaryzowanej o rzeczywistej amplitudzie $E_0$ uśrednione po okresie natężenie (irradiancja) wynosi $I = \abs{\avg{\vc{S}}} = \frac{1}{2}\varepsilon_0 c E_0^2 = \frac{E_0^2}{2Z_0}$, gdzie $Z_0 = \sqrt{\mu_0/\varepsilon_0} \approx 377\,\Omega$ to impedancja falowa próżni. Fala przenosi również gęstość pędu $\vc{g} = \vc{S}/c^2$, wywierając na powierzchnię absorbującą ciśnienie promieniowania $p_{\text{rad}} = I/c$ (a przy całkowitym odbiciu $2I/c$).
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Równanie falowe w próżni: $\lapl\vc{E} - c^{-2}\ppdv{\vc{E}}{t} = \vc{0}$ (analogicznie dla $\vc{B}$), z prędkością $c = (\mu_0\varepsilon_0)^{-1/2}$.
+  \item Związek dyspersyjny: $\omega = c k$ (brak dyspersji w próżni, $v_{\text{f}} = v_{\text{g}} = c$).
+  \item Geometria fali płaskiej: $\vc{k}\cdot\vc{E}_0 = \vc{k}\cdot\vc{B}_0 = 0$ oraz $\vc{B}_0 = \frac{1}{c}\uv{k}\times\vc{E}_0$ (fala poprzeczna, prawoskrętna trójka $(\vc{E},\vc{B},\vc{k})$, zgodna faza, $E/B = c$).
+  \item Transport energii: $u = \varepsilon_0 E^2$, wektor Poyntinga $\vc{S} = \frac{1}{\mu_0}\vc{E}\times\vc{B} = cu\,\uv{k}$, natężenie $I = \frac{1}{2}\varepsilon_0 c E_0^2$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 11
+% ----------------------------------------------------------------------------
+\topic{Przykłady eksperymentów, które prowadziły do powstania teorii kwantowej; porównanie uzyskanych w nich wyników z zachowaniami wynikającymi z fizyki ,,klasycznej''.}
+
+\subsection*{Kryzys fizyki klasycznej na przełomie XIX i XX wieku}
+Pod koniec XIX wieku wydawało się, że mechanika Newtona, elektrodynamika Maxwella oraz klasyczna termodynamika i mechanika statystyczna tworzą kompletny opis przyrody. Jednak coraz dokładniejsze eksperymenty dotyczące oddziaływania promieniowania z materią oraz budowy atomów ujawniły fundamentalne rozbieżności z przewidywaniami fizyki klasycznej. Ich wyjaśnienie wymagało wprowadzenia idei dyskretnych porcji energii (kwantów), dualizmu korpuskularno-falowego oraz probabilistycznego opisu mikroświata.
+
+\subsection*{Najważniejsze doświadczenia przełomowe}
+\begin{enumerate}
+  \item \textbf{Promieniowanie ciała doskonale czarnego (M.~Planck, 1900).}
+  Według klasycznej elektrodynamiki i zasady ekwipartycji energii każdemu modowi pola elektromagnetycznego we wnęce w temperaturze $T$ przypada średnia energia $\avg{E} = k_B T$. Prowadzi to do prawa Rayleigha--Jeansa na spektralną gęstość energii:
+  \begin{equation}
+    \rho_{\text{kl}}(\nu, T) = \frac{8\pi\nu^2}{c^3}k_B T,
+  \end{equation}
+  które dla dużych częstości rośnie nieograniczenie, dając nieskończoną całkowitą gęstość energii (tzw. ,,katastrofa ultrafioletowa''). Pomiary wykazały natomiast maksimum (prawo przesunięć Wiena) i wykładniczy zanik dla $\nu\to\infty$. Planck usunął tę sprzeczność, postulując, że wymiana energii między materią a polem o częstości $\nu$ zachodzi w dyskretnych porcjach $E_n = n h\nu$ ($n = 0,1,2,\dots$), co dało zgodny z doświadczeniem rozkład:
+  \begin{equation}
+    \rho(\nu, T) = \frac{8\pi h\nu^3}{c^3}\frac{1}{\ee^{h\nu/(k_B T)} - 1}.
+  \end{equation}
+
+  \item \textbf{Zjawisko fotoelektryczne zewnętrzne (H.~Hertz, Ph.~Lenard; A.~Einstein, 1905).}
+  Klasyczny falowy obraz światła przewidywał, że energia kinetyczna wybijanych z metalu elektronów powinna rosnąć wraz z natężeniem wiązki $I$, emisja powinna zachodzić dla dowolnej częstości $\nu$, a przy słabym oświetleniu powinno wystąpić mierzalne opóźnienie czasowe potrzebne na zakumulowanie energii. Doświadczenie pokazało coś przeciwnego: istnieje progowa częstość $\nu_0 = W/h$ (poniżej której fotoemisja nie zachodzi bez względu na $I$), brak jest opóźnienia czasowego, a maksymalna energia kinetyczna fotoelektronów zależy liniowo od częstości, niezależnie od natężenia:
+  \begin{equation}
+    E_{\text{k,max}} = h\nu - W,
+  \end{equation}
+  gdzie $W$ to praca wyjścia. Einstein wyjaśnił to korpuskularną strukturą samego promieniowania: elektron absorbuje pojedynczy kwant światła (foton) o energii $E = h\nu$.
+
+  \item \textbf{Rozpraszanie Comptona (A.~H.~Compton, 1923).}
+  Klasyczne rozpraszanie fali elektromagnetycznej na swobodnym elektronie (rozpraszanie Thomsona) wymusza drgania elektronu z częstością fali padającej, więc fala rozproszona powinna mieć tę samą długość $\lambda' = \lambda$. W eksperymencie z promieniowaniem rentgenowskim na tarczy grafitowej zaobserwowano jednak wydłużenie fali zależne wyłącznie od kąta rozproszenia $\theta$:
+  \begin{equation}
+    \Delta\lambda = \lambda' - \lambda = \frac{h}{m_e c}(1 - \cos\theta).
+  \end{equation}
+  Wzór ten wynika bezpośrednio z relatywistycznego zachowania energii i pędu w zderzeniu sprężystym elektronu z fotonem o pędzie $p = h/\lambda$, potwierdzając korpuskularną naturę promieniowania.
+
+  \item \textbf{Widma liniowe atomów i doświadczenie Francka--Hertza (1914).}
+  Według elektrodynamiki klasycznej elektron krążący po orbicie w modelu Rutherforda doznaje przyspieszenia dośrodkowego, więc powinien nieustannie wypromieniowywać widmo ciągłe i spaść na jądro w czasie rzędu $10^{-11}\,\mathrm{s}$. W rzeczywistości atomy są stabilne i emitują dyskretne widma liniowe (np. serie widmowe wodoru). W doświadczeniu Francka--Hertza elektrony przyspieszane w parach rtęci traciły energię wyłącznie w dyskretnych porcjach $\Delta E \approx 4{,}9\,\mathrm{eV}$, powodując periodyczne spadki prądu anodowego i emisję linii spektralnej $\lambda \approx 254\,\mathrm{nm}$ -- był to bezpośredni dowód dyskretnych poziomów energetycznych atomów (zgodnie z postulatami Bohra).
+
+  \item \textbf{Dyfrakcja elektronów (C.~Davisson, L.~Germer oraz G.~P.~Thomson, 1927).}
+  Klasyczne elektrony jako zlokalizowane cząstki nie powinny ulegać interferencji. Rozpraszanie wiązki elektronów na monokrysztale niklu (oraz cienkich foliach metalicznych) ujawniło jednak wyraźne maksima dyfrakcyjne odpowiadające długości fali de Broglie'a $\lambda = h/p$. Potwierdziło to uniwersalny dualizm korpuskularno-falowy materii.
+
+  \item \textbf{Doświadczenie Sterna--Gerlacha (1922).}
+  Przepuszczenie wiązki neutralnych atomów srebra przez silnie niejednorodne pole magnetyczne powinno według fizyki klasycznej utworzyć ciągłe pasmo na ekranie (wszystkie orientacje wektora momentu magnetycznego są równoprawne). Zaobserwowano jednak dokładnie dwa rozdzielone ślady, co dowiodło kwantyzacji przestrzennej momentu pędu i istnienia wewnętrznego spinu elektronu ($s = 1/2$).
+\end{enumerate}
+
+\subsection*{Zestawienie porównawcze}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}l X X}
+\toprule
+Eksperyment & Przewidywanie klasyczne & Wynik doświadczalny i wyjaśnienie kwantowe \\
+\midrule
+Ciało doskonale czarne & Rozbieżność $\rho \propto \nu^2 T$ (katastrofa UV) & Maksimum i zanik wykładniczy; kwantyzacja $E_n = nh\nu$ \\
+Efekt fotoelektryczny & $E_{\text{k,max}}$ rośnie z $I$, brak progu $\nu_0$ & Próg $\nu_0 = W/h$, $E_{\text{k,max}} = h\nu - W$ (fotony) \\
+Efekt Comptona & Brak zmiany długości fali ($\lambda' = \lambda$) & $\Delta\lambda = \frac{h}{m_e c}(1-\cos\theta)$; pęd fotonu $p=h/\lambda$ \\
+Franck--Hertz / widma & Ciągłe straty energii, niestabilność atomu & Okresowe spadki prądu, dyskretne poziomy energii \\
+Davisson--Germer & Brak interferencji cząstek punktowych & Prążki dyfrakcyjne elektronów; fale materii $\lambda = h/p$ \\
+Stern--Gerlach & Ciągły rozkład odchyleń w polu $\vc{B}$ & Dwa dyskretne pasma; kwantyzacja spinu $s = 1/2$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Klasyczna fizyka załamała się w opisie procesów w skali atomowej i wysokich częstości, gdzie istotna staje się stała Plancka $h \approx 6{,}626\times 10^{-34}\,\mathrm{J\cdot s}$.
+  \item Zjawiska promieniowania termicznego, fotoelektryczne i Comptona wykazały kwantowy (korpuskularny) charakter światła ($E = h\nu$, $p = h/\lambda$).
+  \item Doświadczenia Francka--Hertza, Sterna--Gerlacha oraz dyfrakcji elektronów potwierdziły dyskretność widm energii i momentu pędu (spinu) oraz falowy charakter cząstek materii ($\lambda = h/p$).
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 12
+% ----------------------------------------------------------------------------
+\topic{Zasada nieoznaczoności w fizyce kwantowej: pęd--położenie, kąt--moment pędu, energia--czas; kiedy należy oczekiwać, że wystąpi zasada nieoznaczoności dla danej pary wielkości fizycznych mierzonych w eksperymencie.}
+
+\subsection*{Ogólna postać: nierówność Robertsona--Schr\"odingera i kryterium niekomutatywności}
+W mechanice kwantowej mierzalnym wielkościom fizycznym (obserwablom) odpowiadają operatory hermitowskie $\hat{A}, \hat{B}$ działające w przestrzeni Hilberta stanów. Dla układu w unormowanym stanie $\ket{\psi}$ niepewność (rozrzut statystyczny) pomiaru obserwabli $\hat{A}$ definiujemy jako jej odchylenie standardowe:
+\begin{equation}
+  \Delta_\psi A = \sqrt{\avg{(\hat{A} - \avg{\hat{A}})^2}_\psi} = \sqrt{\avg{\hat{A}^2}_\psi - \avg{\hat{A}}_\psi^2}.
+\end{equation}
+Wprowadzając wektory $\ket{f} = (\hat{A} - \avg{\hat{A}})\ket{\psi}$ oraz $\ket{g} = (\hat{B} - \avg{\hat{B}})\ket{\psi}$, z nierówności Cauchy'ego--Schwarza otrzymujemy $\braket{f}{f}\braket{g}{g} \ge \abs{\braket{f}{g}}^2$. Ponieważ $\braket{f}{f} = (\Delta A)^2$, $\braket{g}{g} = (\Delta B)^2$, a iloczyn $\braket{f}{g}$ można rozłożyć na część rzeczywistą (z antykomutatora $\{\hat{A},\hat{B}\} = \hat{A}\hat{B} + \hat{B}\hat{A}$) i urojoną (z komutatora $[\hat{A},\hat{B}] = \hat{A}\hat{B} - \hat{B}\hat{A}$), otrzymujemy \textbf{nierówność Robertsona--Schr\"odingera}:
+\begin{equation}
+  (\Delta A)^2(\Delta B)^2 \ge \left(\frac{1}{2\ii}\avg{[\hat{A},\hat{B}]}\right)^2 + \left(\frac{1}{2}\avg{\{\hat{A},\hat{B}\}} - \avg{\hat{A}}\avg{\hat{B}}\right)^2.
+\end{equation}
+Pomijając nieujemny człon kowariancji, uzyskujemy słynną \textbf{nierówność Robertsona}:
+\begin{equation}
+  \Delta A \cdot \Delta B \ge \frac{1}{2}\abs{\avg{[\hat{A},\hat{B}]}_\psi}. \label{eq:robertson}
+\end{equation}
+
+\textbf{Kiedy należy oczekiwać zasady nieoznaczoności?} Z nierówności~\eqref{eq:robertson} wynika kluczowe kryterium: zasada nieoznaczoności występuje dla pary wielkości fizycznych reprezentowanych przez \textbf{niekomutujące operatory} ($[\hat{A},\hat{B}] \neq 0$, tzw. obserwable niekompatybilne). Takie operatory nie posiadają wspólnej pełnej bazy stanów własnych, więc nie istnieje stan kwantowy, w którym obie wielkości miałyby jednocześnie ściśle określone wartości (poza szczególnymi podprzestrzeniami, w których $\avg{[\hat{A},\hat{B}]}_\psi = 0$, np. dla $\hat{L}_x, \hat{L}_y$ w stanie $l=0$). Jeżeli natomiast $[\hat{A},\hat{B}] = 0$, obserwable są kompatybilne i można je mierzyć jednocześnie z dowolną dokładnością. Podkreślić należy, że zasada nieoznaczoności jest fundamentalną cechą samych stanów kwantowych (rozrzutu wyników w jednakowo przygotowanym zespole układów), a nie jedynie skutkiem niedoskonałości przyrządów pomiarowych.
+
+\subsection*{Relacja położenie--pęd}
+Dla kanonicznie sprzężonych składowych położenia i pędu zachodzi relacja komutacji $[\hat{x}_j, \hat{p}_k] = \ii\hbar\delta_{jk}$. Podstawienie jej do~\eqref{eq:robertson} daje zasadę nieoznaczoności Heisenberga--Kennarda:
+\begin{equation}
+  \Delta x \cdot \Delta p_x \ge \frac{\hbar}{2}, \qquad \Delta y \cdot \Delta p_y \ge \frac{\hbar}{2}, \qquad \Delta z \cdot \Delta p_z \ge \frac{\hbar}{2}.
+\end{equation}
+Składowe wzdłuż różnych osi komutują ($[\hat{x}, \hat{p}_y] = 0$), dlatego np. położenie $x$ i pęd $p_y$ mogą być określone jednocześnie. Ponieważ funkcja falowa w reprezentacji pędowej jest transformatą Fouriera funkcji $\psi(x)$, silna lokalizacja przestrzenna (małe $\Delta x$) nieuchronnie wymaga szerokiego widma pędów (dużego $\Delta p_x$). Równość $\Delta x\,\Delta p_x = \hbar/2$ osiągana jest wyłącznie dla paczek falowych o obwiedni gaussowskiej.
+
+\subsection*{Relacja kąt--moment pędu}
+W przypadku zmiennej kątowej (np. kąta azymutalnego $\varphi \in [0, 2\pi)$) oraz składowej momentu pędu $\hat{L}_z = -\ii\hbar\pdv{}{\varphi}$ pojawia się istotna subtelność matematyczna: $\varphi$ jest współrzędną okresową, dlatego naiwny operator mnożenia przez $\varphi$ wyprowadza funkcje poza dziedzinę okresowych funkcji falowych, a naiwny zapis $\Delta\varphi\,\Delta L_z \ge \hbar/2$ prowadziłby do paradoksu dla stanów własnych $\hat{L}_z$ (gdzie $\Delta L_z = 0$, a przecież $\Delta\varphi \le 2\pi$). Ścisłe sformułowanie wykorzystuje okresowe obserwable $\sin\hat{\varphi}$ i $\cos\hat{\varphi}$; z komutatora $[\hat{L}_z, \sin\hat{\varphi}] = -\ii\hbar\cos\hat{\varphi}$ wynika:
+\begin{equation}
+  \Delta L_z \cdot \Delta(\sin\varphi) \ge \frac{\hbar}{2}\abs{\avg{\cos\varphi}}.
+\end{equation}
+Alternatywnie, uwzględniając wyraz brzegowy przy całkowaniu przez części na przedziale $[0,2\pi]$, otrzymuje się $\Delta\varphi\,\Delta L_z \ge \frac{\hbar}{2}\abs{1 - 2\pi\abs{\psi(2\pi)}^2}$. Dla stanów dobrze zlokalizowanych kątowo ($\Delta\varphi \ll 2\pi$, $\psi(2\pi)\approx 0$) odtwarza się przybliżona postać $\Delta\varphi\,\Delta L_z \gtrsim \hbar/2$. Ponadto różne składowe samego wektora momentu pędu nie komutują ($[\hat{L}_x, \hat{L}_y] = \ii\hbar\hat{L}_z$), co daje zależną od stanu relację $\Delta L_x\,\Delta L_y \ge \frac{\hbar}{2}\abs{\avg{\hat{L}_z}}$.
+
+\subsection*{Relacja energia--czas (Mandelstama--Tamma)}
+W nierelatywistycznej mechanice kwantowej czas $t$ jest \textbf{parametrem}, a nie operatorem hermitowskim (twierdzenie Pauliego pokazuje, że istnienie samosprzężonego operatora czasu spełniającego $[\hat{T},\hat{H}] = -\ii\hbar$ wymuszałoby nieograniczone od dołu widmo energii). Dlatego relacja energia--czas ma inną interpretację niż $\Delta x\,\Delta p_x \ge \hbar/2$. Jej ścisłą postać wyprowadza się z równania Ehrenfesta dla dowolnej obserwabli $\hat{A}$ niezależnej jawnie od czasu:
+\begin{equation}
+  \dv{\avg{\hat{A}}}{t} = \frac{1}{\ii\hbar}\avg{[\hat{A}, \hat{H}]}.
+\end{equation}
+Łącząc to równanie z nierównością Robertsona~\eqref{eq:robertson} dla pary $(\hat{A}, \hat{H})$, otrzymujemy $\Delta E \cdot \Delta A \ge \frac{\hbar}{2}\abs{\dv{\avg{\hat{A}}}{t}}$, gdzie $\Delta E = \Delta H$. Definiując charakterystyczny czas ewolucji obserwabli $\tau_A = \Delta A \big/ \abs{\dv{\avg{\hat{A}}}{t}}$ (czas, po którym wartość oczekiwana $\avg{\hat{A}}$ zmienia się o jedno odchylenie standardowe), dostajemy \textbf{nierówność Mandelstama--Tamma}:
+\begin{equation}
+  \Delta E \cdot \tau_A \ge \frac{\hbar}{2} \qquad (\text{skrótowo: }\Delta E\,\Delta t \ge \tfrac{\hbar}{2}).
+\end{equation}
+Oznacza to, że układ o ostro określonej energii (stan stacjonarny, $\Delta E = 0$) nie ulega żadnej mierzalnej ewolucji w czasie ($\tau_A \to \infty$), zaś stany nietrwałe (np. wzbudzone poziomy atomowe lub rezonanse cząstek) o średnim czasie życia $\tau$ muszą charakteryzować się niezerową szerokością energetyczną $\Gamma \approx \hbar/\tau$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Ogólna nierówność Robertsona: $\Delta A\,\Delta B \ge \frac{1}{2}\abs{\avg{[\hat{A},\hat{B}]}}$. Zasada nieoznaczoności zachodzi dla obserwabli niekomutujących ($[\hat{A},\hat{B}] \neq 0$).
+  \item Położenie--pęd: $\Delta x_j\,\Delta p_k \ge \frac{\hbar}{2}\delta_{jk}$ (minimalizowana przez paczkę gaussowską).
+  \item Kąt--moment pędu: ściśle $\Delta L_z\,\Delta(\sin\varphi) \ge \frac{\hbar}{2}\abs{\avg{\cos\varphi}}$ (dla małych $\Delta\varphi$: $\Delta\varphi\,\Delta L_z \gtrsim \frac{\hbar}{2}$) oraz $\Delta L_x\,\Delta L_y \ge \frac{\hbar}{2}\abs{\avg{\hat{L}_z}}$.
+  \item Energia--czas (Mandelstam--Tamm): czas jest parametrem, a $\Delta E\,\tau_A \ge \frac{\hbar}{2}$, gdzie $\tau_A = \Delta A / \abs{\dv{\avg{\hat{A}}}{t}}$ to czas istotnej zmiany układu (dla stanów nietrwałych $\Gamma \sim \hbar/\tau$).
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 13
+% ----------------------------------------------------------------------------
+\topic{Efekt tunelowy: wyznaczanie stacjonarnego rozwiązania równania Schr\"odingera odpowiadającego ruchowi cząstki w obecności prostokątnej bariery potencjału, której energia kinetyczna jest mniejsza od potencjału bariery; przykład zjawiska fizycznego, które można wyjaśnić efektem tunelowym.}
+
+\subsection*{Sformułowanie problemu i rozwiązania w trzech obszarach}
+Rozważmy jednowymiarowy ruch cząstki kwantowej o masie $m$ i energii całkowitej $E$ padającej z lewej strony na prostokątną barierę potencjału o wysokości $V_0 > 0$ i szerokości $a > 0$:
+\begin{equation}
+  V(x) = \begin{cases}
+    0, & x < 0 \quad (\text{obszar I}), \\
+    V_0, & 0 \le x \le a \quad (\text{obszar II}), \\
+    0, & x > a \quad (\text{obszar III}).
+  \end{cases}
+\end{equation}
+Interesuje nas przypadek $0 < E < V_0$, w którym poza barierą energia kinetyczna cząstki $E_{\text{k}} = E$ jest mniejsza od wysokości bariery $V_0$. W mechanice klasycznej obszar II jest całkowicie wzbroniony ($E - V_0 < 0$) i cząstka ulegałaby stuprocentowemu odbiciu ($T_{\text{kl}} = 0$).
+
+W mechanice kwantowej układ opisuje stacjonarne równanie Schr\"odingera:
+\begin{equation}
+  -\frac{\hbar^2}{2m}\ddv{\psi(x)}{x} + V(x)\psi(x) = E\psi(x).
+\end{equation}
+Wprowadzamy dwie dodatnie stałe rzeczywiste o wymiarze odwrotności długości:
+\begin{equation}
+  k = \frac{\sqrt{2mE}}{\hbar}, \qquad \kappa = \frac{\sqrt{2m(V_0 - E)}}{\hbar}.
+\end{equation}
+W obszarach I i III równanie ma postać $\psi'' + k^2\psi = 0$, natomiast w obszarze klasycznie wzbronionym II ma postać $\psi'' - \kappa^2\psi = 0$. Uwzględniając warunek brzegowy, że dla $x > a$ obecna jest wyłącznie fala przechodząca (brak źródła cząstek w $+\infty$), rozwiązania ogólne przyjmują postać:
+\begin{align}
+  \psi_{\text{I}}(x) &= A\,\ee^{\ii k x} + B\,\ee^{-\ii k x}, & (x < 0), \\
+  \psi_{\text{II}}(x) &= C\,\ee^{\kappa x} + D\,\ee^{-\kappa x}, & (0 \le x \le a), \\
+  \psi_{\text{III}}(x) &= F\,\ee^{\ii k x}, & (x > a),
+\end{align}
+gdzie $A, B, F$ to amplitudy fal odpowiednio padającej, odbitej i przechodzącej. Wewnątrz bariery funkcja falowa nie oscyluje, lecz zmienia się monotonicznie w sposób wykładniczy (tzw. fala zanikająca).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95, >=Stealth]
+  % Obszar bariery
+  \fill[SoftBlue] (3.0,0) rectangle (5.5,2.9);
+  \draw[AccentBlue, thick] (0,0) -- (3.0,0) -- (3.0,2.9) -- (5.5,2.9) -- (5.5,0) -- (8.8,0);
+  % Osie
+  \draw[->, DarkText] (-0.2,0) -- (9.1,0) node[right] {$x$};
+  \draw[->, DarkText] (3.0,-0.2) -- (3.0,3.5) node[above] {$V(x)$};
+  % Poziom energii E
+  \draw[dashed, MutedGray, thick] (0.1,1.65) -- (8.6,1.65);
+  \node[left, DarkText] at (0.1,1.65) {$E$};
+  \node[above left, PrimaryBlue] at (3.0,2.9) {$V_0$};
+  % Podpisy x=0 i x=a oraz obszarów
+  \node[below] at (3.0,0) {$0$};
+  \node[below] at (5.5,0) {$a$};
+  \node[MutedGray, font=\small\bfseries] at (1.5,3.2) {Obszar I};
+  \node[MutedGray, font=\small\bfseries] at (4.25,3.2) {Obszar II};
+  \node[MutedGray, font=\small\bfseries] at (7.1,3.2) {Obszar III};
+  % Funkcja falowa (ciągła C^1 w x=3 i x=5.5)
+  \draw[PrimaryBlue, very thick, domain=0.2:3.0, samples=120]
+    plot (\x, {1.65 + 0.727*cos(deg(4.5*(\x-3.0) + 0.137))});
+  \draw[PrimaryBlue, very thick, domain=3.0:5.5, samples=60]
+    plot (\x, {1.65 + 0.72*exp(-0.62*(\x-3.0))});
+  \draw[PrimaryBlue, very thick, domain=5.5:8.6, samples=120]
+    plot (\x, {1.65 + 0.154*cos(deg(4.5*(\x-5.5) + 0.137))});
+  % Adnotacje
+  \node[PrimaryBlue, font=\small] at (1.5,0.55) {$\mathrm{Re}\,\psi_{\text{I}}(x)$};
+  \node[PrimaryBlue, font=\small] at (4.25,1.15) {$\psi_{\text{II}}(x)$};
+  \node[PrimaryBlue, font=\small] at (7.2,1.15) {$\mathrm{Re}\,\psi_{\text{III}}(x)$};
+\end{tikzpicture}
+\caption{Schemat tunelowania cząstki o energii $E < V_0$ przez prostokątną barierę potencjału szerokości $a$.}
+\end{figure}
+
+\subsection*{Warunki zszycia i współczynnik transmisji}
+Ponieważ potencjał $V(x)$ ma jedynie skończone skoki, z równania Schr\"odingera wynika ciągłość samej funkcji falowej $\psi(x)$ oraz jej pierwszej pochodnej $\psi'(x)$ w punktach $x = 0$ i $x = a$:
+\begin{align}
+  x = 0:\qquad A + B &= C + D, & \ii k(A - B) &= \kappa(C - D), \label{eq:match0} \\
+  x = a:\qquad C\,\ee^{\kappa a} + D\,\ee^{-\kappa a} &= F\,\ee^{\ii k a}, & \kappa\!\left(C\,\ee^{\kappa a} - D\,\ee^{-\kappa a}\right) &= \ii k F\,\ee^{\ii k a}. \label{eq:matcha}
+\end{align}
+Z układu~\eqref{eq:matcha} wyznaczamy współczynniki $C$ i $D$ w funkcji amplitudy przechodzącej $F$:
+\begin{equation}
+  C = \frac{F\,\ee^{\ii k a}}{2}\left(1 + \frac{\ii k}{\kappa}\right)\ee^{-\kappa a}, \qquad
+  D = \frac{F\,\ee^{\ii k a}}{2}\left(1 - \frac{\ii k}{\kappa}\right)\ee^{\kappa a}.
+\end{equation}
+Dodając równania z~\eqref{eq:match0} w celu wyeliminowania $B$, dostajemy $2A = (C + D) + \frac{\kappa}{\ii k}(C - D)$. Po podstawieniu $C$ i $D$ oraz użyciu definicji funkcji hiperbolicznych $\cosh(\kappa a)$ i $\sinh(\kappa a)$ uzyskujemy:
+\begin{equation}
+  \frac{A}{F} = \ee^{\ii k a}\left[\cosh(\kappa a) + \frac{\ii}{2}\left(\frac{\kappa}{k} - \frac{k}{\kappa}\right)\sinh(\kappa a)\right].
+\end{equation}
+Ponieważ gęstość strumienia prawdopodobieństwa dla fali płaskiej wynosi $j = \frac{\hbar}{m}\mathrm{Im}(\psi^*\psi')$, otrzymujemy $j_{\text{pad}} = \frac{\hbar k}{m}\abs{A}^2$ oraz $j_{\text{przech}} = \frac{\hbar k}{m}\abs{F}^2$. Współczynnik transmisji (przenikalności) $T = j_{\text{przech}}/j_{\text{pad}} = \abs{F/A}^2$ wynosi zatem:
+\begin{equation}
+  T = \left[\cosh^2(\kappa a) + \frac{1}{4}\left(\frac{\kappa}{k} - \frac{k}{\kappa}\right)^2\sinh^2(\kappa a)\right]^{-1}
+    = \left[1 + \frac{1}{4}\left(\frac{\kappa}{k} + \frac{k}{\kappa}\right)^2\sinh^2(\kappa a)\right]^{-1},
+\end{equation}
+gdzie wykorzystaliśmy tożsamość $\cosh^2 u = 1 + \sinh^2 u$. Podstawiając $\frac{\kappa}{k} + \frac{k}{\kappa} = \frac{\kappa^2 + k^2}{k\kappa} = \frac{V_0}{\sqrt{E(V_0 - E)}}$, dostajemy ostateczny ścisły wzór:
+\begin{equation}
+  T = \left[1 + \frac{V_0^2}{4E(V_0 - E)}\sinh^2(\kappa a)\right]^{-1}, \qquad R = \frac{\abs{B}^2}{\abs{A}^2} = 1 - T.
+\end{equation}
+W przeciwieństwie do fizyki klasycznej $T > 0$ dla każdej skończonej bariery. W granicy grubej lub wysokiej bariery ($\kappa a \gg 1$, kiedy $\sinh(\kappa a) \approx \frac{1}{2}\ee^{\kappa a}$) współczynnik transmisji maleje wykładniczo:
+\begin{equation}
+  T \approx \frac{16 E(V_0 - E)}{V_0^2}\,\ee^{-2\kappa a} = \frac{16 E(V_0 - E)}{V_0^2}\exp\!\left(-\frac{2a}{\hbar}\sqrt{2m(V_0 - E)}\right).
+\end{equation}
+
+\subsection*{Przykłady zjawisk wyjaśnianych efektem tunelowym}
+\textbf{Rozpad $\alpha$ jąder atomowych (teoria G.~Gamowa, 1928).} Cząstka $\alpha$ uformowana wewnątrz ciężkiego jądra (np. $^{238}\mathrm{U}$) znajduje się w studni potencjału silnego otoczonej barierą kulombowską $V(r) = \frac{2Ze^2}{4\pi\varepsilon_0 r}$ o wysokości ok. $25\text{--}30\,\mathrm{MeV}$. Tymczasem energia kinetyczna emitowanych cząstek $\alpha$ wynosi jedynie $4\text{--}9\,\mathrm{MeV}$, co klasycznie uniemożliwiałoby opuszczenie jądra. Kwantowe tunelowanie przez barierę kulombowską (w przybliżeniu WKB $T \sim \exp(-2\int \kappa(r)\dd r)$) tłumaczy zarówno sam fakt rozpadu, jak i skrajną czułość czasu półtrwania na energię (od $10^{-7}\,\mathrm{s}$ do ponad $10^{10}\,\mathrm{lat}$ -- prawo Geigera--Nuttalla).
+
+Innymi doniosłymi zastosowaniami efektu tunelowego są \textbf{skaningowy mikroskop tunelowy (STM)}, w którym wykładnicza zależność prądu tunelowego od szerokości szczeliny próżniowej ($I \propto \ee^{-2\kappa d}$) umożliwia obrazowanie powierzchni z rozdzielczością atomową, a także \textbf{synteza termojądrowa w gwiazdach} (pokonywanie bariery kulombowskiej protonów w temperaturach zbyt niskich z klasycznego punktu widzenia) oraz działanie diod tunelowych i złączy Josephsona.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item W obszarze wzbronionym ($E < V_0$) funkcja falowa ma postać zanikająco-narastającą $\psi_{\text{II}}(x) = C\ee^{\kappa x} + D\ee^{-\kappa x}$, gdzie $\kappa = \sqrt{2m(V_0 - E)}/\hbar$.
+  \item Ciągłość $\psi$ i $\psi'$ na granicach $x=0$ oraz $x=a$ prowadzi do ścisłego współczynnika transmisji:
+  $T = \left[1 + \frac{V_0^2}{4E(V_0-E)}\sinh^2(\kappa a)\right]^{-1}$ oraz zachowania strumienia $R + T = 1$.
+  \item Dla grubej bariery ($\kappa a \gg 1$): $T \propto \ee^{-2\kappa a}$ (wykładnicza czułość na $a$, $m$ oraz $V_0 - E$).
+  \item Zjawiska fizyczne: rozpad $\alpha$ (Gamow), mikroskopia STM, fuzja jądrowa w gwiazdach.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 14
+% ----------------------------------------------------------------------------
+\topic{Równanie Schr\"odingera dla cząstki kwantowej: omów zachowanie się swobodnej cząstki kwantowej.}
+
+\subsection*{Równanie Schr\"odingera i interpretacja funkcji falowej}
+Nierelatywistyczną, bezspinową cząstkę kwantową o masie $m$ poruszającą się w potencjale $V(\vc{r},t)$ opisuje zespolona funkcja falowa $\Psi(\vc{r},t)$, której ewolucją czasową rządzi zależne od czasu równanie Schr\"odingera:
+\begin{equation}
+  \ii\hbar\pdv{\Psi(\vc{r},t)}{t} = \hat{H}\Psi(\vc{r},t) = \left(-\frac{\hbar^2}{2m}\lapl + V(\vc{r},t)\right)\Psi(\vc{r},t).
+\end{equation}
+Zgodnie z probabilistyczną interpretacją Borna wielkość $\rho(\vc{r},t) = \abs{\Psi(\vc{r},t)}^2$ jest gęstością prawdopodobieństwa znalezienia cząstki w punkcie $\vc{r}$ w chwili $t$, co dla stanów zlokalizowanych wymaga normalizacji $\int \abs{\Psi(\vc{r},t)}^2\dd^3 r = 1$. Z hermitowskości hamiltonianu wynika lokalne prawo zachowania prawdopodobieństwa (równanie ciągłości) $\pdv{\rho}{t} + \div\vc{j} = 0$, z gęstością strumienia $\vc{j} = \frac{\hbar}{2m\ii}(\Psi^*\grad\Psi - \Psi\grad\Psi^*)$.
+
+\subsection*{Cząstka swobodna: fale płaskie i związek dyspersyjny}
+Dla cząstki swobodnej ($V \equiv 0$) równanie Schr\"odingera w jednym wymiarze upraszcza się do postaci:
+\begin{equation}
+  \ii\hbar\pdv{\Psi(x,t)}{t} = -\frac{\hbar^2}{2m}\ppdv{\Psi(x,t)}{x}.
+\end{equation}
+Rozdzielając zmienne $\Psi(x,t) = \psi(x)\,\ee^{-\ii Et/\hbar}$, otrzymujemy stacjonarne rozwiązania będące wspólnymi funkcjami własnymi operatora pędu $\hat{p} = -\ii\hbar\pdv{}{x}$ i hamiltonianu $\hat{H} = \hat{p}^2/(2m)$:
+\begin{equation}
+  \psi_k(x,t) = A\,\ee^{\ii(kx - \omega(k)t)}, \qquad p = \hbar k, \qquad E(k) = \hbar\omega(k) = \frac{\hbar^2 k^2}{2m}.
+\end{equation}
+Widmo energii jest ciągłe ($E \ge 0$) i dla każdego $E > 0$ dwukrotnie zdegenerowane w 1D (ruch w prawo $+k$ i w lewo $-k$). Kluczową cechą nierelatywistycznej cząstki swobodnej jest \textbf{kwadratowa relacja dyspersyjna} $\omega(k) = \frac{\hbar k^2}{2m}$.
+
+Pojedyncza fala płaska $\psi_k(x,t)$ nie reprezentuje jednak fizycznie realizowalnego stanu pojedynczej cząstki: ma jednorodną gęstość prawdopodobieństwa $\abs{\psi_k}^2 = \abs{A}^2$ w całej przestrzeni, przez co nie jest całkowalna z kwadratem ($\int_{-\infty}^{\infty} \abs{\psi_k}^2\dd x = \infty$) i odpowiada idealnie określonemu pędowi ($\Delta p = 0$) przy nieskończonej nieoznaczoności położenia ($\Delta x = \infty$). W obliczeniach stosuje się dla nich normalizację do delty Diraca: $\psi_k(x) = (2\pi)^{-1/2}\ee^{\ii k x}$, $\braket{k}{k'} = \delta(k - k')$.
+
+\subsection*{Paczka falowa: prędkość grupowa a fazowa}
+Fizyczny, unormowany stan swobodnej cząstki konstruuje się jako superpozycję (całkę Fouriera) fal płaskich -- tzw. \textbf{paczkę falową}:
+\begin{equation}
+  \Psi(x,t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} \phi(k)\,\ee^{\ii(kx - \omega(k)t)}\dd k, \qquad
+  \phi(k) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty} \Psi(x,0)\,\ee^{-\ii k x}\dd x.
+\end{equation}
+Jeżeli widmo $\phi(k)$ jest skupione wokół pewnej wartości $k_0$, możemy rozwinąć $\omega(k) \approx \omega(k_0) + \omega'(k_0)(k - k_0)$. Wówczas obwiednia paczki przemieszcza się z \textbf{prędkością grupową}:
+\begin{equation}
+  v_{\text{g}} = \left.\dv{\omega}{k}\right|_{k_0} = \frac{\hbar k_0}{m} = \frac{p_0}{m} = v_{\text{kl}},
+\end{equation}
+która pokrywa się z klasyczną prędkością cząstki. Z kolei prędkość fazowa pojedynczej składowej wynosi $v_{\text{f}} = \omega(k)/k = \frac{\hbar k}{2m} = \frac{1}{2}v_{\text{g}}$, a więc zależy od $k$ i nie jest prędkością ruchu samej cząstki. Zgodność z mechaniką klasyczną dla wartości średnich wyraża twierdzenie Ehrenfesta: dla $V = 0$ zachodzi $\dv{\avg{p}}{t} = 0$ oraz $\dv{\avg{x}}{t} = \frac{\avg{p}}{m} = \const$, więc środek paczki porusza się ruchem jednostajnym prostoliniowym $\avg{x}(t) = \avg{x}(0) + \frac{\avg{p}}{m}t$.
+
+\subsection*{Rozpływanie się paczki falowej Gaussa}
+Ponieważ $\omega''(k) = \hbar/m \neq 0$, składowe o różnych liczbach falowych $k$ poruszają się z różnymi prędkościami fazowymi. W konsekwencji paczka falowa cząstki swobodnej nie zachowuje stałego kształtu, lecz ulega \textbf{rozpływaniu (dyspersji)} w czasie. Zjawisko to najprościej zilustrować dla początkowej paczki Gaussa minimalizującej zasadę nieoznaczoności ($\Delta x(0) = \sigma_0$, $\Delta p = \hbar/(2\sigma_0)$) o średnim pędzie $p_0 = \hbar k_0$:
+\begin{equation}
+  \Psi(x,0) = \frac{1}{(2\pi\sigma_0^2)^{1/4}}\exp\!\left(-\frac{x^2}{4\sigma_0^2} + \ii k_0 x\right).
+\end{equation}
+Obliczając transformatę Fouriera $\phi(k)$ (również gaussowską) i wykonując całkowanie po $k$ w wyrażeniu na $\Psi(x,t)$, otrzymuje się ścisły rozkład gęstości prawdopodobieństwa:
+\begin{equation}
+  \abs{\Psi(x,t)}^2 = \frac{1}{\sqrt{2\pi}\,\sigma(t)}\exp\!\left(-\frac{(x - v_0 t)^2}{2\sigma(t)^2}\right), \qquad v_0 = \frac{\hbar k_0}{m},
+\end{equation}
+gdzie szerokość (odchylenie standardowe położenia) rośnie z czasem według prawa:
+\begin{equation}
+  \sigma(t) = \Delta x(t) = \sigma_0\sqrt{1 + \left(\frac{\hbar t}{2m\sigma_0^2}\right)^2} = \sigma_0\sqrt{1 + \frac{t^2}{\tau^2}}, \qquad \tau = \frac{2m\sigma_0^2}{\hbar}.
+\end{equation}
+Rozkład pędów $\abs{\phi(k)}^2$ nie zależy od czasu ($\Delta p(t) = \hbar/(2\sigma_0) = \const$), gdyż $[\hat{p},\hat{H}] = 0$. Fizyczną przyczyną rozpływania jest rozrzut prędkości $\Delta v = \Delta p/m = \hbar/(2m\sigma_0)$: dla $t \gg \tau$ mamy $\sigma(t) \approx \Delta v \cdot t$, co przypomina klasyczną wiązkę cząstek o niepewności prędkości $\Delta v$. Im ciaśniej zlokalizujemy cząstkę w chwili $t=0$ (mniejsze $\sigma_0$), tym szybciej się ona rozpływa. Dla elektronu zlokalizowanego do rozmiarów atomu ($\sigma_0 \sim 10^{-10}\,\mathrm{m}$) czas $\tau \sim 10^{-16}\,\mathrm{s}$, podczas gdy dla ciała makroskopowego ($m \sim 1\,\mathrm{g}$, $\sigma_0 \sim 1\,\mathrm{mm}$) czas $\tau \sim 10^{25}\,\mathrm{s}$ przekracza wiek Wszechświata, przez co rozpływanie jest niezauważalne.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Cząstka swobodna ($V=0$): stany własne to fale płaskie $\ee^{\ii(kx - \omega t)}$ (nienormalizowalne w $L^2$) o ciągłym widmie $E = \frac{\hbar^2 k^2}{2m}$ i kwadratowej dyspersji $\omega(k) = \frac{\hbar k^2}{2m}$.
+  \item Stan fizyczny tworzy paczka falowa; środek paczki porusza się z prędkością grupową $v_{\text{g}} = \dv{\omega}{k} = \frac{p_0}{m} = v_{\text{kl}}$ (zgodnie z tw. Ehrenfesta), podczas gdy $v_{\text{f}} = \frac{1}{2}v_{\text{g}}$.
+  \item Rozpływanie paczki Gaussa: $\sigma(t) = \sigma_0\sqrt{1 + (\hbar t / (2m\sigma_0^2))^2}$ przy stałym $\Delta p = \hbar/(2\sigma_0)$ -- im mniejsza masa $m$ i początkowe $\sigma_0$, tym szybsza delokalizacja.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 15
+% ----------------------------------------------------------------------------
+\topic{Funkcje falowe układów cząstek kwantowych i równanie Schr\"odingera: czym charakteryzują się bozony i fermiony; podaj przykłady cząstek fizycznych będących bozonami albo fermionami.}
+
+\subsection*{Równanie Schr\"odingera dla układu $N$ cząstek i nierozróżnialność}
+Stan kwantowy układu $N$ cząstek opisuje wielocząstkowa funkcja falowa $\Psi(\xi_1, \xi_2, \dots, \xi_N, t)$, w której symbol $\xi_i = (\vc{r}_i, \sigma_i)$ oznacza komplet współrzędnych przestrzennych i spinowych $i$-tej cząstki. Jej ewolucją rządzi wielocząstkowe równanie Schr\"odingera $\ii\hbar\pdv{\Psi}{t} = \hat{H}\Psi$, z hamiltonianem postaci:
+\begin{equation}
+  \hat{H} = \sum_{i=1}^{N}\left(-\frac{\hbar^2}{2m_i}\lapl_i + V_{\text{zew}}(\vc{r}_i)\right) + \sum_{1 \le i < j \le N} V_{\text{int}}(\vc{r}_i, \vc{r}_j).
+\end{equation}
+W mechanice klasycznej identyczne cząstki można mimo wszystko rozróżnić, śledząc ich jednoznaczne trajektorie. W mechanice kwantowej pojęcie trajektorii nie istnieje, a gdy paczki falowe cząstek identycznych (o tej samej masie, ładunku, spinie itd.) nakładają się, cząstki stają się \textbf{fundamentalnie nierozróżnialne}.
+
+\subsection*{Symetria permutacyjna, bozony i fermiony}
+Dla układu $N$ cząstek identycznych hamiltonian jest w pełni symetryczny względem zamiany etykiet dowolnej pary cząstek. Wprowadzając operator przestawienia (transpozycji) $\hat{P}_{ij}$ działający poprzez zamianę $\xi_i \leftrightarrow \xi_j$, mamy $[\hat{H}, \hat{P}_{ij}] = 0$. Ponieważ $\hat{P}_{ij}^2 = \hat{I}$, jego wartości własne wynoszą $+1$ lub $-1$, a komutacja z $\hat{H}$ gwarantuje, że określona symetria permutacyjna funkcji falowej zachowuje się w czasie.
+
+Doświadczenie oraz relatywistyczna kwantowa teoria pola prowadzą do \textbf{postulatu symetryzacji}: w przestrzeni trójwymiarowej funkcje falowe układów cząstek identycznych dzielą się wyłącznie na dwie rozłączne klasy:
+\begin{align}
+  \hat{P}_{ij}\Psi(\dots,\xi_i,\dots,\xi_j,\dots) &= +\Psi(\dots,\xi_i,\dots,\xi_j,\dots) && \text{--- \textbf{bozony} (funkcja symetryczna)}, \\
+  \hat{P}_{ij}\Psi(\dots,\xi_i,\dots,\xi_j,\dots) &= -\Psi(\dots,\xi_i,\dots,\xi_j,\dots) && \text{--- \textbf{fermiony} (funkcja antysymetryczna)}.
+\end{align}
+Zgodnie z fundamentalnym \textbf{twierdzeniem o związku spinu ze statystyką} (W.~Pauli, 1940) typ statystyki jest ściśle powiązany z wartością spinu cząstki:
+\begin{itemize}
+  \item \textbf{Bozony} posiadają spin całkowity ($s = 0, 1, 2, \dots$, w jednostkach $\hbar$) i podlegają statystyce Bosego--Einsteina.
+  \item \textbf{Fermiony} posiadają spin połówkowy ($s = \tfrac{1}{2}, \tfrac{3}{2}, \tfrac{5}{2}, \dots$) i podlegają statystyce Fermiego--Diraca.
+\end{itemize}
+
+\subsection*{Konsekwencje fizyczne: zakaz Pauliego, wyznacznik Slatera i kondensacja}
+Dla układu nieoddziałujących cząstek, gdy pojedyncze cząstki mogą zajmować stany ortonormalne $\varphi_{a_1}, \dots, \varphi_{a_N}$, zwykły iloczyn funkcji nie ma właściwej symetrii. Dla dwóch cząstek ($a \neq b$) symetryzacja lub antysymetryzacja daje:
+\begin{equation}
+  \Psi_{\pm}(\xi_1, \xi_2) = \frac{1}{\sqrt{2}}\left[\varphi_a(\xi_1)\varphi_b(\xi_2) \pm \varphi_b(\xi_1)\varphi_a(\xi_2)\right].
+\end{equation}
+Dla $N$ nieoddziałujących fermionów antysymetryczną funkcję falową zapisuje się w postaci \textbf{wyznacznika Slatera}:
+\begin{equation}
+  \Psi_{\text{F}}(\xi_1,\dots,\xi_N) = \frac{1}{\sqrt{N!}}
+  \begin{vmatrix}
+    \varphi_{a_1}(\xi_1) & \varphi_{a_1}(\xi_2) & \cdots & \varphi_{a_1}(\xi_N) \\
+    \varphi_{a_2}(\xi_1) & \varphi_{a_2}(\xi_2) & \cdots & \varphi_{a_2}(\xi_N) \\
+    \vdots & \vdots & \ddots & \vdots \\
+    \varphi_{a_N}(\xi_1) & \varphi_{a_N}(\xi_2) & \cdots & \varphi_{a_N}(\xi_N)
+  \end{vmatrix}.
+\end{equation}
+Jeśli dwa fermiony znajdowałyby się w tym samym stanie jednocząstkowym ($a_i = a_j$), dwa wiersze wyznacznika byłyby identyczne i $\Psi_{\text{F}} \equiv 0$. Wynika stąd \textbf{zakaz Pauliego}: w jednym stanie kwantowym może przebywać co najwyżej jeden fermion ($n_k \in \{0, 1\}$). Prowadzi to do powłokowej struktury atomów i układu okresowego pierwiastków, struktury pasmowej ciał stałych oraz ciśnienia degeneracji stabilizującego materię i gwiazdy zwarte (białe karły, gwiazdy neutronowe). Ponadto, gdy hamiltonian nie zależy od spinu i $\Psi = \psi_{\text{przestrz}}\chi_{\text{spin}}$, antysymetryczność całości sprzęga orientację spinów z rozkładem przestrzennym (tzw. oddziaływanie wymienne -- podstawa wiązań kowalencyjnych i ferromagnetyzmu).
+
+Dla \textbf{bozonów} zakaz Pauliego nie obowiązuje: dowolnie wiele cząstek może zajmować ten sam stan kwantowy ($n_k = 0, 1, 2, \dots$), a symetryczność wręcz zwiększa prawdopodobieństwo przejścia do stanu już obsadzonego. Skutkuje to zjawiskami makroskopowo kwantowymi, takimi jak \textbf{kondensacja Bosego--Einsteina (BEC)}, nadciekłość ciekłego $^4\mathrm{He}$ oraz emisja wymuszona światła w laserach.
+
+\subsection*{Przykłady fizycznych bozonów i fermionów}
+Dla cząstek złożonych reguła jest prosta: układ złożony z nieparzystej liczby fermionów ma spin połówkowy i jest fermionem, natomiast układ z parzystej liczby fermionów ma spin całkowity i jest bozonem.
+\begin{itemize}
+  \item \textbf{Fermiony elementarne ($s = 1/2$):} budulce materii w Modelu Standardowym -- leptony (elektron $e^-$, mion $\mu^-$, taon $\tau^-$, neutrina $\nu_e, \nu_\mu, \nu_\tau$) oraz kwarki ($u, d, s, c, b, t$) wraz z ich antycząstkami.
+  \item \textbf{Fermiony złożone:} bariony złożone z trzech kwarków (proton $p$, neutron $n$ o $s = 1/2$; rezonans $\Delta$ o $s = 3/2$), jądra o nieparzystej liczbie masowej oraz atomy takie jak izotop helu $^3\mathrm{He}$ ($2p + 1n + 2e = 5$ fermionów) czy $^6\mathrm{Li}$ ($3p + 3n + 3e = 9$ fermionów).
+  \item \textbf{Bozony elementarne:} nośniki oddziaływań fundamentalnych -- foton $\gamma$ ($s=1$), gluony $g$ ($s=1$), bozony słabe $W^\pm, Z^0$ ($s=1$), a także skalarny bozon Higgsa $H^0$ ($s=0$) oraz hipotetyczny grawiton ($s=2$).
+  \item \textbf{Bozony złożone i kwazicząstki:} mezony (piony $\pi^{\pm,0}$, kaony $K$ o $s=0$), cząstka $\alpha$ ($^4\mathrm{He}^{2+}$, $s=0$), neutralne atomy $^4\mathrm{He}$ ($6$ fermionów) i $^{87}\mathrm{Rb}$, pary Coopera elektronów w nadprzewodnikach oraz kwazicząstki w ciele stałym (fonony, magnony, ekscytony).
+\end{itemize}
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Cząstki identyczne są nierozróżnialne; $[\hat{H}, \hat{P}_{ij}] = 0$, a stany fizyczne spełniają $\hat{P}_{ij}\Psi = +\Psi$ (bozony) lub $\hat{P}_{ij}\Psi = -\Psi$ (fermiony).
+  \item Twierdzenie o związku spinu ze statystyką: spin całkowity $\leftrightarrow$ bozony (statystyka Bosego--Einsteina, $n_k \ge 0$, BEC, lasery); spin połówkowy $\leftrightarrow$ fermiony (statystyka Fermiego--Diraca, wyznacznik Slatera, zakaz Pauliego $n_k \in \{0,1\}$).
+  \item Przykłady: fermiony -- $e^-, \nu, q, p, n, {}^3\mathrm{He}$; bozony -- $\gamma, g, W^\pm, Z^0, H^0, \pi, \alpha, {}^4\mathrm{He}$, pary Coopera, fonony.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 16
+% ----------------------------------------------------------------------------
+\topic{Sposób opisu stanu układu cząstek w termodynamice; zasady termodynamiki: pierwsza i druga.}
+
+\subsection*{Opis stanu układu w termodynamice fenomenologicznej}
+Termodynamika opisuje makroskopowe układy złożone z ogromnej liczby cząstek ($N \sim N_A \approx 6{,}022\times 10^{23}$) bez odwoływania się do mikroskopowych równań ruchu. Zamiast $6N$ współrzędnych fazowych stan równowagi termodynamicznej charakteryzuje się za pomocą niewielkiego zbioru mierzalnych \textbf{parametrów stanu}, dzielonych na:
+\begin{itemize}
+  \item \textbf{parametry ekstensywne} (addytywne, skalujące się liniowo z rozmiarem układu): objętość $V$, liczba cząstek $N$ (lub liczba moli $n$), energia wewnętrzna $U$, entropia $S$;
+  \item \textbf{parametry intensywne} (niezależne od rozmiarów układu, wyrównujące się w równowadze): temperatura $T$, ciśnienie $p$, potencjał chemiczny $\mu$.
+\end{itemize}
+\textbf{Stan równowagi termodynamicznej} to stan, w którym parametry makroskopowe nie zmieniają się w czasie, w układzie nie występują makroskopowe przepływy materii ani energii, a parametry stanu wiąże \textbf{równanie stanu} $f(p, V, T, N) = 0$ (np. dla gazu doskonałego $pV = Nk_B T = nRT$). Istnienie empirycznej temperatury $T$ jako wspólnego parametru układów w równowadze cieplnej gwarantuje \textbf{zerowa zasada termodynamiki} (przechodniość równowagi termicznej).
+
+Kluczowe jest rozróżnienie między \textbf{funkcjami stanu} (takimi jak $U, S, F, H, G$), których przyrosty zależą wyłącznie od stanu początkowego i końcowego ($\oint\dd U = 0$, różniczki zupełne), a \textbf{wielkościami procesowymi} -- ciepłem $\delta Q$ i pracą $\delta W$ -- które stanowią niezupełne formy różniczkowe (formy Pfaffa) zależne od przebiegu (drogi) przemiany w przestrzeni stanów. Proces przebiegający nieskończenie wolno przez ciąg stanów równowagi nazywamy \textbf{kwazistatycznym}, a przy braku tarcia i dyssypacji -- \textbf{odwracalnym}.
+
+\subsection*{Pierwsza zasada termodynamiki}
+Pierwsza zasada termodynamiki wyraża powszechną zasadę zachowania energii z uwzględnieniem mikroskopowego przekazu energii w postaci ciepła. Głosi ona, że istnieje ekstensywna funkcja stanu zwana \textbf{energią wewnętrzną} $U$, której nieskończenie mała zmiana w dowolnej przemianie jest równa sumie dostarczonego do układu ciepła $\delta Q$ i pracy wykonanej nad układem (lub, w równoważnej konwencji z pracą $\delta W$ wykonaną \emph{przez} układ, ich różnicy):
+\begin{equation}
+  \dd U = \delta Q - \delta W, \qquad \text{w postaci skończonej: } \Delta U = Q - W.
+\end{equation}
+Dla układu jednoskładnikowego o stałej liczbie cząstek elementarna praca objętościowa wykonana przez układ w przemianie kwazistatycznej wynosi $\delta W = p\dd V$ (dla układów otwartych uwzględnia się również pracę chemiczną $+\mu\dd N$, a w polach zewnętrznych wyrazy magnetyczne lub elektryczne). Dla dowolnego procesu cyklicznego $\Delta U = 0$, skąd $Q = W$: nie można wykonać pracy kosztem niczego, czyli niemożliwa jest budowa \emph{perpetuum mobile} pierwszego rodzaju.
+
+\subsection*{Druga zasada termodynamiki}
+Pierwsza zasada nie wyklucza procesów zachowujących energię, lecz nigdy nieobserwowanych w przyrodzie (np. samorzutnego przepływu ciepła od ciała chłodniejszego do cieplejszego). Kierunek przemian spontanicznych i ograniczenia efektywności maszyn cieplnych wyznacza \textbf{druga zasada termodynamiki}, sformułowana klasycznie na dwa równoważne sposoby:
+\begin{itemize}
+  \item \textbf{Sformułowanie Kelvina--Plancka:} nie istnieje proces cykliczny, którego jedynym skutkiem byłoby pobranie ciepła z pojedynczego rezerwuaru i zamiana go w całości na pracę mechaniczną (niemożliwość \emph{perpetuum mobile} drugiego rodzaju).
+  \item \textbf{Sformułowanie Clausiusa:} niemożliwy jest proces, którego jedynym wynikiem byłoby przekazanie ciepła od ciała o temperaturze niższej do ciała o temperaturze wyższej.
+\end{itemize}
+W ujęciu analitycznym druga zasada wprowadza bezwzględną (termodynamiczną) skalę temperatury $T > 0$ (czynnik całkujący dla $\delta Q_{\text{odw}}$) oraz nową ekstensywną funkcję stanu -- \textbf{entropię} $S$, spełniającą dla każdej elementarnej przemiany \textbf{nierówność Clausiusa}:
+\begin{equation}
+  \dd S \ge \frac{\delta Q}{T}, \qquad \text{dla cyklu: } \oint \frac{\delta Q}{T} \le 0,
+\end{equation}
+przy czym znak równości obowiązuje wyłącznie dla procesów \textbf{odwracalnych}, a ostra nierówność dla procesów \textbf{nieodwracalnych}. Dla układu izolowanego termicznie ($\delta Q = 0$) otrzymujemy \textbf{prawo wzrostu entropii}:
+\begin{equation}
+  \dd S \ge 0.
+\end{equation}
+Entropia układu izolowanego nigdy nie maleje, a stan równowagi termodynamicznej odpowiada jej maksimum. Bezpośrednią konsekwencją drugiej zasady jest ograniczenie sprawności każdego silnika cieplnego pracującego między rezerwuarami o temperaturach $T_1 > T_2$ przez sprawność odwracalnego cyklu Carnota:
+\begin{equation}
+  \eta = \frac{W}{Q_1} = 1 - \frac{\abs{Q_2}}{Q_1} \le \eta_{\text{C}} = 1 - \frac{T_2}{T_1}.
+\end{equation}
+
+\subsection*{Tożsamość termodynamiczna i potencjały termodynamiczne}
+Łącząc pierwszą i drugą zasadę dla procesów odwracalnych ($\delta Q = T\dd S$, $\delta W = p\dd V - \mu\dd N$), uzyskujemy fundamentalną \textbf{tożsamość termodynamiczną (równanie Gibbsa)}:
+\begin{equation}
+  \dd U = T\dd S - p\dd V + \mu\dd N.
+\end{equation}
+Ponieważ w eksperymentach często łatwiej kontrolować temperaturę $T$ lub ciśnienie $p$ niż entropię $S$ czy objętość $V$, za pomocą transformacji Legendre'a definiuje się pozostałe potencjały termodynamiczne: energię swobodną Helmholtza $F(T,V,N) = U - TS$ ($\dd F = -S\dd T - p\dd V + \mu\dd N$), entalpię $H(S,p,N) = U + pV$ oraz potencjał Gibbsa $G(T,p,N) = U - TS + pV$. W warunkach stałych $(T,V,N)$ stan równowagi minimalizuje $F$, a przy stałych $(T,p,N)$ -- potencjał $G$.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Stan równowagi opisują parametry ekstensywne ($V, N, U, S$) i intensywne ($T, p, \mu$) związane równaniem stanu; $U$ i $S$ to funkcje stanu (różniczki zupełne), a $\delta Q, \delta W$ zależą od drogi procesu.
+  \item I zasada termodynamiki: $\dd U = \delta Q - \delta W$ (dla pracy objętościowej $\delta W = p\dd V$); wyklucza \emph{perpetuum mobile} I rodzaju.
+  \item II zasada termodynamiki: $\dd S \ge \frac{\delta Q}{T}$ (równość dla procesów odwracalnych); dla układu izolowanego $\dd S \ge 0$; maksymalna sprawność silnika $\eta_{\text{C}} = 1 - T_2/T_1$.
+  \item Tożsamość termodynamiczna: $\dd U = T\dd S - p\dd V + \mu\dd N$; potencjał Helmholtza $F = U - TS$, Gibbsa $G = U - TS + pV$.
+\end{itemize}
+\end{keybox}
+
+% ----------------------------------------------------------------------------
+% ZAGADNIENIE 17
+% ----------------------------------------------------------------------------
+\topic{Rozkład kanoniczny układu cząstek klasycznych -- jakiej sytuacji fizycznej odpowiada i jaki jest jego związek z makroskopowymi wielkościami opisującymi stan układu.}
+
+\subsection*{Sytuacja fizyczna: zespół kanoniczny Gibbsa}
+Rozkład kanoniczny (zespół kanoniczny Gibbsa) opisuje układ o \textbf{ustalonej liczbie cząstek $N$} i \textbf{ustalonej objętości $V$}, pozostający w równowadze termicznej z ogromnym rezerwuarem ciepła (termostatem) o stałej temperaturze $T$. Ścianki oddzielające układ od termostatu są sztywne i nieprzepuszczalne dla cząstek, ale diatermiczne (przewodzą ciepło). Układ wymienia więc z otoczeniem energię, wskutek czego jego energia całkowita $E$ nie jest sztywno ustalona, lecz fluktuuje wokół wartości średniej $\avg{E}$. Jest to sytuacja znacznie bliższa typowym warunkom laboratoryjnym niż całkowita izolacja energetyczna zespołu mikrokanonicznego.
+
+\subsection*{Wyprowadzenie rozkładu kanonicznego i sumy statystycznej}
+Mikrostan klasycznego układu $N$ bezspinowych cząstek w trzech wymiarach określa punkt $(q,p) = (\vc{r}_1,\dots,\vc{r}_N,\allowbreak\vc{p}_1,\dots,\vc{p}_N)$ w $6N$-wymiarowej przestrzeni fazowej $\Gamma$, któremu odpowiada energia $E = H(q,p)$. Układ złożony (badany układ $S$ wraz z termostatem $R$) jest izolowany, ma stałą energię $E_{\text{całk}} = E + E_R$ i podlega zasadzie równego prawdopodobieństwa dostępnych mikrostanów. Prawdopodobieństwo znalezienia układu $S$ w elemencie $\dd\Gamma$ wokół punktu $(q,p)$ jest proporcjonalne do liczby dostępnych mikrostanów termostatu $\Omega_R(E_{\text{całk}} - E) = \exp\!\left(S_R(E_{\text{całk}} - E)/k_B\right)$.
+
+Ponieważ termostat jest nieporównanie większy od układu ($E \ll E_{\text{całk}}$), rozwijamy entropię termostatu $S_R$ w szereg Taylora wokół $E_{\text{całk}}$ do wyrazu liniowego:
+\begin{equation}
+  S_R(E_{\text{całk}} - E) \approx S_R(E_{\text{całk}}) - \left(\pdv{S_R}{E_R}\right)_{V_R, N_R} E = S_R(E_{\text{całk}}) - \frac{E}{T},
+\end{equation}
+gdzie użyliśmy definicji temperatury $T^{-1} = \left(\pdv{S_R}{E_R}\right)_{V_R,N_R}$. Prowadzi to bezpośrednio do \textbf{kanonicznej gęstości prawdopodobieństwa (rozkładu Gibbsa--Boltzmanna)}:
+\begin{equation}
+  \rho(q,p) = \frac{1}{Z}\,\ee^{-\beta H(q,p)}, \qquad \beta = \frac{1}{k_B T}.
+\end{equation}
+Stała normalizacyjna $Z$, wyznaczona z warunku $\frac{1}{N! h^{3N}}\int \rho(q,p)\,\dd^{3N}q\,\dd^{3N}p = 1$, nosi nazwę \textbf{klasycznej sumy statystycznej} (funkcji podziału):
+\begin{equation}
+  Z(T, V, N) = \frac{1}{N!\,h^{3N}}\int_{\Gamma} \ee^{-\beta H(q,p)}\,\dd^{3N}q\,\dd^{3N}p. \label{eq:Zkan}
+\end{equation}
+Występujące przed całką czynniki wynikają z granicy klasycznej mechaniki kwantowej: stała $h^{3N}$ odpowiada objętości elementarnej komórki fazowej dla $3N$ stopni swobody (czyniąc $Z$ wielkością bezwymiarową), natomiast \textbf{czynnik Gibbsa} $1/N!$ koryguje wielokrotne zliczanie permutacji identycznych cząstek, usuwając paradoks Gibbsa i zapewniając ekstensywność entropii. Wartość oczekiwana dowolnej obserwabli fazowej $A(q,p)$ dana jest wzorem $\avg{A} = \frac{1}{N!h^{3N}}\int A(q,p)\rho(q,p)\,\dd^{3N}q\,\dd^{3N}p$.
+
+\subsection*{Związek z makroskopowymi wielkościami termodynamicznymi}
+Fundamentalnym pomostem między opisem mikroskopowym a termodynamiką w zespole kanonicznym jest związek sumy statystycznej $Z(T,V,N)$ z \textbf{energią swobodną Helmholtza} $F(T,V,N)$:
+\begin{equation}
+  F(T, V, N) = -k_B T \ln Z(T, V, N). \label{eq:Fkan}
+\end{equation}
+Spójność tej identyfikacji wynika z warunku normalizacji zapisanego w postaci
+\begin{equation*}
+  \frac{1}{N!\,h^{3N}}\int_{\Gamma} \ee^{\beta(F - H(q,p))}\,\dd^{3N}q\,\dd^{3N}p = 1.
+\end{equation*}
+Zróżniczkowanie obu stron po $\beta$ przy stałych $(V,N)$ daje $F + \beta\left(\pdv{F}{\beta}\right)_{V,N} = \avg{H}$, co po podstawieniu $\beta = (k_B T)^{-1}$ przechodzi w termodynamiczną relację $U = F - T\left(\pdv{F}{T}\right)_{V,N} = F + TS$.
+
+Znając sumę statystyczną $Z$ (a więc potencjał $F$), wszystkie makroskopowe funkcje stanu otrzymujemy przez odpowiednie różniczkowanie:
+\begin{align}
+  \text{energia wewnętrzna:} &\quad U = \avg{H} = -\left(\pdv{\ln Z}{\beta}\right)_{V,N} = k_B T^2\left(\pdv{\ln Z}{T}\right)_{V,N}, \\
+  \text{entropia:} &\quad S = -\left(\pdv{F}{T}\right)_{V,N} = k_B\ln Z + \frac{U}{T} = -k_B\avg{\ln\!\left(N! h^{3N}\rho\right)}, \\
+  \text{ciśnienie (równanie stanu):} &\quad p = -\left(\pdv{F}{V}\right)_{T,N} = k_B T\left(\pdv{\ln Z}{V}\right)_{T,N}, \\
+  \text{potencjał chemiczny:} &\quad \mu = \left(\pdv{F}{N}\right)_{T,V} = -k_B T\left(\pdv{\ln Z}{N}\right)_{T,V}.
+\end{align}
+Przykładowo, dla klasycznego gazu doskonałego ($H = \sum_{i=1}^N \vc{p}_i^2/(2m)$) całka~\eqref{eq:Zkan} rozkłada się na iloczyn całek gaussowskich, dając $Z = \frac{1}{N!}(V/\lambda_T^3)^N$, gdzie $\lambda_T = h/\sqrt{2\pi m k_B T}$ to termiczna długość fali de Broglie'a; ze wzorów powyższych natychmiast wynikają $pV = Nk_B T$, $U = \frac{3}{2}Nk_B T$ oraz wzór Sackura--Tetrode'a na entropię.
+
+\subsection*{Fluktuacje energii i granica termodynamiczna}
+Ponieważ energia układu w kontakcie z termostatem fluktuuje, jej wariancję wyznaczamy, różniczkując $\ln Z$ dwukrotnie po $\beta$:
+\begin{equation}
+  \Var(H) = \avg{(H - \avg{H})^2} = \left(\ppdv{\ln Z}{\beta}\right)_{V,N} = -\left(\pdv{U}{\beta}\right)_{V,N} = k_B T^2 C_V,
+\end{equation}
+gdzie $C_V = \left(\pdv{U}{T}\right)_{V,N}$ jest pojemnością cieplną przy stałej objętości (stąd natychmiast $C_V \ge 0$ -- warunek stabilności termicznej). Dla układu makroskopowego zarówno $U$, jak i $C_V$ są wielkościami ekstensywnymi ($\propto N$), zatem względne fluktuacje energii skalują się jak:
+\begin{equation}
+  \frac{\sqrt{\Var(H)}}{U} = \frac{\sqrt{k_B T^2 C_V}}{U} \propto \frac{1}{\sqrt{N}} \xrightarrow{N\to\infty} 0.
+\end{equation}
+Dla typowych ciał makroskopowych ($N \sim 10^{23}$) względny rozrzut energii wynosi ok. $10^{-11}$ -- prawdopodobieństwo jest niemal całkowicie skupione na powierzchni energii $E \approx U$, co wyjaśnia \textbf{równoważność zespołów kanonicznego i mikrokanonicznego} w granicy termodynamicznej.
+
+\begin{keybox}[Najważniejsze wzory i wnioski]
+\begin{itemize}
+  \item Zespół kanoniczny opisuje układ o stałych $(T, V, N)$ w równowadze cieplnej z termostatem (wymiana wyłącznie energii).
+  \item Rozkład Gibbsa: $\rho(q,p) = Z^{-1}\ee^{-\beta H(q,p)}$ ($\beta = (k_B T)^{-1}$), gdzie suma statystyczna $Z = \frac{1}{N! h^{3N}}\int \ee^{-\beta H(q,p)}\dd^{3N}q\,\dd^{3N}p$ (czynnik $1/N!$ usuwa paradoks Gibbsa).
+  \item Pomost do termodynamiki: energia swobodna Helmholtza $F = -k_B T \ln Z$, skąd $U = -\pdv{\ln Z}{\beta}$, $S = -\pdv{F}{T}$, $p = -\pdv{F}{V}$, $\mu = \pdv{F}{N}$.
+  \item Fluktuacje energii: $\Var(H) = k_B T^2 C_V \implies \Delta E / U \propto N^{-1/2} \to 0$ w granicy termodynamicznej.
+\end{itemize}
+\end{keybox}
