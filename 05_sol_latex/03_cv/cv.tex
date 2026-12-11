@@ -1,0 +1,41 @@
+\documentclass{stelle_cv}
+
+\begin{document}
+
+% Configure 2-column geometry matching full-bleed sidebar (68.5mm)
+\setlength{\columnsep}{11mm}
+\columnratio{0.31}
+
+\begin{paracol}{2}
+
+  % =======================================================
+  % LEFT COLUMN: DARK ASTRAL SIDEBAR
+  % =======================================================
+  \input{sections/sidebar}
+
+  % =======================================================
+  % RIGHT COLUMN: MAIN PROFILE, MISSIONS & REFERENCES
+  % =======================================================
+  \switchcolumn
+
+  % --- Header Banner ---
+  \vspace*{-1mm}
+  {\color{AstralDark}\fontsize{23}{25}\selectfont\bfseries STELLE}
+  \hspace{2mm}{\color{TextMuted}\fontsize{11.5}{13}\selectfont (Trailblazer / Bezimienna)}\par
+  \vspace{1.2mm}
+  {\color{GoldMuted}\fontsize{8.8}{11}\selectfont\bfseries NAWIGATORKA TERENOWA \textbar{} SPECJALISTKA DS. KRYZYSÓW STELLARONOWYCH \textbar{} MULTI-PATH RESONATOR}\par
+  \vspace{1.5mm}
+  {\color{TextMuted}\fontsize{8.3}{10.5}\selectfont\itshape ,,Zasady są po to, by je łamać --- zwłaszcza gdy w klatce piersiowej tyka Rak Wszystkich Światów.''}\par
+  \vspace{1.5mm}
+  {\color{LightRule}\hrule height 0.8pt}
+
+  % --- Main Sections ---
+  \input{sections/summary}
+  \input{sections/experience}
+  \input{sections/education}
+  \input{sections/projects}
+  \input{sections/references}
+
+\end{paracol}
+
+\end{document}
